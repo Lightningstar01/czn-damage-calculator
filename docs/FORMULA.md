@@ -334,7 +334,7 @@ The enemy lives in shared fights, not in builds (User, 2026-10-31), so builds co
 - Partner Ego skill damage: out of scope, nobody uses it for damage (owner, 2026-10-27).
 - Shields, stress, draw and AP effects: text only.
 - Ego effects that deal damage with no card yet: Mei Lin E6, Orlea E6, Tenebria E2, Nine E6 (they wait for the extra-damage model).
-- See CLAUDE.md's backlog for the planned extra-damage model, in-game rounding and what unreviewed characters' imports miss.
+- See [BACKLOG.md](BACKLOG.md) for the planned extra-damage model, in-game rounding and what unreviewed characters' imports miss.
 
 ## Evidence log
 

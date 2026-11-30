@@ -36,6 +36,18 @@ Prydwen's Manifest Ego texts are outdated (Rei's E6 is "+20% Damage Amount to al
 Manifestation screen, tap a level; the text may scroll, so ask for the rest if it's cut off). Save them as
 `card-screenshots/<slug>/ego-<N>.png`, write them into `ego`, and check every damage number against the character's buffs.
 
+## 1c. Reading the saved screenshots
+
+`card-screenshots/<slug>/` (the owner's PC only, git-ignored) holds screenshots for every character with a
+`src/data/characters/<slug>.ts`; other characters' folders are empty. Read only the files you need.
+- **Levels**: any `node-*.png` shows the whole Potential tree (`potential.png` too, where it exists). Badges are level / max, Ego bonus included; `potentials` in
+  `src/data/prydwen/<slug>.json` says what each node is. A node without a badge is unlocked when dark, locked when bright yellow.
+- **Ego level**: any `ego-<N>.png` shows all six levels: unlocked in color, locked grey with a padlock. Not every character has one; then use section 3.
+  The "00" badge on the stats screen isn't the Ego level (Cassius is E6 and shows it too).
+- **Stats**: `stats-detail.png` has the real Attack, Critical, Weakness, Extra and Damage over time numbers to check calculations against.
+- **Wording and card %s**: `card-*`, `epiphany-*`, `related-*`, `ego-skill*`, `ego-<N>` and `node-*`; the %s are at the owner's levels, so dividing by the upgrade factor gives the base.
+- **Snapshot**: they show the account when they were taken (see the file dates), so ask for new ones if the owner has levelled the character since.
+
 ## 2. Read everything
 
 - Every screenshot (Read tool). Usual set: the Cards overview (starting + epiphany cards, Ego skill; read it, then discard it), one detail page per
@@ -74,7 +86,7 @@ Before writing buffs, ask about every mechanic that's ambiguous. CLAUDE.md: neve
 - How "Double all effects" / "Increase all effects by 100%" / "for each X" scale the card %.
 - Whether a triggered effect is an extra play of a card, Fixed damage, an Extra Attack.
 - DoT (Agony, Burn...): how it ticks (when, per stack, does it halve), what raises it (ATK, element, DoT DMG, Vulnerable, upgrades) and whether it crits.
-  Only Tressa's Agony is modeled (a Fixed DoT, docs/FORMULA.md, Crit and Fixed); ask before modeling another (CLAUDE.md, Status / backlog).
+  Only Tressa's Agony is modeled (a Fixed DoT, docs/FORMULA.md, Crit and Fixed); ask before modeling another (docs/BACKLOG.md).
 Offer a recommended reading as the first option. Record the answers as "(User, <date>)" in docs/characters/<slug>.md
 (a rule for every character: docs/FORMULA.md).
 
@@ -113,7 +125,7 @@ Copy the shape of the worked examples. Rules:
 - Effect ids unique per owner; never rename an existing id (resets saved switches).
 - Heal, shield, draw, cost and AP effects get text only; mention unmodeled damage effects in `notes`.
 - A mechanic the engine can't express: propose the engine change to the owner first; then add it with a test,
-  and update CLAUDE.md's Code section.
+  and update docs/ARCHITECTURE.md.
 
 ## 7. Test, document, commit
 
