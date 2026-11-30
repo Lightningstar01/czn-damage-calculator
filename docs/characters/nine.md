@@ -15,4 +15,4 @@ What the owner confirmed about this character's cards. The general rules are in 
   - 3-1's +30% and 5-1's +5% / +5% on Slash are `Card +`, like the other characters' nodes (added before the upgrade). **Unconfirmed for Nine**, who has both locked; in-game test `nine-readings`.
   - Experienced Strike's Exhaust card buff has no stack limit in its text, so plays can stack it. **Unconfirmed**; in-game test `nine-readings`.
   - Exploit Opening (E2): the text is E2's, the keywords Prydwen's (no screenshot of the card); no damage, so switch Vulnerable on for the plays it reaches.
-  - Not counted: E6's Fixed damage (waits for the extra-damage model, CLAUDE.md), Counterattacks, Shields and Shield gain, Tenacity Damage. Procs (Fighting Spirit, Hew (Ambush), Counterblade V) are added as plays.
+  - Not counted: E6's Fixed damage (waits for the extra-damage model, docs/BACKLOG.md), Counterattacks, Shields and Shield gain, Tenacity Damage. Procs (Fighting Spirit, Hew (Ambush), Counterblade V) are added as plays.

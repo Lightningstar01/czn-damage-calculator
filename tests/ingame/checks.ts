@@ -282,7 +282,7 @@ export const CHECKS: InGameCheck[] = [
   {
     id: 'threshold-every-rounding',
     question: 'How does the game round "for every X above Y" thresholds, on stats with decimals (Attack, and % stats such as Critical Chance)?',
-    closes: 'src/engine/buffs.ts: presetBuffValue (a float such as 0.69 can come out one step short); CLAUDE.md, Status / backlog: "for every X above Y"',
+    closes: 'src/engine/buffs.ts: presetBuffValue (a float such as 0.69 can come out one step short); docs/BACKLOG.md: "for every X above Y"',
     setup: 'Rossweisse node 7 ("for every 20 Attack exceeding 600") or Mei Lin node 7, with Attack just below and just on a step. A hint: Hugo\'s node 7 (+4% Extra Damage at 700 Attack, +1% for every 50 above) shows Extra Damage 7.5% at Attack 877, which is 4% + 177/50 = 7.54%, not rounded down to 7% (owner\'s screenshot, 2026-11-08). Diana\'s node 7 the same: Extra Damage 11.5% at Critical Chance 47.6% = 4% + 37.6/5 = 11.52% (2026-11-09).',
     steps: ['Read the card % or Weakness Damage with Attack one point under a step, on the step, and one over.'],
     record: ['Attack (with decimals if shown)', 'The node\'s value at each point'],

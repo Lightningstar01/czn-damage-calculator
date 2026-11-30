@@ -24,5 +24,5 @@ What the owner confirmed about this character's cards. The general rules are in 
     Dance'); it reaches Inferno Rhapsody: Heaven too (**Unconfirmed**, in-game test fei-readings).
   - 5-1's "+5% Damage Amount to Fei's Azure Flame" (+5% more at Attack 500 or higher) raises the card's %, like Selena's 5-1 (**Unconfirmed**,
     in-game test fei-readings). 7's Void Damage is on the stats screen (FORMULA.md, Stats), so it isn't added.
-  - Not counted: E2's "Fixed Damage equal to 30% of the Damage dealt" by Inferno Rhapsody (waiting for the damage-parts model, CLAUDE.md),
+  - Not counted: E2's "Fixed Damage equal to 30% of the Damage dealt" by Inferno Rhapsody (waiting for the damage-parts model, docs/BACKLOG.md),
     Descent itself (it only makes Heavensfall), draws, Shields.

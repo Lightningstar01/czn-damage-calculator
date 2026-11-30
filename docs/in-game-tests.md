@@ -161,7 +161,7 @@ Closes: docs/characters/renoa.md (Potential 7)
 
 **Send:** Attack (with decimals if shown); The node's value at each point.
 
-Closes: src/engine/buffs.ts: presetBuffValue (a float such as 0.69 can come out one step short); CLAUDE.md, Status / backlog: "for every X above Y"
+Closes: src/engine/buffs.ts: presetBuffValue (a float such as 0.69 can come out one step short); docs/BACKLOG.md: "for every X above Y"
 
 ### card-other-element
 

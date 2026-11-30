@@ -14,4 +14,4 @@ What the owner confirmed about this character's cards. The general rules are in 
   - **Fate Distortion** (E2): 30%, plus 10% for each Cost of the Attack Card it raises (User, 2026-11-08: the calculator reads the card's Cost, `perCardCost`). The Cost is the one the card is played at (a Fate Imprint's raised Cost). **Unconfirmed**; in-game test `rita-readings`.
   - **Fate Imprint**: 120% (139% at Unique 8) x the Cost it's played at, set on each play. Chrono Circle (all but III and V) brings it into the deck.
   - **E4 Trace of Memory**: 5% on all of Rita's damage per stack, max 6, set on each play.
-  - Not counted: E6's 80% Fixed Damage for each Chronal Ascension used (it waits for the damage-parts model, CLAUDE.md), Chronicle and Chronal Ascension as resources, cost changes, procs (add the procced card as a play), Vulnerable unless set on the play.
+  - Not counted: E6's 80% Fixed Damage for each Chronal Ascension used (it waits for the damage-parts model, docs/BACKLOG.md), Chronicle and Chronal Ascension as resources, cost changes, procs (add the procced card as a play), Vulnerable unless set on the play.
