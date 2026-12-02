@@ -30,7 +30,6 @@ export default {
   playStacks: { [AGONY_3]: 0 },
   // Potential nodes in the game's wording (owner's screenshots, 2026-11-01)
   potentials: {
-    '3-1': { text: 'The Dagger Throw card gains the effect 2 Agony.' },
     '5-1': { text: "+5% Damage Amount to Tressa's Dagger Throw\nIf Tressa's Damage over Time is 15% or higher, add an additional +5% to the modifier" },
     '7': { text: "+4% Void Attribute Damage Amount\nIf Tressa's Damage over Time is 30% or higher, add an additional +4% to the modifier" },
   },
@@ -74,7 +73,6 @@ export default {
     // Shadow Reload, I–V (II: in game 168% = 150% x 1.12)
     'unique2': { creates: [ADVANCED] },
     'unique2-ep1': {
-      
       notes: 'Set Hits to 1 + the Shadow Daggers it exhausts',
     },
     'unique2-ep2': { creates: [ADVANCED] },
@@ -86,7 +84,6 @@ export default {
     'unique3': { effects: [inAgony('+50%', 'Vital Attack')] },
     'unique3-ep2': { effects: [inAgony('+70%', 'Vital Attack II')] },
     'unique3-ep4': {
-      
       counterHits: { counter: AGONY_3, hits: 1 },
     },
     'unique3-ep5': { effects: [perAgony('+10%', 'Vital Attack V')] },
@@ -97,7 +94,6 @@ export default {
     },
 
     'created2': {
-      
       effects: [perAgony('+10%', 'Advanced Shadow Dagger')],
       notes: 'Set the Agony on target with its own 4 added (1 before it = 5; Unconfirmed, in-game test tressa-readings)',
     },

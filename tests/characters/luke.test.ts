@@ -45,7 +45,7 @@ describe('Luke', () => {
     expect(text('start4-ep4')).toBe('[Bullet]\n100% Damage × 3\n+50% Critical Chance')
     expect(text('unique3-ep3')).toBe('50% Damage\nAdd 1 Hit for each Bullet card activated this turn\nWeakness Attack: +50% Damage Amount')
     expect(text('unique3-ep5')).toBe('50% Damage × 6\nWhen a Bullet card is activated, decrease Cost by 1 for 1 turn until activated')
-    expect(text('unique4')).toBe('[Unique / Bullet]\n500% Damage\nWhen 5 Handgun Bullet cards are activated, remove Unactivatable')
+    expect(text('unique4')).toBe('[Unactivatable / Unique / Bullet]\n500% Damage\nWhen 5 Handgun Bullet cards are activated, remove Unactivatable')
     expect(text('unique4', { egoLevel: 1 })).toContain('When 4 Handgun Bullet cards')
     expect(text('created1')).toBe('[Ephemeral / Exhaust / Bullet]\n85% Damage')
     expect(text('created2')).toBe('[Ephemeral / Exhaust / Bullet]\n60% Damage\nWeakness Attack: Increase Damage Amount by 100%')

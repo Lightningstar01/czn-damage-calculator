@@ -65,15 +65,12 @@ export default {
   cards: {
     // Ego skill: 350% at E4 (300% + E4's +50%), Mark 3 -> 4
     // 3-1: "Engagement Fire card is changed to deal Piercing Damage" (not unlocked by the owner)
-    'start1': { text: '{100%} Damage' },
 
     // High-Power Scope, I–V
     'start4-ep3': {
-      
       effects: [cardBuff('mark-dmg', 'Mark Damage for 1 turn', '+50%', 'Mark', { counter: 'High-Power Scope III', maxStacks: 1 })],
     },
     'start4-ep4': {
-      
       triggers: [{ card: 'coordinated', on: 'Attack', others: true, counter: 'High-Power Scope IV', maxStacks: 1 }],
     },
 
@@ -85,16 +82,13 @@ export default {
     'unique2': { effects: [passionWeakness] },
     'unique2-ep1': { effects: [passionWeakness] },
     'unique2-ep3': {
-      
       effects: [cardBuff('passion-cards', 'base Damage Amount for each Passion Attack Card activated this turn', '+40%', 'Drone Bombing III',
         { type: 'Base %', counter: 'Passion Attack Cards this turn' })],
     },
     'unique2-ep4': {
-      
       triggers: [{ card: 'coordinated', on: 'ALL', weakness: true, counter: 'Drone Bombing IV', maxStacks: 1 }],
     },
     'unique2-ep5': {
-      
       triggers: [{ card: 'coordinated-50', on: 'Passion & Attack' }],
     },
 
@@ -102,7 +96,6 @@ export default {
 
     // E1 Sleeping Memory: Initiation
     'unique4': {
-      
       effects: [cardBuff('mark-dmg', 'Mark Damage', '+80%', 'Mark')],
     },
   },

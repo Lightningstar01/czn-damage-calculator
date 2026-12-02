@@ -75,7 +75,6 @@ export default {
     // Dice Trick, I–V
     // In game "+80% base Damage Amount"
     'unique3-ep3': {
-      
       effects: [cardBuff('quests', 'base Damage Amount for each Quest completed', '+80%', 'Dice Trick III',
         { type: 'Base %', counter: 'Completed Quests', maxStacks: 5 })],
     },
@@ -88,11 +87,9 @@ export default {
     'unique3-ep5': { creates: empoweredCards },
 
     // E1 Sleeping Memory: adds the Discard Pile
-    'unique4': { text: 'Select 1 card(s) from Draw Pile{E1: or Discard Pile}, then move those cards to hand' },
 
     // Quest cards
     'created1': {
-      
       effects: [cardBuff('attacks', 'base Damage Amount for each Attack Card activated this turn', '+40%', 'Triple 0',
         { type: 'Base %', counter: 'Attack Cards activated this turn', maxStacks: 4 })],
     },

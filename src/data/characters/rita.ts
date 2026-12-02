@@ -46,7 +46,6 @@ export default {
   cards: {
     // Ego skill: 10% per Cost activated this battle, max 200% (E3: 20%, max 300%), on the next Attack Card
     'ego-skill': {
-      
       effects: [
         cardBuff('next-attack', 'Damage Amount of the next Attack Card for each Cost of cards activated this battle', '10%', 'Attack',
           { counter: 'Hour of Glory (Cost activated this battle)', maxStacks: 20, egoBelow: 3 }),
@@ -56,28 +55,21 @@ export default {
     },
 
     // Chrono Archon, I–V
-    'start4': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card' },
-    'start4-ep1': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nWhen Chronal Ascension is removed, 3 Chronicle' },
     // 100% in game at Unique 8: not raised
     'start4-ep2': {
       text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nAt the end of the turn, {100%} Damage to a random enemy for each Chronal Ascension',
       upgrade: null, perCount: 'Chronal Ascension', countsHits: true,
       notes: 'The upgrade itself deals no damage: each play stands for one end of turn; set the Chronal Ascension on it (one hit each)',
     },
-    'start4-ep3': { text: '[Unique / Initiation]\nWhen a card is Exhausted, 1 Chronicle' },
-    'start4-ep4': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nWhen a card is Discarded, 1 Chronicle' },
-    'start4-ep5': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nWhen a Retain effect is activated, 1 Chronicle' },
 
     // Time Axis Collapse, I–V
     'unique1': { effects: costInHand('Time Axis Collapse') },
     'unique1-ep1': { effects: costInHand('Time Axis Collapse I') },
     'unique1-ep2': {
-      
       effects: [cardBuff('low-cost-in-hand', 'Damage Amount for each 1-Cost or lower card in hand', '30%', 'Time Axis Collapse II',
         { counter: '1-Cost or lower cards in hand' })],
     },
     'unique1-ep3': {
-      
       effects: [cardBuff('next-3-attacks', 'Damage Amount of the next 3 Attack Cards of this unit', '100%', 'Attack',
         { counter: 'Time Axis Collapse III', maxStacks: 1 })],
     },
@@ -96,9 +88,6 @@ export default {
     'unique3-ep4': { creates: [FATE_IMPRINT] },
 
     // Time Paradox: E1 adds 8 Chronal Ascension when 6 Chronicle are decreased
-    'unique4': {
-      text: '[Unique]\nDecrease all Chronicle\nChronal Ascension for each decreased{E1:. If decreased by 6, 8 Chronal Ascension}',
-    },
 
     // Fate Imprint: 120% (139% in game at Unique 8) x the play's Cost
     [FATE_IMPRINT]: {
@@ -109,7 +98,6 @@ export default {
     // Fate Distortion (E2): joins the deck from E2
     'card1': {
       egoLevel: 2,
-      text: '[Exhaust / Ephemeral]\nIncrease Damage Amount of the next Attack Card of this unit activated by 30%\nIncrease Damage Amount by an additional 10% for each Cost of that card',
       effects: [
         cardBuff('next-attack', 'Damage Amount of the next Attack Card', '30%', 'Attack', { counter: 'Fate Distortion' }),
         cardBuff('next-attack-cost', 'Damage Amount of the next Attack Card for each Cost of that card', '10%', 'Attack',

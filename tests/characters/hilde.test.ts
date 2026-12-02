@@ -37,7 +37,7 @@ describe('Hilde', () => {
     expect(text('unique1-ep4')).toBe('[Ignition]\n205% Piercing Damage and 3 Ionization to all enemies')
     expect(text('unique1-ep5')).toContain('137% Damage to all enemies')
     expect(text('unique4')).toBe('[Unique]\nDraw 3\n137% Damage to all enemies\n+60% Damage Amount for each Attack Card Drawn through an ability this turn (max 8 cards)')
-    expect(text('created1')).toBe('[Exhaust]\n137% Extra Attack to the enemy with the lowest HP\nDraw 1\nAttunement: Proc this card')
+    expect(text('created1')).toBe('[Unactivatable / Exhaust]\n137% Extra Attack to the enemy with the lowest HP\nDraw 1\nAttunement: Proc this card')
     expect(text('created2')).toContain('57% Extra Attack to all enemies')
     expect(text('created3')).toContain('570% Extra Attack to the enemy with the highest HP')
   })

@@ -28,7 +28,7 @@ describe('Selena', () => {
       return renderCardText(p.text, { egoLevel: a.egoLevel, nodeOn: () => true, pct: (base, fixed) => shownPct(base, c, a, selena, buffs, settings, fixed) })
     }
     expect(text('ego-skill')).toBe('350% Damage\n4 Mark')
-    expect(text('start1')).toBe('112% Damage')
+    expect(text('start1')).toBe('112% Piercing Damage')
     expect(text('start3')).toBe('112% Shield')
     expect(text('unique1')).toBe('168% Damage\nAttunement: 1 Mark to a random enemy')
     expect(text('unique1-ep1')).toBe('112% Damage\nAttunement: 300% Damage to a random enemy')

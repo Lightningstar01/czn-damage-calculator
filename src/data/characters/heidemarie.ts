@@ -65,7 +65,6 @@ export default {
   cards: {
     // Ego skill: "+80% Damage Amount for each card Discarded this battle (max 20 cards)"; E3: +200%, and +100% (max 30 cards)
     'ego-skill': {
-      
       effects: [
         cardBuff('discarded', 'Damage Amount for each card Discarded this battle', '+80%', 'Elysium of Blades',
           { counter: DISCARDED_THIS_BATTLE, maxStacks: 20, egoBelow: 3 }),
@@ -75,7 +74,6 @@ export default {
     },
     // 3-1 Basic Card Proficiency: "+30% Damage Amount to Effulgent Blade for 1 turn" (unlocked by the owner)
     'start1': {
-      
       effects: [cardBuff('p3-1-blade', 'Damage Amount to Effulgent Blade for 1 turn', '+30%', 'Effulgent Blade',
         { category: 'Potential', node: '3-1', counter: 'Sword Flash this turn', maxStacks: 1 })],
     },
@@ -89,12 +87,10 @@ export default {
     },
     // "Proc 5 Effulgent Blade in Graveyard against the target as an Extra Attack": 5 x the Blade's 139%, with its buffs (owner, 2026-11-09)
     'start4-ep3': {
-      
       triggers: [{ card: 'blade-proc', on: 'Sword Rain III', own: true }],
     },
     'start4-ep4': { creates: [BLADE] },
     'start4-ep5': {
-      
       effects: [cardBuff('graveyard', 'Damage Amount for each Effulgent Blade in Graveyard', '+100%', 'Sword Rain V',
         { counter: 'Effulgent Blades in Graveyard' })],
     },
@@ -103,21 +99,17 @@ export default {
 
     // Thread of Light, I–V
     'unique2': {
-      
       effects: [cardBuff('linked', 'Damage Amount for each Linked card in hand', '+120%', 'Thread of Light', { counter: LINKED_IN_HAND })],
     },
     'unique2-ep1': {
-      
       effects: [cardBuff('linked', 'Damage Amount for each Linked card in hand', '+180%', 'Thread of Light I', { counter: LINKED_IN_HAND })],
     },
     // "3x the Damage": the whole hit x3 (owner, 2026-11-09)
     'unique2-ep2': {
-      
       effects: [cardBuff('triple', 'If 3 or more Linked cards are in hand, 3x the Damage', '+200%', 'Thread of Light II',
         { type: 'Final', counter: 'Thread of Light II: 3+ Linked cards in hand', maxStacks: 1 })],
     },
     'unique2-ep3': {
-      
       effects: [cardBuff('linked-cards', 'Damage Amount to Linked cards', '+80%', 'Linked',
         { counter: 'Thread of Light III in hand or Graveyard', maxStacks: 1 })],
     },
@@ -150,11 +142,10 @@ export default {
     },
 
     // Effulgent Compression (Mythic): unplayable in game; 3 Effulgent Light change it into Effulgent Release
-    'unique4': { cost: null, creates: ['unique4-plus1'], text: '[Unique / Linked / Retrieve 3]\nWhen moved to Graveyard, 1 Effulgent Light' },
+    'unique4': { cost: null, creates: ['unique4-plus1'] },
     // On discard: an Extra Attack
     // E1: +200% (812% = 700% x 1.16) and +120% "base" per Blade
     'unique4-plus1': {
-      
       effects: [
         cardBuff('exhausted', 'base Damage Amount for each Effulgent Blade Exhausted', '+100%', 'Effulgent Release',
           { type: 'Base %', counter: 'Effulgent Blades exhausted', egoBelow: 1 }),

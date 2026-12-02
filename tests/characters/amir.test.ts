@@ -58,7 +58,7 @@ describe('Amir', () => {
     expect(text('unique1-ep3')).toContain('101% Defense-Based Damage × 2')
     expect(text('unique3')).toBe('224% Defense-Based Damage to all enemies\nFor 1 turn, Metallization targets all enemies and +20% Damage Amount')
     expect(text('unique3-ep3')).toContain('224% Defense-Based Damage to all enemies\nAt the end of the turn')
-    expect(text('unique3-ep3')).toContain('120% Defense-Based Damage to all enemies for each')
+    expect(text('unique3-ep3')).toContain('120% Defense-based Damage to all enemies for each')
     expect(text('unique3-ep4')).toContain('90% Defense-Based Damage × 4 to all enemies')
     expect(text('unique3-ep5')).toContain('112% Defense-Based Damage × 3 to all enemies')
     expect(text('unique4')).toBe('[Exhaust]\nDecrease Damage Taken by 40% for 1 turn\nDecrease up to 3 Metallization\nAdditionally decrease Damage Taken by 20% for each')

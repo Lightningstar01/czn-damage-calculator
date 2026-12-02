@@ -76,7 +76,6 @@ export default {
   cards: {
     // Ego skill: the Fixed damage goes on the next Equilux play (followUp).
     'ego-skill': {
-      
       followUp: { appliesTo: 'Equilux', share: 0.3, ego: { level: 3, share: 0.6 } },
     },
     'start1': { notes: 'Potential 3-1: costs 0' },
@@ -108,25 +107,21 @@ export default {
     },
     'unique2-ep2': { notes: 'Add the procced shard as a play' },
     'unique2-ep4': {
-      
       effects: [cardBuff('bind', 'Base Damage Amount per Bind card stacked', '+50%', 'Radiant Sword Flow IV',
         { type: 'Base %', maxStacks: 10, counter: 'Bind cards stacked' })],
     },
     'unique2-ep5': {
-      
       effects: [cardBuff('justice', 'Damage Amount for each Justice Card in hand', '15%', 'ALL', { maxStacks: 5, counter: 'Justice Cards in hand' })],
     },
 
     // Blade of the Cycle, I–V (Brand of the Cycle is a character effect, set per play)
     'unique3-ep2': { creates: tassel },
     'unique3-ep5': {
-      
       notes: 'On Shield Break, add it again as a play',
     },
 
     // Kyrken's Apostle: Kyrken's Aegis below E1 is the owner's text (2026-10-27); E1 raises it and adds Gain 1 AP
     'unique4': {
-      
       effects: [
         cardBuff('aegis-atk', "Kyrken's Aegis: Damage Amount of Attack Cards", '20%', 'Attack', { egoBelow: 1 }),
         cardBuff('aegis-final', "Kyrken's Aegis: final Damage Amount of Flicker Blade", '15%', 'Equilux', { type: 'Final', egoBelow: 1 }),
@@ -137,7 +132,6 @@ export default {
     // A Bind card: no cost, can't be played
     'created1': {
       cost: null,
-      text: '[Bind (1/20) / Retain]\nWhen coalesced into the Equilux card, for each stack, +80% base Damage Amount to the Equilux card for 1 turn',
       notes: 'Count Sword Tassels in the Sword Tassel stacks of each Flicker Blade play',
     },
 

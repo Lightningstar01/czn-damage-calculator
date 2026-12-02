@@ -82,7 +82,6 @@ export default {
       effects: [...activated('Fracture', '+50%', 9), ...activated('Agony', '+20%', 22), ...activated('Scorched', '+30%', 15)],
       notes: 'Set the Fracture, Agony and Scorched activated this turn; together they stop at +300% (+450% from E3)',
     },
-    'start1': { text: '{100%} Damage{P3-1:\n1 Fracture, 1 Agony|}' },
 
     // Rift of Severance, I–V
 
@@ -93,7 +92,6 @@ export default {
     // Insatiable Cravings, I–V
     // "increase Damage Amount by 1% for 1 turn (max 30%)": multiplicative, all her damage but Agony (owner, 2026-11-09)
     'unique3-ep5': {
-      
       effects: [cardBuff('harmful', 'Damage Amount for each harmful effect applied this turn', '1%', 'ALL', { counter: HARMFUL, maxStacks: 30 })],
     },
 

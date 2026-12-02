@@ -63,7 +63,6 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-10-30), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     'ego-skill': {
-      
       effects: [
         cardBuff('per-shadow', 'Damage Amount for each Shadow of the Moon created', '+100%', 'Moonlight of High Tide',
           { counter: 'Shadows created', maxStacks: 10, egoBelow: 3 }),
@@ -71,7 +70,6 @@ export default {
           { counter: 'Shadows created', maxStacks: 10, egoLevel: 3 }),
       ],
     },
-    'start1': { text: moonslashText },
     'start3': { notes: 'Shield only, no damage' },
 
     // Karmic Flames, I–V
@@ -112,7 +110,6 @@ export default {
       effects: nextBind('+100%', 'Oni Hunt I'),
     },
     'unique3-ep2': {
-      
       effects: nextBind('+120%', 'Oni Hunt II'),
     },
     'unique3-ep3': {
@@ -121,19 +118,16 @@ export default {
     'unique3-ep4': { creates: ['start1-created'] },
     'unique3-ep5': {
       creates: shadows,
-      text: '[Unique]\n80% Damage Amount to Shadow of the Moon+\nAt the start of the turn, 4 Will-O\'-Wisp',
       effects: [cardBuff('shadow-plus', 'Damage Amount to Shadow of the Moon+', '80%', 'Shadow of the Moon+')],
     },
 
     // Bind 1 / Bind 3 in the import are the card's stack count: the tag is Bind
     'unique4': {
       tags: 'Bind, Retain', creates: ['unique4-plus'], notes: addedHits,
-      text: '[Bind (1/5) / Retain]\n{80%} Damage\n+80% Damage Amount for each Bind stack',
       effects: perBind('Shadow of the Moon'),
     },
     'unique4-plus': {
       tags: 'Unique, Bind, Retain', notes: `${addedHits}; E6: 1 more at 3 Lunarshard`,
-      text: '[Unique / Bind (3/5) / Retain]\n{E1:{200%}|{180%}} Damage × 2\nRecover {E1:8|5}% of Max HP\n+80% Damage Amount for each Bind stack',
       effects: perBind('Shadow of the Moon+'),
     },
   },

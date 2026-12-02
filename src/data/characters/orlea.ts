@@ -37,7 +37,6 @@ export default {
     + 'in hand (I and base) or Creations (II, V), E4 Creation in hand. Not counted: E6 Fixed damage when a Creation is used',
   // Potential nodes in the game's wording (owner's screenshots, 2026-10-30)
   potentials: {
-    '3-1': { text: "Add 50% chance to Healing of Light card to create 1 Creation★ card in hand." },
     '5-1': { text: "+10% Heal Amount to Orlea's Healing of Light" },
     '7': { text: "If Orlea's Attack is 700 or higher, or her Defense is 300 or higher, then at the start of battle, +6% Critical Chance to allies" },
   },
@@ -60,8 +59,7 @@ export default {
   ],
   // Card text: the in-game wording (owner's screenshots, 2026-10-28), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
-    'ego-skill': { creates: creations, text: 'Create 1 of each Creation★★' },
-    'start1': { text: '{100%} Damage' },
+    'ego-skill': { creates: creations },
     // In-game name Healing of Light; Potential 3-1's 50% chance is on this card.
     // 5-1 "Healing of Light's Healing +10%" read as +10% base (Unconfirmed; off in the owner's screenshots)
     'start2': {
@@ -96,7 +94,6 @@ export default {
     },
     'unique2-ep4': { creates: creations },
     'unique2-ep5': {
-      
       notes: 'Set the Creations created on each play',
       effects: [cardBuff('created', 'For each Creation created, Damage Amount', '+120%', 'Annoying V', { counter: 'Creations created (Annoying V)' })],
     },
@@ -107,7 +104,7 @@ export default {
     'unique3-ep2': { creates: creations },
     'unique3-ep3': { creates: creations },
     'unique3-ep4': { creates: creations },
-    'unique3-ep5': { creates: creations, text: '[Retain]\nCreate 1 Creation★\nRetain: Change this card to Sturdie★★★, then 3 Weaken to all enemies' },
+    'unique3-ep5': { creates: creations },
 
     // E1 Sleeping Memory adds Retain
 

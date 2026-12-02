@@ -36,9 +36,7 @@ export default {
     + 'counted: Cost changes, draws, Shields',
   // Potential nodes in the game's wording (owner's screenshots, 2026-10-30)
   potentials: {
-    '3-1': { text: 'Adds the following effects:\nInspiration: Decrease Cost by 1, to Longsword Slash\nInspiration: Increase Damage Amount by 30%, to Rapid Slash' },
     '5-1': { text: "+5% Damage Amount to Yuki's Longsword Slash and Rapid Slash\nIf Yuki's Attack is 500 or higher, add an additional +5% to the modifier" },
-    '7': { text: "If Yuki's Attack is 600 or higher, +5% Damage Amount to Flash Slash and Iceberg Cleave.\nFor every 20 Attack above 600, add an additional +1% to the modifier (additional +5% max)" },
   },
   // Manifest Ego in the game's wording (owner's screenshots, 2026-10-31)
   ego: {
@@ -80,8 +78,6 @@ export default {
   cards: {
     // Ego skill: the last line runs off the owner's screenshot: its end is E3's wording
     'ego-skill': {
-      text: '{E3:600%|{450%}} Damage to all enemies\nMove all Attack Cards of this unit in hand to the top of Draw Pile\n'
-        + '+{E3:150|100}% base Damage Amount for each card moved to top of Draw Pile',
       effects: [
         cardBuff('per-card', 'base Damage Amount for each card moved to top of Draw Pile', '+100%', 'Skyscraper Cleave',
           { type: 'Base %', counter: 'Cards moved to Draw Pile', egoBelow: 3 }),
@@ -92,23 +88,18 @@ export default {
 
     // Prepare to Subdue, I–V
     'start4': {
-      
       effects: drawnBuff('40%', 'Prepare to Subdue'),
     },
     'start4-ep1': {
-      
       effects: drawnBuff('80%', 'Prepare to Subdue I'),
     },
     'start4-ep2': {
-      
       effects: [cardBuff('attack-cards', 'Damage Amount of Attack Cards of this unit for 1 turn', '30%', 'Attack', { counter: 'Prepare to Subdue II' })],
     },
     'start4-ep3': {
-      
       effects: drawnBuff('-10%', 'Prepare to Subdue III'),
     },
     'start4-ep4': {
-      
       effects: drawnBuff('40%', 'Prepare to Subdue IV'),
     },
 
@@ -121,7 +112,6 @@ export default {
     },
     'unique1-ep4': {
       pct: 4,
-      text: '[Retain]\n{400%} Damage\n+150% Damage Amount for each card of this unit Drawn that turn (max 5)',
       effects: [cardBuff('per-drawn', 'Damage Amount for each card of this unit Drawn that turn', '+150%', 'Flash Slash IV',
         { counter: 'Cards Drawn this turn', maxStacks: 5 })],
     },
@@ -148,7 +138,6 @@ export default {
       pct: 0, hits: 0, triggers: onInspiration('freezing-hit-iii'), 
     },
     'unique3-ep4': {
-      
       effects: [cardBuff('all-target', 'Damage Amount of All-Target Attack Cards of this unit', '50%', allTargetAttacks)],
     },
 

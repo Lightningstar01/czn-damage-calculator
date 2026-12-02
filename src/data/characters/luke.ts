@@ -84,7 +84,6 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-09), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     'ego-skill': {
-      
       effects: [
         cardBuff('per-card', 'base Damage Amount for each card in hand', '+25%', 'Lethal Design',
           { type: 'Base %', counter: 'Cards in hand', category: 'Ego Skill', egoBelow: 3 }),
@@ -146,7 +145,7 @@ export default {
 
     // Finisher Round (Mythic, no epiphanies): 500% in game; E1 "the activation condition of 5 Handgun Bullet cards changes to 4"
     // E1's +50% is the owner's additive buff (e1-finisher), not a higher card %
-    'unique4': { egoCard: {}, text: '[Unique / Bullet]\n{500%} Damage\nWhen {E1:4|5} Handgun Bullet cards are activated, remove Unactivatable' },
+    'unique4': { egoCard: {} },
 
     // Handgun Bullets (Chain Fire's Related Cards)
     [MAGNUM]: { text: ephemeral('{85%} Damage') },
@@ -162,7 +161,6 @@ export default {
     // E6's card (not in the screenshots: the imported wording), on from E6
     'card1': {
       name: 'High-Velocity Armor Piercing (HVAP) Round', egoLevel: 6,
-      text: '[Ephemeral / Exhaust / Bullet / Weakness Attack]\n{200%} Damage\nGuaranteed Critical',
       effects: crit('+100%', 'High-Velocity Armor Piercing (HVAP) Round'),
     },
   },

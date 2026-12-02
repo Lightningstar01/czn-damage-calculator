@@ -22,7 +22,6 @@ export default {
   // Manifest Ego in the game's wording (owner's screenshots, 2026-11-01)
   ego: {
     1: { text: 'The following effect is added to Rampage Trigger: On Ravage, move from Draw Pile to hand.' },
-    2: { text: 'When allies activate a Lead card, gain 1 Next Turn Stampede, and when allies activate a Finale card, gain 2 Next Turn Stampede.\nStampede: +5% Damage Amount to ally Attack Cards and apply 2x that amount for Anika. At the end of the turn, remove effect (max 5 stacks).' },
     3: { text: EGO_POTENTIALS_PLUS_3 },
     4: { text: 'For Buffalo Dive, +50% Damage Amount and increase Tenacity Damage by 1.' },
     5: { text: EGO_POTENTIALS_PLUS_3 },
@@ -48,12 +47,10 @@ export default {
 
     // Ignition Slash, I-V
     'start4-ep3': {
-      
       effects: [cardBuff('lead-cards', 'Damage Amount for each Lead card in All Piles', '+80%', 'Ignition Slash III', { counter: 'Lead cards in All Piles' })],
     },
     // In game 100% at Signature level 7, where the others are raised: the hit is an effect's, not the card's
     'start4-ep5': {
-      
       triggers: [{ card: 'coordinated', on: 'Basic Attack' }],
     },
 
@@ -65,11 +62,9 @@ export default {
 
     // Warming Up, I-V
     'unique3-ep2': {
-      
       effects: [cardBuff('next-attack', 'Damage Amount of the next base 2-Cost or higher Attack Card', '50%', 'Attack & 2+ cost', { counter: 'Warming Up II (2 with Efficiency)', maxStacks: 2 })],
     },
     'unique3-ep4': {
-      
       effects: [cardBuff('attack-cards', 'Damage Amount for each Attack Card in hand', '25%', 'Attack', { counter: 'Warming Up IV: Attack Cards in hand' })],
     },
 

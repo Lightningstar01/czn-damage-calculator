@@ -50,7 +50,6 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-08), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     'ego-skill': {
-      
       effects: [cardBuff('counterattack', 'Damage Amount for each Counterattack on this unit', '20%', 'Absolute Zero',
         { counter: 'Counterattack owned', maxStacks: 10, egoBelow: 3 })],
     },
@@ -62,14 +61,12 @@ export default {
     'start4-ep1': { creates: [COUNTERATTACK] },
     'start4-ep2': { creates: [COUNTERATTACK] },
     'start4-ep3': {
-      
       creates: [COUNTERATTACK],
       effects: [cardBuff('counterattacks', 'Damage Amount to Counterattacks of this unit', '30%', 'Counterattack')],
     },
     // In game 200% at Signature level 1, where the others are raised (and "at the end of the turn"): no upgrade
     'start4-ep4': { text: '[Unique / Lead]\n3 Crystallization\nAt the end of the turn,\n{200%} Defense-Based Damage to all enemies', upgrade: null, notes: 'One play per turn' },
     'start4-ep5': {
-      
       creates: [COUNTERATTACK],
       effects: [cardBuff('next-counterattack', 'Damage Amount of the next Counterattack', '100%', 'Counterattack',
         { counter: 'Ice Fragment V (next Counterattack)', maxStacks: 1 })],
@@ -77,7 +74,6 @@ export default {
 
     // Glacial Iron Fist, I-V
     'unique1-ep3': {
-      
       effects: [cardBuff('shield', 'Shield owned: Damage Amount', '50%', 'Glacial Iron Fist III', { counter: 'Holding Shield', maxStacks: 1 })],
     },
 
@@ -87,13 +83,11 @@ export default {
     'unique2-ep2': { creates: [COUNTERATTACK] },
     // Fixed Damage = Shield held (Maribell's Shelter Strike); the Shield % is raised by the upgrade, the Fixed Damage isn't (potentialFixed)
     'unique2-ep4': {
-      
       scaling: 'Fixed', pct: 1, hits: 1, fixedOf: 'Shield owned',
     },
     'unique2-ep5': { text: `{200%} Shield\n3 Counterattack\n${ALL_ENEMIES(3)}`, creates: [COUNTERATTACK] },
 
     // Frost Charge, I-V
-    'unique3-ep4': { text: '{100%} Defense-Based Damage x 3 to random enemies\n1 Vulnerable to targets that were Hit' },
     'unique3-ep5': { creates: [COUNTERATTACK] },
 
     // E1: Initiation and +1 Crystallization (2 -> 3)

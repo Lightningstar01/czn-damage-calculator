@@ -73,7 +73,6 @@ export default {
   cards: {
     // Ego skill: the 7 times' extra Hit is set per play
     'ego-skill': {
-      
       effects: [
         cardBuff('idol', "Everyone's Idol: Damage Amount of Rhythm cards", '7%', 'Rhythm Card', { counter: "Everyone's Idol", maxStacks: 1, egoBelow: 3 }),
         cardBuff('idol-e3', "Everyone's Idol: Damage Amount of Rhythm cards", '11%', 'Rhythm Card', { counter: "Everyone's Idol", maxStacks: 1, egoLevel: 3 }),
@@ -112,7 +111,6 @@ export default {
       tags: 'Haste, Rhythm Card', 
     },
     'unique2-ep4': {
-      
       notes: 'Set the hits on each play (1 + Rhythm cards activated, max 6)',
     },
     'unique2-ep5': {
@@ -125,7 +123,6 @@ export default {
     },
     'unique3-ep3': { notes: 'Set the hits on those plays' },
     'unique3-ep5': {
-      
       effects: [cardBuff('drawn', 'Drawn Rhythm card: Damage Amount', '100%', 'Rhythm Card', { counter: 'Encore V', maxStacks: 1 })],
     },
 
@@ -134,8 +131,6 @@ export default {
     'unique4': {
       pct: 1, hits: 1, upgrade: null, perCount: 'Performance Buzz', maxCount: 10, replaceNotes: true,
       notes: 'Damage: its Performance Buzz at the end of the turn, 100% (E1 150%) x Buzz (set per play, max 10)',
-      text: '[Unique / Retain]\n+1 Performance Buzz\nIf a Rhythm card is activated or moved to hand, increase Performance Buzz by 1 '
-        + 'until this card is activated (max 9 times)',
     },
 
     // Rhythm cards

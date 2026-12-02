@@ -37,7 +37,6 @@ export default {
     3: { text: 'Change the following effect for Heavenly Flame Dragon: Add 1 Hit to the next 6 Basic Attack Cards activated, instead of 4 Basic Attack Cards' },
     4: { text: "If Mei Lin's attack Ravages an enemy, gain 1 Flame Dragon Awakens.\nFlame Dragon Awakens: For 1 turn, +20% Damage Amount to Mei Lin's Attack Cards and +20% Damage Amount against targets in a Ravaged state." },
     5: { text: EGO_POTENTIALS_PLUS_3 },
-    6: { text: 'Whenever Mei Lin gains Flame Dragon Awakens 2times, 100% Fixed Damage to all enemies and apply 3 Ember' },
   },
   effects: [
     // Ember (owner, 2026-10-25): "When hitting or putting a target in a Ravage state, deal +30% Damage for each stack of
@@ -63,27 +62,21 @@ export default {
     // Strike, Flame Dragon Guardian, Heavenly Flame Dragon (Ego skill)
     'start3': { notes: 'Shield only, no damage' },
     'ego-skill': {
-      
       notes: 'Ego skill (6 EP). Add the extra hit on each of the next 4 Strike plays (6 from E3)',
     },
 
     // Flame Dragon's Jewel, I–V
     'start4': {
-      
       effects: [cardBuff('atk', 'Attack Card Damage Amount', '20%', 'Attack'), passionWeakness] },
     'start4-ep1': {
-      
       effects: [cardBuff('atk', 'Attack Card Damage Amount', '30%', 'Attack'), passionWeakness] },
     'start4-ep2': {
-      
       notes: 'Tenacity Damage is not counted', effects: [cardBuff('atk', 'Attack Card Damage Amount', '20%', 'Attack')] },
     'start4-ep3': {
-      
       notes: 'Attack cards apply 1 Ember (count it in the Ember stacks per play)',
       effects: [cardBuff('atk', 'Attack Card Damage Amount', '20%', 'Attack'), passionWeakness],
     },
     'start4-ep4': {
-      
       notes: 'Tenacity Damage and Embers are not counted',
       effects: [{ kind: 'Stat', id: 'crit', name: 'Crit Chance', category: 'Card Epiphany', stat: 'Crit Rate', value: '30%' }],
     },
@@ -106,11 +99,9 @@ export default {
 
     // Unity of Attack and Defense, I–V
     'unique2-ep1': {
-      
       effects: [cardBuff('basic', 'Damage Amount of the drawn cards', '50%', 'Basic', { hint: 'the 2 drawn cards, 1 turn' })],
     },
     'unique2-ep3': {
-      text: 'Draw 2 Basic Card(s) of this unit\nSelect and Exhaust up to 2 card(s) in hand\nFor each Exhausted, 2 Morale and 2 Resolve for 1 turn',
       notes: 'Add the Morale on the Buffs tab (2 per card exhausted)' },
     'unique2-ep4': { notes: 'Add the 2 Strikes as plays' },
     'unique2-ep5': { effects: [cardBuff('basic', 'Basic Card Damage Amount', '100%', 'Basic')] },

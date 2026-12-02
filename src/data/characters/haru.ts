@@ -74,7 +74,6 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-10-30), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     'ego-skill': {
-      
       effects: [
         cardBuff('per-effect', 'Damage Amount for each beneficial effect in possession', '+60%', 'Power Strike',
           { counter: 'Beneficial effects', maxStacks: 10, egoBelow: 3 }),
@@ -89,7 +88,6 @@ export default {
     'start4-ep1': { text: `[Pulverize]\n{400%} Damage\n${activations('+150%')}`, effects: perActivation('+150%', 'Anchor Shot I') },
     'start4-ep2': { notes: 'Streak: set 2 hits on the play' },
     'start4-ep3': {
-      text: '[Retain / Pulverize]\n{350%} Damage\nDiscard all cards of other Combatants, then +150% Damage Amount for each card Discarded',
       effects: [cardBuff('per-discard', 'Damage Amount for each card Discarded', '+150%', 'Anchor Shot III', { counter: 'Cards Discarded' })],
     },
     'start4-ep4': {
@@ -155,7 +153,6 @@ export default {
       effects: [cardBuff('next-attack', 'Damage Amount of the next Attack Card of this unit', '100%', 'Attack', { counter: 'Charge Energy II', maxStacks: 1 })],
     },
     'unique3-ep3': {
-      
       effects: [cardBuff('per-hand', 'Damage Amount to Attack Cards of this unit for each card of this unit in hand', '+70%', 'Attack',
         { counter: 'Cards of this unit in hand' })],
     },
@@ -164,13 +161,11 @@ export default {
       effects: [chargeEnergy('50%', 'Charge Energy IV')],
     },
     'unique3-ep5': {
-      
       effects: [cardBuff('attack-cards', 'Damage Amount of Attack Cards of this unit', '40%', 'Attack')],
     },
 
     // Lift Anchor: 120% from E1
     'unique4': {
-      
       effects: [
         cardBuff('in-hand', 'Damage Amount of Anchor Shot in hand', '80%', ANCHOR_SHOT, { counter: 'Lift Anchor', maxStacks: 1, egoBelow: 1 }),
         cardBuff('in-hand-e1', 'Damage Amount of Anchor Shot in hand', '120%', ANCHOR_SHOT, { counter: 'Lift Anchor', maxStacks: 1, egoLevel: 1 }),

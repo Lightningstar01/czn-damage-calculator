@@ -69,7 +69,6 @@ export default {
     'start4-ep2': { creates: [COUNTERATTACK] },
     'start4-ep3': { creates: [COUNTERATTACK] },
     'start4-ep4': {
-      
       effects: [cardBuff('shield', 'Damage Amount equal to 30% of Shield owned', '30%', 'Resolute Blitz IV', { type: 'Flat', counter: 'Shield owned' })],
     },
     // In game 210% at Signature level 6, where the others are raised: no upgrade, like Mei Lin's Jewel V
@@ -77,7 +76,6 @@ export default {
 
     // Maribell Shelter MK.II, I-V
     'unique1-ep4': {
-      
       effects: [cardBuff('counterattack', 'Damage Amount for each Counterattack of this unit', '+50%', 'Maribell Shelter MK.II IV', { counter: 'Counterattack owned', maxStacks: 10 })],
     },
 
@@ -88,7 +86,6 @@ export default {
     'unique2-ep3': { creates: [COUNTERATTACK] },
     'unique2-ep4': { creates: [COUNTERATTACK] },
     'unique2-ep5': {
-      
       creates: [COUNTERATTACK],
       effects: [cardBuff('counterattacks', 'Damage Amount to Counterattacks of this unit', '+20%', 'Counterattack')],
     },

@@ -64,7 +64,6 @@ export default {
   cards: {
     // Ego skill
     'ego-skill': {
-      text: '{250%} Damage to all enemies\nIncrease Damage of Commence the Hunt by 30%',
       effects: [cardBuff('cth-30', 'Increase Damage of Commence the Hunt', '30%', 'Commence the Hunt', { counter: 'Last Resort used', maxStacks: 1 })],
     },
     // 3-1 adds the Commence the Hunt chance
@@ -78,7 +77,6 @@ export default {
 
     // Fan of Daggers, I–V
     'unique1-ep4': {
-      
       effects: [cardBuff('cth-state', 'If in a Commence the Hunt state, increase Damage Amount', '100%', 'Fan of Daggers IV', inHunt)],
     },
     // 60% at Signature 5, as the game shows: not raised (owner, 2026-11-08)
@@ -89,7 +87,6 @@ export default {
 
     // Quick Fix, I–V
     'unique2-ep2': {
-      
       counterHits: { counter: CTH, hits: 1 },
     },
     'unique2-ep5': { notes: "Set the play's hits: 1 + Commence the Hunt" },
@@ -98,7 +95,6 @@ export default {
 
     // E1 Sleeping Memory: +10% to the 40%
     'unique4': {
-      text: `[Unique]\n${fixersApproach} by {E1:50|40}%`,
       effects: [
         cardBuff('cth-40', fixersApproach, '40%', 'Commence the Hunt', { egoBelow: 1 }),
         cardBuff('cth-50', fixersApproach, '50%', 'Commence the Hunt', { egoLevel: 1 }),

@@ -76,15 +76,12 @@ export default {
 
     // Creation and Destruction, I–V
     'unique2': {
-      
       notes: 'Harmonization (Cost = AP): switch it on per play', effects: [harmonization('Creation and Destruction')],
     },
     'unique2-ep1': {
-      
       notes: 'Harmonization (Cost = AP): switch it on per play', effects: [harmonization('Creation and Destruction I')],
     },
     'unique2-ep3': {
-      
       notes: 'Set the turns Retained on each play',
       effects: [cardPct('retain', 'Retain: Increase all effects', 'Creation and Destruction III', 'Retained (C&D III)', 4)],
     },

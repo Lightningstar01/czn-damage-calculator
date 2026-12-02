@@ -24,12 +24,10 @@ export default {
   potentials: {
     '3-1': { text: "Add Blessing to Gather Around and Fairy's Protection cards." },
     '5-1': { text: "+5% Shield Gain Amount to Adelheid's Fairy's Protection\nIf Adelheid's Defense is 250 or higher, add an additional +5% to the modifier" },
-    '7': { text: "If Adelheid's Defense is 300 or higher, +5% Void-Attribute Damage Amount, and for every 10 Defense exceeding 300, add an additional 2% to the modifier (additional +10% max)" },
   },
   // Manifest Ego in the game's wording (owner's screenshots, 2026-10-31)
   ego: {
     1: { text: 'For the Garden of Secrets card, decrease Cost by 1 and add +100% Shield Gain Amount.' },
-    2: { text: 'Gains the Bliss of Dreams effect for each Blessing Adelheid applies or creates.\nAt the start of the battle, gain the Bliss of Dreams effect for each Blessing card in Deck.\nBliss of Dreams: Increase Damage Amount of allies by 3% (max 10 stacks).' },
     3: { text: '+200% Shield Gain Amount to Happy Ending.\nChanges the restrictions of the Fixed Heal equal to Shield in possession effect to (cannot exceed 50% of max HP).' },
     4: { text: 'At the start of battle, apply Blessing to any number of cards in hand.\nWhen a Blessing Upgrade Card is activated, apply Blessing to 1 random card in Draw Pile.' },
     5: { text: EGO_POTENTIALS_PLUS_3 },
@@ -51,7 +49,6 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-10-28), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: Shield and Heal only. E3 "+200% Shield Gain Amount": 500% in game (owner, 2026-10-28)
-    'ego-skill': { text: '{E3:500%|300%} Shield\nFixed Heal equal to Shield in possession\n(cannot exceed {E3:50%|30%} of max HP)' },
     'start1': { nodeTags: { '3-1': 'Blessing' } },
     'start2': { nodeTags: { '3-1': 'Blessing' } },
 
@@ -59,7 +56,6 @@ export default {
 
     // Protect Us, I–V
     'unique1-ep5': {
-      
       effects: [cardBuff('drawn', 'Drawn Blessing cards: Damage Amount', '60%', 'Blessing', { counter: 'Protect Us V', maxStacks: 1 })],
     },
 
@@ -83,17 +79,13 @@ export default {
        effects: truthDebuff(),
     },
     'unique3-ep3': {
-      
       effects: [cardBuff('doggie', 'Damage Amount of Doggie for 1 turn', '100%', 'Doggie/Doggie (Pack)/Doggie (Morphed)',
         { counter: 'Truth Behind A Story III', maxStacks: 1 })],
     },
     'unique3-ep4': {
-      
       effects: [cardBuff('blessing', 'Damage Amount for each Blessing card in hand', '30%', 'Truth Behind A Story IV',
         { counter: 'Blessing cards in hand' })],
     },
-
-    'unique4': { text: '[Unique]\n{200%} Shield\n25% Shield Retention' },
 
     // Doggie and Teddy cards
     [doggie]: { text: '[Haste / Blessing]\n{60%} Defense-Based Damage × 4' },

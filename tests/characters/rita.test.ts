@@ -51,7 +51,7 @@ describe('Rita', () => {
     expect(text('unique1-ep5')).toBe('290% Damage\nChange Cost of all Fate Imprint in hand to 4')
     expect(text('unique2-ep5')).toBe('[Unique]\nWhen a card whose Cost is increased is used, 300% Damage to a random enemy')
     expect(text('unique4')).toBe('[Unique]\nDecrease all Chronicle\nChronal Ascension for each decreased. If decreased by 6, 8 Chronal Ascension')
-    expect(text('unique4', (a) => { a.egoLevel = 0 })).toBe('[Unique]\nDecrease all Chronicle\nChronal Ascension for each decreased')
+    expect(text('unique4', (a) => { a.egoLevel = 0 })).toBe('[Unique]\nDecrease all Chronicle\nGain Chronal Ascension for each descreased')
     expect(text('created1')).toBe('[Retain / Exhaust]\n139% Damage for each Cost of this card\nIncrease Cost of all Fate Imprint in hand by 1\nWhen this card leaves the hand, change Cost to 2')
   })
 

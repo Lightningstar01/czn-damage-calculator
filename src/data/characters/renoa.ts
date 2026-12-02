@@ -52,7 +52,6 @@ export default {
     3: { text: '+200% Damage Amount to Black Thorn.' },
     4: { text: "Each time the Dirge Bullet card is Discarded, gain 1 Rose's Resolve.\nRose's Resolve: +10% to Renoa's Damage Amount, and on Shuffle, remove Rose's Resolve (max 4 stacks)" },
     5: { text: EGO_POTENTIALS_PLUS_3 },
-    6: { text: 'Each time the Dirge Bullet card is Drawn, inflict 50% Extra Attack to a random enemy.' },
   },
   effects: [
     { kind: 'Buff', id: 'p3-1-extra', node: '3-1', name: 'Signature Card Proficiency: Extra Attack', category: 'Potential', type: 'Card +', value: '+20%',
@@ -92,15 +91,12 @@ export default {
 
     // Instant Judgment, I–V
     'unique1': {
-      
       effects: perDiscard('+100%', 'Instant Judgment'),
     },
     'unique1-ep1': {
-      
       effects: perDiscard('+150%', 'Instant Judgment I'),
     },
     'unique1-ep2': {
-      
       effects: perDiscard('+120%', 'Instant Judgment II'),
     },
     'unique1-ep3': { notes: 'Add 1 hit on the play when it Exhausts a Dirge Bullet' },
@@ -112,16 +108,13 @@ export default {
     'unique2': { effects: inHand('+20%', 'Ballad of Pitch Black') },
     'unique2-ep1': { effects: inHand('+30%', 'Ballad of Pitch Black I') },
     'unique2-ep3': {
-      
       triggers: [mark.trigger],
     },
     'unique2-ep4': {
-      
       effects: [cardBuff('bullet-extra', "Damage Amount of Dirge Bullet's Extra Attack for 1 turn", '100%',
         'Dirge Bullet (Discard)/Dirge Bullet: Finale (Discard)', { counter: 'Ballad of Pitch Black IV', maxStacks: 1 })],
     },
     'unique2-ep5': {
-      
       effects: [cardBuff('exhausted', 'Increase Damage Amount for each Dirge Bullet exhausted', '50%', 'Ballad of Pitch Black V',
         { counter: 'Dirge Bullets exhausted' })],
     },
@@ -131,7 +124,6 @@ export default {
     'unique3-ep1': { creates },
     'unique3-ep2': { creates },
     'unique3-ep3': {
-      
       // Card types, not ALL: the Extra Attacks on that play (Mark, discarded Dirge Bullets) aren't the card activated
       effects: [cardBuff('next-card', 'Damage Amount to the next card activated for each Cost discarded', '+40%', 'Attack/Skill/Upgrade',
         { counter: 'Flower of Devoured Fate III (Cost discarded)' })],
@@ -139,7 +131,6 @@ export default {
 
     // E1 Sleeping Memory (in game): "+20% Damage Amount to the Last-Ditch Assault card's Damage Amount added for each Dirge Bullet Discarded effect"
     'unique4': {
-      text: '[Retain]\n{300%} Damage (+0%)\nDiscard all Dirge Bullet, +{E1:70|50}% Damage Amount for each',
       effects: [...perDiscard('+50%', 'Last-Ditch Assault'), ...perDiscard('+20%', 'Last-Ditch Assault', { egoLevel: 1, idSuffix: '-e1' })],
     },
 

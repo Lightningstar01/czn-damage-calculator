@@ -84,12 +84,10 @@ export default {
 
     // Plasma Missile, I–V
     'unique1-ep2': {
-      
       effects: [cardBuff('tenacity', 'base Damage Amount for each decreased Tenacity of the target', '+60%', 'Plasma Missile II',
         { type: 'Base %', counter: 'Decreased Tenacity', maxStacks: 10 })],
     },
     'unique1-ep3': {
-      
       effects: [
         instinctWeakness(),
         cardBuff('homing-laser', 'Damage Amount to Homing Laser for 1 turn(s)', '+60%', HOMING_LASER, { counter: 'Plasma Missile III', maxStacks: 1 }),
@@ -125,11 +123,11 @@ export default {
       pct: 1.4, 
       notes: 'Set the hits on each play (1 + Homing Lasers in hand, Homing Laser L included)',
     },
-    'unique3-ep5': { pct: 1.4, text: '[Weakness Attack]\n{140%} Damage × 4\nRavage: Proc 1 more time', notes: 'On Ravage, add another play of it' },
+    'unique3-ep5': { pct: 1.4, notes: 'On Ravage, add another play of it' },
 
     // Pale Shooting Star (Mythic): E1 procs 5 Homing Lasers
     // E1's +100% is the owner's additive buff (e1-star), not a higher card %
-    'unique4': { egoCard: {}, text: '{150%} Damage\nProc {E1:5|3} Homing Laser in Draw Pile and Graveyard', notes: 'Add the procced Homing Lasers as plays' },
+    'unique4': { egoCard: {}, notes: 'Add the procced Homing Lasers as plays' },
 
     // Homing Laser L: 72% in game = 60% x 1.2 (raised by the Signature upgrade)
   },

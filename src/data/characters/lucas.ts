@@ -84,11 +84,9 @@ export default {
     'unique1-ep1': { effects: [bulletDamage('S.S.S I')] },
     'unique1-ep2': { effects: [bulletDamage('S.S.S II')] },
     'unique1-ep3': {
-      
       effects: [cardBuff('per-bullet', 'Damage per Bullet card in hand', '+60%', 'S.S.S III', { counter: 'Bullet cards in hand' })],
     },
     'unique1-ep4': {
-      
       effects: [cardBuff('next-bullet', 'Damage Amount to the next Bullet card', '+120%', 'Bullet', { counter: 'S.S.S IV', maxStacks: 1 })],
     },
     'unique1-ep5': {
@@ -99,11 +97,9 @@ export default {
     // Flame Thrower, I–V
     'unique2-ep1': { creates: launcherBullets },
     'unique2-ep3': {
-      
       triggers: [{ card: 'flame-crit-hit', on: 'Flame Thrower III', own: true, onCrit: true }],
     },
     'unique2-ep4': {
-      
       effects: [cardBuff('exhausted', 'base Damage Amount for each Exhausted card', '50%', 'Flame Thrower IV', { type: 'Card %', counter: 'Bullets Exhausted', maxStacks: 2 })],
     },
     'unique2-ep5': { creates: launcherBullets },
@@ -112,17 +108,14 @@ export default {
     'unique3': { effects: [targetShield('shield', 'If the target has Shield', '+50%', 'Flashbang')] },
     'unique3-ep1': { effects: [targetShield('shield', 'If the target has Shield', '+75%', 'Flashbang I')] },
     'unique3-ep2': {
-      
       effects: [cardBuff('shield-turn', 'When hitting a target with Shield', '+50%', 'ALL', { counter: 'Flashbang II on a Shield target', maxStacks: 1 })],
     },
     'unique3-ep3': { effects: [passionWeakness] },
     'unique3-ep4': {
-      
       effects: [targetShield('shield', 'If the target has Shield', '+50%', 'Flashbang IV')],
       triggers: [mark.trigger],
     },
     'unique3-ep5': {
-      
       effects: [targetShield('shield-all', 'When hitting a target that has Shield', '30%', 'ALL')],
     },
 

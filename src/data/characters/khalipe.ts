@@ -68,12 +68,10 @@ export default {
     'unique1': { effects: greatswordInHand('Greatsword Aquila', '+120%') },
     'unique1-ep1': { effects: greatswordInHand('Greatsword Aquila I', '+170%') },
     'unique1-ep2': {
-      
       effects: [cardBuff('when-activated', 'When activated: Damage Amount', '+40%', 'Greatsword Aquila II')],
     },
     'unique1-ep3': { creates: [SILVER_VEIL] },
     'unique1-ep4': {
-      
       effects: [cardBuff('retained', 'Retain: Damage Amount to next activated Vulture Ejection', '+60%', VULTURE, { counter: 'Greatsword Aquila IV Retained' })],
     },
     'unique1-ep5': { effects: greatswordInHand('Greatsword Aquila V', '+120%') },

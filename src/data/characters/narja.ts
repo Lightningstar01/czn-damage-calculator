@@ -55,32 +55,27 @@ export default {
 
     // Shackles of Hunger, I–V
     'start4-ep4': {
-      
       effects: [cardBuff('next', 'Damage Amount to the next Attack Card for each Voracity decreased', '+40%', 'Attack',
         { counter: 'Shackles of Hunger IV (Voracity decreased)', maxStacks: 5 })],
     },
 
     // Bottomless Hunger, I–V
     'unique1-ep4': {
-      
       effects: [cardBuff('def', 'Defense-Based Damage for 1 turn', '+100%', 'Defense-Based',
         { counter: 'Bottomless Hunger IV', maxStacks: 1 })],
     },
     'unique1-ep5': {
-      
       effects: [cardBuff('mealtime', 'Damage Amount to the next Mealtime for each Voracity activated', '+40%', 'Mealtime',
         { counter: 'Voracity activations (Bottomless Hunger V)' })],
     },
 
     // Voluntary Control, I–V
     'unique2-ep5': {
-      
       effects: [cardBuff('basic', 'Damage Amount to Basic Attack Cards', '+50%', 'Basic Attack')],
     },
 
     // Domain of Voracity, I–V
     'unique3-ep2': {
-      
       effects: [cardBuff('taken', 'Defense-Based Damage taken by the target', '+100%', 'Defense-Based',
         { target: 'enemy', counter: 'Domain of Voracity II (on target)', maxStacks: 1 })],
     },

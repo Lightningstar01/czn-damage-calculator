@@ -44,11 +44,9 @@ export default {
   // Manifest Ego in the game's wording (owner's screenshots, 2026-11-09)
   ego: {
     1: { text: '+50% Damage Amount to The Art of Unmaking and change the increase Damage Amount by 15% for each type of harmful effect the target has (max 120%) effect to increase Damage Amount by 20% (max 180%).' },
-    2: { text: "At the start of battle, inflict 1 Fracture Amplification on the enemy with the highest Health.\nWhen Arabella's abilities activates the Fractures that she inflicted, she inflicts 3 Fracture on all enemies (4 times per turn)." },
     3: { text: "Change the following effects for Pathetic End: +200% Damage Amount, change the Fixed Damage equal to 30% Damage Amount taken by all enemies to 50%, and increase the per-turn limit from 1000% of Arabella's Attack to 1500%." },
     4: { text: "Each time Arabella inflicts or activates her Fracture through an ability, gain 1 Deconstruction Analysis.\nDeconstruction Analysis: Increase Damage Amount of Arabella's Fracture by 5% (max 6 stacks)" },
     5: { text: EGO_POTENTIALS_PLUS_3 },
-    6: { text: "When Arabella's abilities activates Fractures that she inflicted, additionally inflict 1 Fracture on the target inflicted with Fracture Amplification.\nIncrease the max stack limit of Deconstruction Analysis by 4, and +50% Critical Damage to the Fractures that Arabella inflicts on the Fracture Amplification target." },
   },
   effects: [
     // Fracture Amplification (keyword, in game): "When Fracture inflicted by allies is activated, 1 Fracture to the target, and if there is only
@@ -80,30 +78,24 @@ export default {
 
     // Scream For Me, I–V
     'start4-ep2': {
-      
       effects: attackCards50('Scream For Me II'),
     },
 
     // Observer's Pleasure, I–V: "+X% Damage Amount to this unit for 1 turn" reaches all her damage, Fracture included (owner, 2026-11-09)
     'unique1': {
-      
       // the most enemies in a fight isn't known: 5 is the stepper's cap
       effects: [cardBuff('per-enemy', 'Damage Amount to this unit for each enemy present', '+20%', 'ALL', { counter: "Observer's Pleasure: enemies present", maxStacks: 5 })],
     },
     'unique1-ep1': {
-      
       effects: [cardBuff('per-enemy', 'Damage Amount to this unit for each enemy present', '+30%', 'ALL', { counter: "Observer's Pleasure I: enemies present", maxStacks: 5 })],
     },
     'unique1-ep2': {
-      
       effects: [cardBuff('per-harmful', 'Damage Amount to this unit for each type of harmful effect', '+20%', 'ALL', { counter: "Observer's Pleasure II: harmful effect types", maxStacks: 6 })],
     },
     'unique1-ep3': {
-      
       effects: attackCards50("Observer's Pleasure III"),
     },
     'unique1-ep4': {
-      
       effects: [forOneTurn('this-unit', 'Damage Amount to this unit for 1 turn', '+80%', 'ALL', "Observer's Pleasure IV")],
     },
 
@@ -111,27 +103,22 @@ export default {
 
     // Sadistic Restraint, I–V: added hits are set on the play
     'unique3': {
-      
       notes: 'Set Hits to 1 + the harmful effect types (up to 4)',
     },
     'unique3-ep1': {
-      
       notes: 'Set Hits to 1 + the harmful effect types (up to 4)',
     },
     // In game "Efficiency: Add 1 Hit"
     'unique3-ep4': {
-      
       notes: 'Set Hits to 5 when Efficiency adds one',
     },
     'unique3-ep5': {
-      
       notes: 'Set Hits to 1 + the Fractures activated this turn (up to 6)',
     },
 
     // The Art of Unmaking: "Increase Damage Amount by 15% for each type of harmful effect the target has (max 120%)" (multiplicative; E1: 20%,
     // max 180%) and "Fracture Amplification: 2x base Damage Amount" (the card's % doubled, owner 2026-11-09)
     'unique4': {
-      
       effects: [
         cardBuff('per-harmful', 'Damage Amount for each type of harmful effect the target has', '15%', ART, { counter: HARMFUL, maxStacks: 8, onTarget: true, egoBelow: 1 }),
         cardBuff('per-harmful-e1', 'Damage Amount for each type of harmful effect the target has', '20%', ART, { counter: HARMFUL, maxStacks: 9, onTarget: true, egoLevel: 1 }),

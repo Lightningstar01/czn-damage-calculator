@@ -66,8 +66,6 @@ export default {
     // Ego skill: E3 "Increase Heavenscleaver's Descent by 2 and add: Add 2 Hits to the next Heavensfall"
     'ego-skill': {
       creates: [HEAVENSFALL],
-      text: '8 Descent\nFor 2 turn(s), at the start of the turn, 8 Descent\nIncrease Damage Amount of the next Heavensfall by 100%'
-        + '{E3:\nDescent +2, add 2 Hits to the next Heavensfall}',
       effects: [cardBuff('next-heavensfall', 'Damage Amount of the next Heavensfall', '100%', 'Heavensfall',
         { counter: 'Heavenscleaver', maxStacks: 1 })],
     },
@@ -102,11 +100,9 @@ export default {
 
     // Soulfire Dance, I–V (X-cost: hits X+1, set on each play)
     'unique3-ep2': {
-      
       notes: 'Add one Inferno Rhapsody play per hit',
     },
     'unique3-ep3': {
-      
       effects: [cardBuff('heavensfall-per-hit', 'Damage Amount of the next Heavensfall for each Hit Count', '50%', 'Heavensfall',
         { counter: 'Soulfire Dance III hits', maxStacks: 10 })],
     },
@@ -116,8 +112,6 @@ export default {
 
     // Blazing War Dance (Mythic, no epiphanies); E1 adds the 100% to the Inferno Rhapsody it moves
     'unique4': {
-      text: '[Exhaust / Unique]\nMove Inferno Rhapsody to hand for each Descent gained this turn'
-        + '{E1:\nIncrease Damage Amount of Inferno Rhapsody moved to hand by 100% until activated}',
       effects: [cardBuff('e1-moved', 'Damage Amount of Inferno Rhapsody moved to hand', '100%', 'Inferno Rhapsody/Inferno Rhapsody: Heaven',
         { category: 'Ego Manifestation', counter: 'Moved by Blazing War Dance', maxStacks: 1, egoLevel: 1 })],
     },

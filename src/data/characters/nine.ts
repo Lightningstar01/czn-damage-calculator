@@ -33,7 +33,6 @@ export default {
   potentials: {
     '3-1': { text: '+30% Damage Amount to Slash cards, and adds the following effect: increase Damage Amount of Exhaust cards by 15% for 1 turn (max 2 stacks)' },
     '5-1': { text: "+5% Damage Amount to Nine's Slash, and if Nine's Defense is 250 or higher, add an additional +5% to the modifier" },
-    '7': { text: "If Nine's Defense is 300 or higher, +5% Order Attribute Damage Amount, and for every 10 Defense exceeding 300, add an additional +2% to the modifier (additional +10% max)" },
   },
   // Manifest Ego in the game's wording (owner's screenshots, 2026-11-01)
   ego: {
@@ -59,10 +58,8 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-01), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     'ego-skill': {
-      
       effects: [cardBuff('cost', 'Damage Amount for each point of the combined Cost', '+50%', 'Reflection: Zero', { counter: 'Combined Cost (2 highest)' })],
     },
-    'start1': { text: '{100%} Defense-Based Damage\n{P3-1:Increase Damage Amount of Exhaust cards by 15% for 1 turn (max 2 stacks)}' },
     'start3': { notes: 'Shield only, no damage' },
 
     // Hew and its levels, then the epiphanies'
@@ -75,7 +72,6 @@ export default {
     'start4-ep3': { creates: ['start4-ep3-plus', 'start4-ep3-plus2', 'start4-ep3-plus3'], text: hewText('Unique / Initiation / Ignition / Exhaust / Retain', 400, '', next('Hew (Flash) Lv. 1')) },
     'start4-ep4': {
       creates: ['start4-ep4-plus', 'start4-ep4-plus2', 'start4-ep4-plus3'],
-      text: hewText('Unique / Initiation / Exhaust / Ephemeral', 400, MASSACRE, next('Hew (Massacre) Lv. 1')),
       effects: [cardBuff('targets', 'Decrease Damage Amount for each target', '-10%', 'Hew (Massacre)/Hew (Massacre) Lv. 1/Hew (Massacre) Lv. 2/Hew (Massacre) Lv. 3')],
     },
     'start4-ep5': {
@@ -105,41 +101,32 @@ export default {
 
     // Experienced Strike, I–V. In game "Exhaust cards"
     'unique1': {
-      
       effects: [exhaustCards('20%')],
     },
     'unique1-ep1': {
-      
       effects: [exhaustCards('30%')],
     },
     'unique1-ep2': {
-      
       effects: [cardBuff('exhausted', 'Damage Amount of this card if a card was Exhausted this turn', '30%', 'Experienced Strike II', { maxStacks: 1, counter: 'A card was Exhausted this turn' })],
     },
     'unique1-ep4': {
-      
       effects: [cardBuff('in-hand', 'Damage Amount for each Exhaust card in hand', '+60%', 'Experienced Strike IV', { counter: 'Exhaust cards in hand' })],
     },
 
     // Fatal Strike, I–V
     'unique2': {
-      
       effects: [cardBuff('cost', 'Damage Amount for each Cost of the highest-Cost Exhaust card in hand', '20%', 'Fatal Strike', { counter: 'Cost of highest-Cost Exhaust card in hand' })],
     },
     'unique2-ep1': {
-      
       effects: [cardBuff('cost', 'Damage Amount for each Cost of the highest-Cost Exhaust card in hand', '30%', 'Fatal Strike I', { counter: 'Cost of highest-Cost Exhaust card in hand' })],
     },
     'unique2-ep2': {
-      
       effects: [cardBuff('cost', 'Damage Amount for each Cost of the highest-Cost card in hand', '20%', 'Fatal Strike II', { counter: 'Cost of highest-Cost card in hand' })],
     },
     'unique2-ep4': {
-      
       effects: [cardBuff('next-attack', 'Damage Amount of the next activated Attack Card', '30%', 'Attack', { maxStacks: 2, counter: 'Fatal Strike IV (cards Exhausted)' })],
     },
     'unique2-ep5': {
-      
       effects: [cardBuff('counterattack', 'Damage Amount for each ally owning Counterattack', '80%', 'Fatal Strike V', { counter: 'Allies owning Counterattack' })],
     },
 
@@ -150,15 +137,14 @@ export default {
     'unique3-ep3': { effects: [honedEdge] },
     // Honed Edge+ (owner's wording, 2026-11-01): "Increase Defense-Based Damage Amount of Attack Cards of allies by 20% for 1 turn (max 3 stacks)"
     'unique3-ep4': {
-      
       effects: [cardBuff('honed-edge-plus', 'Honed Edge+: Defense-Based Damage Amount of Attack Cards of allies', '20%', 'Defense-Based & Attack',
         { target: 'allies', maxStacks: 3, counter: 'Honed Edge+' })],
     },
     'unique3-ep5': { notes: 'Add one play of Hew per proc' },
 
-    'unique4': { text: 'Proc 1 highest-Cost Attack Card(s) of this unit in hand, then Exhaust those cards', notes: 'Add the procced card as a play' },
+    'unique4': { notes: 'Add the procced card as a play' },
 
     // E2. No screenshot of the card: its text is E2's, its keywords the imported ones
-    'card1': { egoLevel: 2, text: '[Exhaust 2 / Retrieve / Retain]\n1 Vulnerable\n1 Tenacity Damage', notes: 'Switch Vulnerable on for the plays it reaches' },
+    'card1': { egoLevel: 2, notes: 'Switch Vulnerable on for the plays it reaches' },
   },
 } satisfies CharacterAdditions

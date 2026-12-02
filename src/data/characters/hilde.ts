@@ -74,7 +74,6 @@ export default {
   cards: {
     // Ego skill: +15% Weakness Damage Amount taken (E3 +25%) for the turn, Weakness Attack on the 3 Attack Cards drawn
     'ego-skill': {
-      
       effects: [
         cardBuff('weakness-taken', 'Matrix Overlay: Weakness Damage Amount taken', '+15%', 'ALL',
           { type: 'Weakness DMG', target: 'enemy', counter: 'Matrix Overlay this turn', maxStacks: 1, egoBelow: 3 }),
@@ -99,15 +98,12 @@ export default {
 
     // Draw & Release, I–V
     'unique2': {
-      
       effects: drawRelease('+50%', 'Draw & Release drew this card'),
     },
     'unique2-ep1': {
-      
       effects: drawRelease('+80%', 'Draw & Release I drew this card'),
     },
     'unique2-ep5': {
-      
       effects: [cardBuff('drawn', 'Damage Amount of the next Attack Card for each card Drawn through an ability this turn', '30%', 'Attack',
         { counter: 'Cards drawn by abilities this turn (Draw & Release V)', maxStacks: 10 })],
     },
@@ -122,7 +118,6 @@ export default {
 
     // Vortex Arrow: +60% per Attack Card drawn through an ability; E1 draws 1 more, +60%, and +90% per card
     'unique4': {
-      
       effects: [
         cardBuff('drawn', 'Damage Amount for each Attack Card Drawn through an ability this turn', '+60%', 'Vortex Arrow',
           { counter: 'Attack Cards drawn by abilities this turn', maxStacks: 8, egoBelow: 1 }),
@@ -132,9 +127,9 @@ export default {
     },
 
     // Homing Arrows: Extra Attacks, raised by the Signature upgrade. Unactivatable: each Attunement proc is a play.
-    [HOMING]: { pct: 1.2, hits: 1, kind: 'Extra Attack', text: '[Exhaust]\n{120%} Extra Attack to the enemy with the lowest HP\nDraw 1\nAttunement: Proc this card' },
-    [HOMING_FRACTURE]: { pct: 0.5, hits: 1, kind: 'Extra Attack', text: '[Exhaust]\n{50%} Extra Attack to all enemies\n1 Fracture\nDraw 1\nAttunement: Proc this card' },
-    [HOMING_GRAND]: { pct: 5, hits: 1, kind: 'Extra Attack', text: '[Exhaust]\n{500%} Extra Attack to the enemy with the highest HP\nDraw 1\nAttunement: Proc this card' },
+    [HOMING]: { pct: 1.2, hits: 1, kind: 'Extra Attack' },
+    [HOMING_FRACTURE]: { pct: 0.5, hits: 1, kind: 'Extra Attack' },
+    [HOMING_GRAND]: { pct: 5, hits: 1, kind: 'Extra Attack' },
   },
   extraCards: [
     // Zero In (keyword): one hit of 35% x the stacks at the end of the turn (max 60, 100 from E6)

@@ -81,7 +81,6 @@ export default {
 
     // Pistol of Purification, I–V (Resonance activations are set on the play)
     'unique2-ep4': {
-      
       effects: [cardBuff('discarded', 'base Damage Amount for each Bullet Discarded this turn', '+100%', 'Pistol of Purification IV',
         { type: 'Base %', counter: 'Bullets Discarded this turn', maxStacks: 10 })],
     },
@@ -90,13 +89,11 @@ export default {
     'unique3-ep1': { creates: HEART_BULLETS },
     // IV: one 80% Extra Attack per Bullet card Discarded, raised by the Signature upgrade (93%)
     'unique3-ep4': {
-      
       pct: 0.8, hits: 1, kind: 'Extra Attack', perCount: 'Bullet cards Discarded', countsHits: true, maxCount: 10,
     },
 
     // Liberated Feelings: "Increase base Damage Amount by 30% for each different Bullet card in hand" raises the card % (348% x (1 + 30% x N))
     'unique4': {
-      
       effects: [cardBuff('bullets', 'base Damage Amount for each different Bullet card in hand', '30%', 'Liberated Feelings',
         { type: 'Card %', counter: 'Different Bullet cards in hand', maxStacks: 10 })],
     },

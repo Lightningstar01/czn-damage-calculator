@@ -32,7 +32,7 @@ describe('Veronica', () => {
     expect(text('unique1-ep5')).toContain('174% Shield')
     expect(text('unique4')).toBe('[Unique]\nIncrease max stack of Reload by 1\n2 Reload')
     // Potential 7 at 906 Attack: +5% and +1% for each 40 over 700 (5) = +10%, before the upgrade
-    expect(text('created1')).toBe('[Ephemeral]\n186% Extra Attack to a random enemy\nAt the end of the turn, proc')
+    expect(text('created1')).toBe('[Unactivatable / Ephemeral / Ballista]\n186% Extra Attack to a random enemy\nAt the end of the turn, proc')
     expect(text('created2')).toContain('244% Piercing Damage')
     expect(text('created3')).toContain('244% Extra Attack')
     expect(text('created4')).toContain('186% Extra Attack to all enemies')
@@ -47,7 +47,7 @@ describe('Veronica', () => {
     const nodeOn = ownerBuild()
     nodeOn.a.potentialNodes = {}
     expect(text('start1', nodeOn)).toContain('114% Damage')
-    expect(text('ego-skill', ownerBuild(3))).toContain('Gain Maximum Reload\nCreate 1 random Ballista card in hand')
+    expect(text('ego-skill', ownerBuild(3))).toContain('Gain maximum Reload\nCreate 1 random Ballista card(s)')
     expect(text('unique4', ownerBuild(1))).toContain('4 Reload')
   })
 

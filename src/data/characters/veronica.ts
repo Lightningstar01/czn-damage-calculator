@@ -64,16 +64,15 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-08), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: E3 adds a random Ballista
-    'ego-skill': { text: '{250%} Piercing Damage to all enemies\nGain Maximum Reload\n{E3:Create 1 random Ballista card in hand}' },
     // 3-1 adds the random Ballista; every Ballista joins the deck with Rapid Fire
     'start1': { creates: [BALLISTA, PIERCING, ENHANCED, GIANT, SHELLING, MICRO] },
 
     // Firing Preparation, I–V: each makes its own Ballista
     'start4': { creates: [BALLISTA], text: firing('Ballista') },
-    'start4-ep1': { creates: [BALLISTA], text: firing('Ballista', ', with a 50% chance to additionally create 1 more') },
-    'start4-ep2': { creates: [PIERCING], text: firing('Piercing Ballista') },
-    'start4-ep3': { creates: [ENHANCED], text: firing('Enhanced Ballista') },
-    'start4-ep4': { creates: [GIANT], text: firing('Giant Ballista') },
+    'start4-ep1': { creates: [BALLISTA] },
+    'start4-ep2': { creates: [PIERCING] },
+    'start4-ep3': { creates: [ENHANCED] },
+    'start4-ep4': { creates: [GIANT] },
     'start4-ep5': { creates: [SHELLING], text: firing('Shelling Ballista') },
 
     // Repose, I–V (Shield and draws only)
@@ -86,20 +85,16 @@ export default {
 
     // Sir Kowalski, I–V: buffs on the chosen Ballista, set per Ballista play
     'unique3': {
-      
       effects: [cardBuff('chosen', 'Damage Amount until activated', '+100%', BALLISTAS, { counter: 'Sir Kowalski' })],
     },
     'unique3-ep1': {
-      
       effects: [cardBuff('chosen', 'Damage Amount until activated', '+150%', BALLISTAS, { counter: 'Sir Kowalski I' })],
     },
     'unique3-ep2': {
-      
       effects: [cardBuff('ballistas', 'Damage Amount of Ballista cards for 1 turn', '30%', BALLISTAS, { counter: 'Sir Kowalski II' })],
     },
     'unique3-ep3': { creates: [BALLISTA] },
     'unique3-ep4': {
-      
       effects: [cardBuff('random', 'Damage Amount to 1 random Ballista card', '+250%', BALLISTAS, { counter: 'Sir Kowalski IV' })],
     },
     'unique3-ep5': {
@@ -109,19 +104,17 @@ export default {
 
 
     // Ballistas (Unusable: they proc at the end of the turn).
-    'created1': { pct: 1.5, hits: 1, kind: 'Extra Attack', text: '[Ephemeral]\n{150%} Extra Attack to a random enemy\nAt the end of the turn, proc' },
+    'created1': { pct: 1.5, hits: 1, kind: 'Extra Attack' },
     'created2': {
-      text: '[Ephemeral]\n{200%} Piercing Damage to a random enemy\nIf the target possesses Shield, +50% Damage Amount\nAt the end of the turn, proc',
       effects: [cardBuff('shield', 'Damage Amount if the target possesses Shield', '+50%', 'Piercing Ballista', { counter: 'Target has Shield', maxStacks: 1 })],
     },
     'created3': {
       pct: 2, hits: 1, kind: 'Extra Attack',
-      text: '[Ephemeral]\n{200%} Extra Attack to a random enemy\n+30% Critical Chance\nAt the end of the turn, proc',
       effects: [cardBuff('crit', 'Critical Chance', '+30%', 'Enhanced Ballista', { type: 'Crit Chance' })],
     },
-    'created4': { pct: 1.5, hits: 1, kind: 'Extra Attack', text: '[Ephemeral]\n{150%} Extra Attack to all enemies\nAt the end of the turn, proc' },
-    'created5': { pct: 1, hits: 2, kind: 'Extra Attack', text: '[Ephemeral]\n{100%} Extra Attack × 2 to random enemies\nAt the end of the turn, proc' },
-    'created6': { pct: 0.4, hits: 1, kind: 'Extra Attack', text: '[Ephemeral]\n{40%} Extra Attack to a random enemy\nAt the end of the turn, proc' },
+    'created4': { pct: 1.5, hits: 1, kind: 'Extra Attack' },
+    'created5': { pct: 1, hits: 2, kind: 'Extra Attack' },
+    'created6': { pct: 0.4, hits: 1, kind: 'Extra Attack' },
   },
   extraCards: [
     mark.card,

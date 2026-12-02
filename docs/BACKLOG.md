@@ -37,8 +37,13 @@ Open mechanics questions for the owner to test in-game are in [in-game-tests.md]
     Rossweisse's Radiant Sword Flow / I discard damage, Lucas's "70% to another enemy". Each character's `notes` and docs/characters/<slug>.md list what else isn't counted.
   - Match "for every X above Y" thresholds to the game's math (`every` in presetBuffValue, floats on % stats: 69% gives +8%, not +9%): needs the in-game test threshold-every-rounding.
   - Fights with several targets (`Fight.enemies` is a list for this).
-- Unreviewed characters' imported damage (not fixed; they show "Not reviewed" until their review): the importer reads only the first damage line and never sets `kind` (Diana's Cupid Shot lost its 60% Extra Attack
-  and Hilde's Homing Arrows read 0% until their reviews set them). A rough scan in the engine review flagged 33 cards with more than one damage phrase and 23 with damage text but 0%, some of them false positives. Check for this in each review.
+- Imported damage: the importer takes a card's first hit (or the hit of a status only that card applies) and no second hit; status hits shared with
+  other cards (Counterattack, Agony, Fracture, Mark, Decibel...) or dealt by another combatant stay at 0 until the additions file models them. Check for this in each review.
+- Card text (owner, 2026-12-01, no game access for now): where the hand-written text differed from the imported one only in wording (74 texts on cards,
+  Potentials and Ego levels), the imported text is used. Kept by hand until checked in-game: 38 texts that show a number the import would show
+  differently (a hit raised by its own buffs, `{120%@id}`; a Potential-node number; a Fixed or unraised %, such as Orlea's Heal 20% and Luke's
+  +50% base Shield on unique3-ep4) and 12 card names that keep same-named cards apart. Some imported texts have the game's own typos
+  (Rita's unique4 "descreased"); they show as the game writes them.
 - Character review: only from the owner's in-game screenshots, saved to `card-screenshots/<slug>/` (git-ignored); compare them with
   the cards and confirm corrections with the owner (`card-review` skill). A character is done once `src/data/characters/<slug>.ts` exists.
   Next: Kayron (screenshots filed in card-screenshots/kayron/, not reviewed yet). Fei and Luke were reviewed from the Combatant Archive preview (2026-11-09; the owner doesn't have them).

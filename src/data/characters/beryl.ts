@@ -77,7 +77,6 @@ export default {
     'unique1': { effects: retainBonus('+135%', 'Charged Shot') },
     'unique1-ep1': { effects: retainBonus('+180%', 'Charged Shot I') },
     'unique1-ep2': {
-      
       effects: [cardBuff('streak', 'Streak: Damage Amount', '+135%', 'Charged Shot II', { counter: 'Streak', maxStacks: 1 })],
     },
     'unique1-ep4': { effects: retainBonus('+240%', 'Charged Shot IV', { maxStacks: 1 }) },
@@ -91,7 +90,6 @@ export default {
     'unique3': { effects: nextAttack('+80%', 'Unlimited Firepower') },
     'unique3-ep1': { effects: nextAttack('+120%', 'Unlimited Firepower I') },
     'unique3-ep2': {
-      
       effects: [cardBuff('turn', 'Damage Amount to Attack Cards for 1 turn', '+80%', 'Attack', { counter: 'Unlimited Firepower II played this turn' })],
     },
     'unique3-ep3': { effects: nextAttack('+160%', 'Unlimited Firepower III') },

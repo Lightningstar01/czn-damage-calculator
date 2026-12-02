@@ -60,7 +60,7 @@ export default {
     'start4-ep1': { text: `[Haste]\n{180%} Damage\n${gain}\n${increase100}`, effects: drawingBonus('Drawing Slash I') },
     'start4-ep2': { hits: 2, text: `[Haste]\n{180%} Damage\n${gain}\nDark Mist Stance: Add 1 Hit(s)` },
     // Unactivatable outside the stance; its Cost stays 0 (in-game test rin-unconfirmed)
-    'start4-ep3': { text: '[Haste]\n{450%} Damage\nDark Mist Stance: Temporarily remove Unactivatable from this card', notes: 'Can only be played in the stance' },
+    'start4-ep3': { notes: 'Can only be played in the stance' },
     'start4-ep4': {
       text: `[Haste]\n{150%} Damage\n${gain}\nDark Mist Stance: Increase Damage Amount by 30% for each card in hand`,
       notes: 'Set the Cards in hand on each play',
@@ -84,7 +84,6 @@ export default {
     'unique2-ep1': { ...addHits(1) },
     'unique2-ep2': { ...addHits(2) },
     'unique2-ep3': {
-      
       effects: [cardBuff('stance', 'Dark Mist Stance: Critical Damage', '100%', 'Dark Mist Secret Art: Annihilation III', { type: 'Crit DMG', ...stance })],
     },
     'unique2-ep4': {
@@ -106,13 +105,11 @@ export default {
     'unique3-ep2': { text: `${retain}\nDark Mist Stance: Draw 2 card(s) of this unit` },
     'unique3-ep3': { creates: ['unique2'], text: `[Lead]\n${retain}\nCreate 1 Dark Mist Secret Art: Annihilation and apply Ephemeral to those cards` },
     'unique3-ep5': {
-      
       effects: [cardBuff('stance', 'In Dark Mist Stance: Damage Amount of Attack Cards', '50%', 'Attack', stance)],
     },
 
     // Mythic. The hits depend on both the stance and the hand: set them on the play
     'unique4': {
-      
       notes: 'Set the Hits on each play: 1 + Skill Cards in hand, in the stance',
     },
   },

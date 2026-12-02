@@ -14,12 +14,10 @@ export default {
   potentials: {
     '3-1': { text: '+30% Heal Amount to Water Barrier cards.' },
     '5-1': { text: "+5% Heal Amount to Mika's Water Barrier\nIf Mika's Ego Recovery is 30 or higher, add an additional +5% to that value" },
-    '7': { text: "If Mika's Ego Recovery is 40 or higher, +10% Recover Amount to Source of Water\nFor every 5 Ego Recovery exceeding 40, add an additional +2% to the modifier\n(additional +20% max)" },
   },
   // Manifest Ego in the game's wording (owner's screenshots, 2026-10-31)
   ego: {
     1: { text: 'Add Initiation to the Deluge card.' },
-    2: { text: 'When Mika gains Stress during battle, Fixed Heal equal to 200%. This effect activates 1 time per turn.' },
     3: { text: EGO_POTENTIALS_PLUS_3 },
     4: { text: 'Add Retain to Source of Water created by the Surge card.' },
     5: { text: EGO_POTENTIALS_PLUS_3 },

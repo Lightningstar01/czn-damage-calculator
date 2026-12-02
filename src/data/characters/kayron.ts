@@ -70,7 +70,6 @@ export default {
     // Ego skill: "+80% base Damage Amount for each Exhausted" Futility in hand (E3 adds the Graveyard's: same count)
     'ego-skill': {
       ...createsFutility,
-      text: '{200%} Damage to all enemies\nExhaust all Futility in hand\n+80% base Damage Amount for each Exhausted',
       effects: [cardBuff('exhausted', 'base Damage Amount for each Exhausted', '+80%', 'Rift of Nothingness',
         { type: 'Base %', counter: EXHAUSTED_NOW, maxStacks: 20 })],
     },
@@ -96,7 +95,6 @@ export default {
 
     // Brand of Annihilation, I–V (cost changes and V's Agony: text only)
     'unique1-ep4': {
-      
       effects: [cardBuff('exhausted', 'base Damage Amount for each card Exhausted this turn', '+40%', 'Brand of Annihilation IV',
         { type: 'Base %', counter: 'Cards Exhausted this turn', maxStacks: 20 })],
     },
@@ -106,11 +104,9 @@ export default {
     'unique2-ep2': { effects: perExhausted('+60%', 'Black Hole II') },
     // III / IV: hits from the Futility Exhausted count (owner, 2026-11-09)
     'unique2-ep3': {
-      
       counterHits: { counter: EXHAUSTED, hits: 1, per: 1, max: 5 },
     },
     'unique2-ep4': {
-      
       counterHits: { counter: EXHAUSTED, hits: 1, per: 5, max: 2 },
     },
     // V: an Upgrade, no damage of its own; each Futility Exhausted is a 100% Fixed hit (owner, 2026-11-09)
@@ -132,7 +128,6 @@ export default {
     // Echoes of True Abyss: "+40 base Damage Amount for each created" (the game drops the %): 3 Futility, 5 from E1 (owner, 2026-11-09)
     'unique4': {
       ...createsFutility,
-      text: '{240%} Damage\nCreate 3 Futility\n+40 base Damage Amount for each created',
       effects: [
         cardBuff('created', 'base Damage Amount for each created (3)', '+120%', 'Echoes of True Abyss', { type: 'Base %', egoBelow: 1 }),
         cardBuff('created-e1', 'base Damage Amount for each created (5, E1)', '+200%', 'Echoes of True Abyss', { type: 'Base %', egoLevel: 1 }),

@@ -55,7 +55,7 @@ describe('Magna', () => {
     expect(text('unique2-ep4')).toBe('204% Shield\nInflict Fixed Damage to all enemies equal to Shield held')
     expect(text('unique3')).toBe('143% Shield\n3 Vulnerable to all enemies')
     expect(text('unique3-ep1')).toBe('214% Shield\n3 Vulnerable to all enemies\n+60% base Shield Gain Amount for each enemy present')
-    expect(text('unique3-ep4')).toBe('102% Defense-Based Damage x 3 to random enemies\n1 Vulnerable to targets that were Hit')
+    expect(text('unique3-ep4')).toBe('102% Defense-Based Damage × 3 to random enemies\n1 Vulnerable to targets that were Hit')
     expect(text('unique4')).toBe('[Lead / Initiation]\n3 Crystallization\nWhen Shield is gained, 1 Counterattack')
   })
 

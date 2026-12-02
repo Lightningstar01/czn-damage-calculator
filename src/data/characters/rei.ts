@@ -37,7 +37,6 @@ export default {
   // Manifest Ego in the game's wording (owner's screenshots, 2026-10-31)
   ego: {
     1: { text: "Increase the Morale gained from the Predator's Blade card by 2 for 1 turn." },
-    2: { text: 'If Rei activates an Attack Card, Fixed Heal equal to 120%. This effect activates 1 time per turn.' },
     3: { text: EGO_POTENTIALS_PLUS_3 },
     4: { text: '+100% Damage Amount to Final Shadow' },
     5: { text: EGO_POTENTIALS_PLUS_3 },
@@ -65,20 +64,16 @@ export default {
 
     // Strike of Darkness, I–V. Buff %s aren't raised by the upgrade (100% in game)
     'start4': {
-      
       effects: [basicAttacks('100%', 'Strike of Darkness')],
     },
     'start4-ep1': {
-      
       effects: [basicAttacks('150%', 'Strike of Darkness I')],
     },
     'start4-ep2': {
-      
       effects: [cardBuff('drawback', 'Decrease Damage Amount for 1 turn', '-20%', 'ALL', { counter: 'Strike of Darkness II', maxStacks: 1 })],
     },
     'start4-ep3': { notes: 'Set the hits on each play (1 + Basic Cards discarded)' },
     'start4-ep4': {
-      
       effects: [basicAttacks('80%')],
     },
 
@@ -87,15 +82,12 @@ export default {
     'unique1-ep1': { effects: resonating('+60%', '1-cost') },
     'unique1-ep2': { effects: resonating('+40%', 'Void') },
     'unique1-ep3': {
-      
       effects: resonating('+40%', '1-cost'),
     },
     'unique1-ep4': {
-      
       effects: resonating('+40%', '0-cost/1-cost', 'Damage Amount to 1-Cost or lower cards'),
     },
     'unique1-ep5': {
-      
       effects: [cardBuff('turn', 'For 1 turn, Damage Amount to 1-Cost cards', '+80%', '1-cost',
         { target: 'allies', counter: 'Resonating Darkness V', maxStacks: 1 })],
     },
@@ -104,27 +96,21 @@ export default {
 
     // Dark Condensation, I–V: the selected card's buff is switched on per play
     'unique3': {
-      
       effects: condensation('Dark Condensation', '+100%', 'Attack', 'Selected Attack Card: Damage Amount'),
     },
     'unique3-ep1': {
-      
       effects: condensation('Dark Condensation I', '+150%', 'Attack', 'Selected Attack Card: Damage Amount'),
     },
     'unique3-ep2': {
-      
       effects: condensation('Dark Condensation II', '+100%', 'ALL', 'Selected card: Damage Amount'),
     },
     'unique3-ep3': {
-      
       effects: condensation('Dark Condensation III', '+50%', 'Void & Attack', 'For 1 turn, Damage Amount of Void Attack Cards'),
     },
     'unique3-ep4': {
-      
       effects: condensation('Dark Condensation IV', '+100%', 'Attack', 'Selected Attack Card: Damage Amount'),
     },
     'unique3-ep5': {
-      
       effects: condensation('Dark Condensation V', '+50%', 'Attack', 'Chosen Attack Card: Damage Amount'),
     },
 

@@ -30,7 +30,7 @@ describe('Yuki', () => {
     }
     const single = 'If there is only a single target, increase Damage Amount by 50%'
     expect(text('ego-skill')).toBe('450% Damage to all enemies\nMove all Attack Cards of this unit in hand to the top of Draw Pile\n'
-      + '+100% base Damage Amount for each card moved to top of Draw Pile')
+      + '+100% base Damage Amount for each card moved')
     expect(text('start1')).toBe('102% Damage\nInspiration: Decrease Cost by 1')
     expect(text('start2')).toBe('224% Damage\nInspiration: Increase Damage Amount by 30%')
     expect(text('start3')).toBe('102% Shield')

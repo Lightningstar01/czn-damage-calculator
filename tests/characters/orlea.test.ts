@@ -27,7 +27,7 @@ describe('Orlea', () => {
       const buffs = activeBuffs(PRESETS, 'Orlea', a, settings)
       return renderCardText(p.text, { egoLevel: a.egoLevel, nodeOn: (n) => n !== '5-1', pct: (base, fixed) => shownPct(base, c, a, orl, buffs, settings, fixed) })
     }
-    expect(text('start1')).toBe('102% Damage')
+    expect(text('start1')).toBe('102% Damage\nHas a 30% chance to create 1 Creation★')
     expect(preset('start2').name).toBe('Healing of Light')
     expect(text('start2')).toBe('Heal 102%\nHas a 50% chance to create 1 Creation★')
     expect(text('unique1')).toContain('Heal 114%')

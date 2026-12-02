@@ -38,7 +38,7 @@ describe('Renoa', () => {
     expect(text('unique1-ep5')).toContain('200% Extra Attack')
     expect(text('unique2')).toBe('70% Damage × 3\n+20% base Damage Amount for each Dirge Bullet in hand')
     expect(text('unique2-ep1')).toContain('104% Damage × 3')
-    expect(text('unique4')).toBe('[Retain]\n348% Damage (+0%)\nDiscard all Dirge Bullet, +50% Damage Amount for each')
+    expect(text('unique4')).toBe('[Retain]\n348% Damage (+50%)\nDiscard all Dirge Bullet, +50% Damage Amount for each')
     expect(text('created1')).toBe('[Bullet / Exhaust]\n238% Damage\nWhen moved to Discard Pile, 168% Extra Attack to a random enemy')
     expect(text('card1')).toBe('[Bullet / Exhaust]\n238% Damage\nWhen moved to Discard Pile, 191% Extra Attack × 2 to random enemies')
   })

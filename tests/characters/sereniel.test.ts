@@ -57,7 +57,7 @@ describe('Sereniel', () => {
     expect(text('unique3-ep2')).toContain('[Retain]\n168% Damage × 4')
     expect(text('unique3-ep3')).toContain('168% Damage × 4')
     expect(text('unique3-ep4')).toContain('168% Damage to random enemies')
-    expect(text('unique3-ep5')).toBe('[Weakness Attack]\n168% Damage × 4\nRavage: Proc 1 more time')
+    expect(text('unique3-ep5')).toBe('[Weakness Attack]\n168% Damage × 4\nRavage: Activate effect 1 more time')
     expect(text('unique4')).toBe('180% Damage\nProc 3 Homing Laser in Draw Pile and Graveyard')
     expect(text('start4-plus')).toBe('[Exhaust 2]\n72% Damage\n1 Afterglow\nOn Ravage, move from Graveyard to hand')
     // Ego levels: E1's 5 procs, E3's 650% Death Halo; 5-1 on with Critical Chance 20%+: (100% + 10%) x 1.02

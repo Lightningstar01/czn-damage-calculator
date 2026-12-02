@@ -68,7 +68,6 @@ export default {
       counterHits: { counter: IN_METALLIZATION, hits: 1 }, 
     },
     'unique1-ep2': {
-      
       notes: 'Set the Metallization decreased on each play',
       effects: [cardBuff('per-metallization', 'Damage Amount for each Metallization decreased', '+150%', 'Metal Pierce II',
         { counter: 'Metallization decreased', maxStacks: 2 })],
@@ -76,7 +75,6 @@ export default {
 
     // Metal Extraction, I–V
     'unique2-ep5': {
-      
       notes: 'Switch it on on the Metallization plays of that turn',
       effects: strikeBuff('Metallization Damage Amount for 1 turn', '+30%', 'Metal Extraction V'),
     },
@@ -94,14 +92,12 @@ export default {
     },
     // The added hit is one more hit of the strike, with the strike's buffs (Owen's Wind Charge III)
     'unique3-ep2': {
-      
       notes: 'Switch it on on the Metallization plays of that turn',
       effects: strikeBuff('Damage Amount to Metallization for 1 turn', '+50%', 'Full Metal Hurricane II'),
       triggers: [{ card: 'unique3-ep2', on: 'Metallization', repeat: true, counter: 'Full Metal Hurricane II', maxStacks: 1 }],
     },
     'unique3-ep3': {
       creates: [HURRICANE_III_END],
-      text: '{200%} Defense-Based Damage to all enemies\nAt the end of the turn, decrease Metallization by up to 2\n120% Defense-Based Damage to all enemies for each',
       notes: 'The end-of-turn damage is its own play',
     },
     'unique3-ep4': {

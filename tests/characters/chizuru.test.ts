@@ -46,8 +46,8 @@ describe('Chizuru', () => {
     expect(text('unique3-ep1')).toContain('70% Damage × 4')
     expect(text('unique3-ep2')).toBe('[Haste]\n174% Damage × 2\n+120% Damage Amount to the next Bind card activated')
     expect(text('unique3-ep3')).toContain('139% Damage × 3')
-    expect(text('unique4')).toBe('[Bind (1/5) / Retain]\n110% Damage\n+80% Damage Amount for each Bind stack')
-    expect(text('unique4-plus')).toBe('[Unique / Bind (3/5) / Retain]\n249% Damage × 2\nRecover 8% of Max HP\n+80% Damage Amount for each Bind stack')
+    expect(text('unique4')).toBe('[Bind 1 / Retain]\n110% Damage × 1\n+80% Damage Amount for each Bind stack')
+    expect(text('unique4-plus')).toBe('[Unique / Bind 3 / Retain]\n249% Damage × 2\nRecover 8% of Max HP\n+80% Damage Amount for each Bind stack')
   })
 
   it('Shadow+ comes with Karmic Flames; every Bind stack counts; 7 and E1 add before the upgrade', () => {

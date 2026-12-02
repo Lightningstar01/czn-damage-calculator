@@ -24,7 +24,11 @@ describe('Manifest Ego wording', () => {
   })
 
   it('every reviewed character has all six levels; an unknown level is a problem', () => {
-    for (const [slug, add] of Object.entries(ADDITIONS)) expect(Object.keys(add.ego ?? {}), slug).toEqual(['1', '2', '3', '4', '5', '6'])
+    // the wording comes from the import, or from the additions file where it differs
+    for (const slug of Object.keys(ADDITIONS)) {
+      const ch = PRESETS.characters.find((c) => c.slug === slug)!
+      expect(ch.manifestEgo!.filter((m) => m.text).map((m) => m.level), slug).toEqual([1, 2, 3, 4, 5, 6])
+    }
     expect(checkAdditions(IMPORTED, { 'mei-lin': { verified: { date: 'x', gameVersion: 'x' }, ego: { 9: { text: 'x' } } } })).toHaveLength(1)
   })
 })
@@ -44,7 +48,10 @@ describe('Potential node wording', () => {
   })
 
   it('every reviewed character has nodes 3-1, 5-1 and 7; an unknown node is a problem', () => {
-    for (const [slug, add] of Object.entries(ADDITIONS)) expect(Object.keys(add.potentials ?? {}).sort(), slug).toEqual(['3-1', '5-1', '7'])
+    for (const slug of Object.keys(ADDITIONS)) {
+      const ch = PRESETS.characters.find((c) => c.slug === slug)!
+      expect(['3-1', '5-1', '7'].filter((n) => ch.potentials!.some((p) => p.node === n && p.text)), slug).toEqual(['3-1', '5-1', '7'])
+    }
     expect(checkAdditions(IMPORTED, { 'mei-lin': { verified: { date: 'x', gameVersion: 'x' }, potentials: { '9-9': { text: 'x' } } } })).toHaveLength(1)
   })
 

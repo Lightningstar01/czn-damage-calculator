@@ -28,7 +28,6 @@ export default {
   potentials: {
     '3-1': { text: 'The damage of the Downward Cut card is increased by +30%' },
     '5-1': { text: "+5% Damage Amount to Owen's Downward Cut\nIf Owen's Health is 600 or higher, add an additional +5% to the modifier" },
-    '7': { text: "+4% to Attack and Defense\nIf Owen's Health is 700 or higher, add an additional +4% to the modifier" },
   },
   // Manifest Ego in the game's wording (owner's screenshots, 2026-11-01)
   ego: {
@@ -54,16 +53,13 @@ export default {
     'start4': { text: nextAttack, notes: 'Set the next Attack Card\'s hit count on its play' },
     'start4-ep1': { text: `[Retrieve]\n${nextAttack}`, notes: 'Set the next Attack Card\'s hit count on its play' },
     'start4-ep2': {
-      
       notes: 'Set the next Attack Card\'s hit count on its play, and switch on Wind Charge II there',
       effects: [cardBuff('decrease', 'Decrease Damage Amount', '-25%', 'Attack', { target: 'allies', counter: 'Wind Charge II', maxStacks: 1 })],
     },
     'start4-ep3': {
-      
       triggers: [{ card: 'start4-ep3', on: 'Attack', own: true, repeat: true, chance: 0.3 }],
     },
     'start4-ep5': {
-      
       notes: 'Set the next Attack Card\'s hit count on its play, and switch on Wind Charge V there',
       effects: [cardBuff('decrease', 'Decrease Damage Amount', '-50%', 'Attack', { counter: 'Wind Charge V', maxStacks: 1 })],
     },
@@ -77,17 +73,14 @@ export default {
 
     // Break Armor, I–V
     'unique2-ep1': {
-      
       notes: 'Switch on Fortitude decreased on the plays after it',
       effects: [cardBuff('fortitude', 'Decrease Fortitude by 4', '+80%', 'ALL', { target: 'enemy', counter: 'Fortitude decreased', maxStacks: 1 })],
     },
     'unique2-ep3': {
-      
       effects: [cardBuff('vulnerable', 'When the target is in a Vulnerable state, increase Damage Amount', '30%', 'Break Armor III',
         { counter: 'Target in a Vulnerable state', maxStacks: 1 })],
     },
     'unique2-ep4': {
-      
       effects: [cardBuff('shield', 'If the target has Shield, increase Damage Amount', '30%', 'Break Armor IV',
         { counter: 'Target has Shield', maxStacks: 1 })],
     },
