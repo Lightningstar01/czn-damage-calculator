@@ -30,14 +30,14 @@ Android phone, and also on desktop), data saved in the browser.
 
 - **Read the sections of [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) you need before changing code in `src/`**: it holds the
   rules decided for each feature.
-- `src/data/kits/*.json` and `src/data/prydwen-equipment.json` are generated: never edit them by hand; corrections go in
+- `src/data/kits/*.json` and `src/data/equipment-pieces.json` are generated: never edit them by hand; corrections go in
   `src/data/characters/<slug>.ts` and `src/data/equipmentEffects.ts`.
 - Effect ids must be unique per owner and never renamed (saved switches are keyed by them; a rename resets the switch).
 - Constants and rules belong in settings (`src/data/settings.ts`), never hard-coded in the engine.
 - If you change the save format, bump `SAVE_VERSION` and add a step to `migrate()` so the owner's saved data keeps working.
 - Document every new assumption with its source or "Unconfirmed": general rules in docs/FORMULA.md, one character's in
   docs/characters/<slug>.md, and add it to `tests/ingame/checks.ts` as a test the owner can run in-game.
-- "+X%" buff text = Additive; "X%" without "+" = Multiplicative (owner's rule; Prydwen's "+" is not reliable on equipment, see ARCHITECTURE.md).
+- "+X%" buff text = Additive; "X%" without "+" = Multiplicative (owner's rule; equipment text is the game's own wording, see ARCHITECTURE.md).
 - When a change adds or changes a feature, update docs/ARCHITECTURE.md; when it settles or adds an open question, update docs/BACKLOG.md.
 
 ## Commands
@@ -55,7 +55,7 @@ npm run screenshot # phone (390px) + desktop PNGs of every tab -> screenshots/ (
 # On the owner's PC Python is not on PATH, so use the project venv; in a cloud session (Linux) use python3.
 .venv\Scripts\python.exe scripts/import_cards.py --from <card data file>               # every character (the file is the owner's, kept outside the repo)
 .venv\Scripts\python.exe scripts/import_cards.py --from <card data file> --only <slug> # one new character only
-.venv\Scripts\python.exe scripts/import_equipment.py                                   # every equipment piece
+.venv\Scripts\python.exe scripts/import_equipment.py --from <equipment data file>       # every equipment piece and its icon (the file is the owner's)
 ```
 
 To use the site yourself (try a change, read real numbers), run `npm run dev` in the background and drive it with the Playwright CLI;

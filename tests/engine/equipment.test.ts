@@ -4,6 +4,7 @@ import { equipmentDoubles, equipped, presetStates } from '../../src/engine/buffs
 import { withLinkedTeam } from '../../src/engine/team'
 import { checkEquipment, EQUIPMENT, IMPORTED_EQUIPMENT, mergeEquipment } from '../../src/data/equipment'
 import { EQUIPMENT_EFFECTS } from '../../src/data/equipmentEffects'
+import { EQUIPMENT_SOURCES } from '../../src/data/equipmentSources'
 import { PRESETS } from '../../src/data/presets'
 import { newBoost, newBuff, newBuild, newCharacterSave, newTeammate } from '../../src/store/save'
 import type { Build, Card, Effect, EquipmentPreset, Presets, RotationPlay } from '../../src/engine/types'
@@ -16,8 +17,8 @@ describe('the equipment import and our additions', () => {
     await expect(`${JSON.stringify(ids, null, 1)}\n`).toMatchFileSnapshot('../fixtures/equipment-ids.json')
   })
 
-  it('every piece has a known slot and rarity, its own id and name, and additions that point at a piece', () => {
-    expect(checkEquipment(IMPORTED_EQUIPMENT, EQUIPMENT_EFFECTS)).toEqual([])
+  it('every piece has a known slot and rarity, its own id and name, and additions and sources that point at a piece', () => {
+    expect(checkEquipment(IMPORTED_EQUIPMENT, EQUIPMENT_EFFECTS, EQUIPMENT_SOURCES)).toEqual([])
     expect(EQUIPMENT).toHaveLength(IMPORTED_EQUIPMENT.length)
     for (const slot of ['weapon', 'armor', 'trinket']) expect(EQUIPMENT.some((p) => p.slot === slot)).toBe(true)
   })
@@ -25,7 +26,8 @@ describe('the equipment import and our additions', () => {
   it('the check catches additions for a piece that is gone, a repeated effect id, another category, a repeated name and an unknown slot or rarity', () => {
     const [p] = IMPORTED_EQUIPMENT
     const e: Effect = { kind: 'Stat', id: 'atk', name: 'Attack', category: 'Equipment', stat: 'ATK%', value: '10%' }
-    expect(checkEquipment([p], { 'equip-0': {} })).toEqual(["equipmentEffects.ts: no piece 'equip-0' in prydwen-equipment.json"])
+    expect(checkEquipment([p], { 'equip-0': {} })).toEqual(["equipmentEffects.ts: no piece 'equip-0' in equipment-pieces.json"])
+    expect(checkEquipment([p], {}, { 'equip-0': { source: 'Shop' } })).toEqual(["equipmentSources.ts: no piece 'equip-0' in equipment-pieces.json"])
     expect(checkEquipment([p], { [p.id]: { effects: [e, e] } })).toHaveLength(1)
     expect(checkEquipment([p], { [p.id]: { effects: [{ ...e, category: 'Partner' }] } })).toHaveLength(1)
     expect(checkEquipment([p, { ...p, id: 'equip-0' }], {})).toHaveLength(1)
@@ -37,6 +39,13 @@ describe('the equipment import and our additions', () => {
     const e: Effect = { kind: 'Stat', id: 'atk', name: 'Attack', category: 'Equipment', stat: 'ATK%', value: '10%' }
     expect(mergeEquipment([p], { [p.id]: { effects: [e], notCounted: 'the Credits' } })[0]).toMatchObject({ id: p.id, slot: 'weapon', effects: [e], notCounted: 'the Credits', text: p.text })
     expect(mergeEquipment([p], {})[0].effects).toEqual([])
+  })
+
+  it('a piece gets where it is found from our sources; one without a source has none', () => {
+    const [p] = IMPORTED_EQUIPMENT
+    expect(mergeEquipment([p], {}, { [p.id]: { source: 'Shop', seasonal: true } })[0]).toMatchObject({ source: 'Shop', seasonal: true })
+    expect(mergeEquipment([p], {}, {})[0]).not.toHaveProperty('source')
+    expect(IMPORTED_EQUIPMENT.every((p) => EQUIPMENT_SOURCES[p.id])).toBe(true)
   })
 })
 
@@ -96,7 +105,7 @@ describe('equipment on a build (owner, 2026-11-11)', () => {
     expect(computeBuild(withGear, 'Testy', b, settings).nonCrit).toBeCloseTo(base * (1000 * 1.12 + 82) / 1000)
   })
 
-  it('the real pieces follow their rarity: Mountain of Corpses is Legendary, so 82 Attack, not the 90 Prydwen lists', () => {
+  it('the real pieces follow their rarity: Mountain of Corpses is Legendary, so 82 Attack, not the 90 an older list had', () => {
     const piece = EQUIPMENT.find((p) => p.name === 'Mountain of Corpses')!
     const b = testy()
     b.equipment = { weapon: { rarity: piece.rarity, piece: piece.id } }
@@ -176,7 +185,7 @@ describe("weapons read with the owner, batch 1: The Blue Pot and Twin Star's Sha
   const attack = (over: Partial<Card> = {}): Card => ({ ...card('X', '', 1), ...over })
 
   it('every piece of the batch is listed, with effects or the reason nothing is counted', () => {
-    const batch = IMPORTED_EQUIPMENT.filter((p) => p.slot === 'Weapon' && /^(The Blue Pot|Twin Star's Shadow)/.test(p.source) && p.id !== 'equip-99')
+    const batch = IMPORTED_EQUIPMENT.filter((p) => p.slot === 'Weapon' && /^(The Blue Pot|Twin Star's Shadow)/.test(EQUIPMENT_SOURCES[p.id].source) && p.id !== 'equip-99')
     expect(batch).toHaveLength(17)
     for (const p of batch) {
       const a = EQUIPMENT_EFFECTS[p.id]
@@ -200,7 +209,7 @@ describe("weapons read with the owner, batch 1: The Blue Pot and Twin Star's Sha
     expect(withWeapon('Shell Bug Horn', attack()).r.stats.critDmg.value).toBeCloseTo(1.7)
   })
 
-  it(`the Whips are both multiplicative (owner: Prydwen's "+" on Lepidola's is wrong), on Attack Cards costing 1 or less only`, () => {
+  it(`the Whips are both multiplicative (owner: an older text's "+" on Lepidola's was wrong), on Attack Cards costing 1 or less only`, () => {
     expect(withWeapon("Violet Butterfly's Whip", attack()).ratio).toBeCloseTo(1.2)
     expect(withWeapon("Lepidola's Whip", attack({ cost: 0 })).ratio).toBeCloseTo(1.25)
     // Multiplicative: it raises a 200% card by 50%, where an additive +25% would add 25%
@@ -244,9 +253,9 @@ describe("weapons read with the owner, batch 1: The Blue Pot and Twin Star's Sha
     expect(withWeapon("Formica's Perfect Spear", attack({ targets: 'All' }), {}, (b) => { b.presetSwitches['equip-38|dmg'] = 5 }).ratio).toBeCloseTo(1.45)
   })
 
-  it('Twin Swords of Greater and Lesser Evil: 30% against Ravaged targets only', () => {
-    expect(withWeapon('Twin Swords of Greater and Lesser Evil', attack()).ratio).toBeCloseTo(1)
-    expect(withWeapon('Twin Swords of Greater and Lesser Evil', attack(), { ravaged: true }).ratio).toBeCloseTo(1.3)
+  it('Twin Swords of Great and Lesser Evil: 30% against Ravaged targets only', () => {
+    expect(withWeapon('Twin Swords of Great and Lesser Evil', attack()).ratio).toBeCloseTo(1)
+    expect(withWeapon('Twin Swords of Great and Lesser Evil', attack(), { ravaged: true }).ratio).toBeCloseTo(1.3)
   })
 
   it('The Destruction of Erysichthon: 5% of one more hit of each Attack Card its wearer plays (expected value)', () => {
@@ -297,9 +306,9 @@ describe("weapons read with the owner, batch 1: The Blue Pot and Twin Star's Sha
     expect(withWeapon('RFS-17', attack()).r.plays[0].hits[0].critRate).toBeCloseTo(0.2)
   })
 
-  it('Command: #108: +40% on the one Attack Card it is set on', () => {
+  it('Command: #108: 40% (multiplicative, by the game wording) on the one Attack Card it is set on', () => {
     expect(withWeapon('Command: #108', attack()).ratio).toBeCloseTo(1)
-    expect(withWeapon('Command: #108', attack({ pct: 2 }), { stacks: { 'Command: #108': 1 } }).ratio).toBeCloseTo(2.4 / 2)
+    expect(withWeapon('Command: #108', attack({ pct: 2 }), { stacks: { 'Command: #108': 1 } }).ratio).toBeCloseTo(1.4)
     expect(withWeapon('Command: #108', attack({ cardType: 'Skill' }), { stacks: { 'Command: #108': 1 } }).ratio).toBeCloseTo(1)
   })
 
@@ -320,8 +329,8 @@ describe("weapons read with the owner, batch 1: The Blue Pot and Twin Star's Sha
     }
   })
 
-  it('Tentacles of Chaos: +8% Attack for all three combatants, the wearer and a linked teammate alike', () => {
-    expect(withWeapon('Tentacles of Chaos', attack()).r.stats.atk.value).toBeCloseTo(1000 * 1.08 + 90)
+  it('Tentacles of a Ruined Age: +8% Attack for all three combatants, the wearer and a linked teammate alike', () => {
+    expect(withWeapon('Tentacles of a Ruined Age', attack()).r.stats.atk.value).toBeCloseTo(1000 * 1.08 + 90)
     const theirs = newCharacterSave()
     theirs.builds[0].equipment = { weapon: { rarity: 'Mythic', piece: 'equip-94' } }
     const mine = newCharacterSave()
@@ -363,18 +372,18 @@ describe("weapons read with the owner, batch 1: The Blue Pot and Twin Star's Sha
     }
   })
 
-  it('Trumpet of Revelation and W-52 Dopamine Injector: nothing to start with, then up to 2 stacks, set on the play', () => {
+  it('Trumpet of Revelation and W-52 "Dopamine Injector": nothing to start with, then up to 2 stacks, set on the play', () => {
     expect(withWeapon('Trumpet of Revelation', attack()).ratio).toBeCloseTo(1)
     expect(withWeapon('Trumpet of Revelation', attack({ pct: 2 }), { stacks: { 'Trumpet of Revelation': 1 } }).ratio).toBeCloseTo(2.2 / 2)
     expect(withWeapon('Trumpet of Revelation', attack({ pct: 2 }), { stacks: { 'Trumpet of Revelation': 4 } }).ratio).toBeCloseTo(2.4 / 2)
-    expect(withWeapon('W-52 Dopamine Injector', attack({ pct: 2 })).ratio).toBeCloseTo(1)
-    expect(withWeapon('W-52 Dopamine Injector', attack({ pct: 2 }), { stacks: { 'W-52 Dopamine Injector': 2 } }).ratio).toBeCloseTo(1.4)
+    expect(withWeapon('W-52 "Dopamine Injector"', attack({ pct: 2 })).ratio).toBeCloseTo(1)
+    expect(withWeapon('W-52 "Dopamine Injector"', attack({ pct: 2 }), { stacks: { 'W-52 Dopamine Injector': 2 } }).ratio).toBeCloseTo(1.4)
   })
 
   it('the switches of batch 4, by their wording', () => {
     const two = (over: Partial<Card> = {}) => attack({ pct: 2, ...over })
-    expect(withWeapon('Radiant Orb', two()).ratio).toBeCloseTo(2.25 / 2)
-    expect(withWeapon('Chimeranite', two()).ratio).toBeCloseTo(2.35 / 2)
+    expect(withWeapon('Radiant Orb', two()).ratio).toBeCloseTo(1.25)
+    expect(withWeapon('Chimeranite', two()).ratio).toBeCloseTo(1.35)
     expect(withWeapon('Chimeranite', two({ cardType: 'Skill' })).ratio).toBeCloseTo(1)
     expect(withWeapon('Mutagenic Wave Amplifier', two()).ratio).toBeCloseTo(2.12 / 2)
     expect(withWeapon('Mutant Predator Spike', two()).ratio).toBeCloseTo(1.3)
@@ -411,8 +420,8 @@ describe("weapons read with the owner, batch 1: The Blue Pot and Twin Star's Sha
     }
   })
 
-  it('Brilliant Eternal Flame?: Exhaust cards of 2 Cost or more; an "Exhaust 2" card only on the play set as its second', () => {
-    const flame = 'Brilliant Eternal Flame?'
+  it('Brilliant Eternal Flame: Exhaust cards of 2 Cost or more; an "Exhaust 2" card only on the play set as its second', () => {
+    const flame = 'Brilliant Eternal Flame'
     expect(withWeapon(flame, attack({ cost: 2, tags: 'Exhaust' })).ratio).toBeCloseTo(1.4)
     expect(withWeapon(flame, attack({ cost: 2, tags: 'Exhaust', cardType: 'Skill' })).ratio).toBeCloseTo(1.4)
     expect(withWeapon(flame, attack({ cost: 1, tags: 'Exhaust' })).ratio).toBeCloseTo(1)
@@ -435,8 +444,8 @@ describe("weapons read with the owner, batch 1: The Blue Pot and Twin Star's Sha
     const crit = (stacks: number, c = attack()) => withWeapon('Corrupted Gauntlet', c, { stacks: { 'Corrupted Gauntlet': stacks } }).r.plays[0].hits[0].critRate
     expect([crit(0), crit(3), crit(9)].map((v) => Math.round(v * 100))).toEqual([20, 26, 30])
     expect(crit(5, attack({ cardType: 'Skill' }))).toBeCloseTo(0.3)
-    expect(withWeapon("Order’s Baton", attack({ pct: 2 })).ratio).toBeCloseTo(1)
-    expect(withWeapon("Order’s Baton", attack({ pct: 2 }), { stacks: { "Order's Baton": 2 } }).ratio).toBeCloseTo(2.4 / 2)
+    expect(withWeapon("Order's Baton", attack({ pct: 2 })).ratio).toBeCloseTo(1)
+    expect(withWeapon("Order's Baton", attack({ pct: 2 }), { stacks: { "Order's Baton": 2 } }).ratio).toBeCloseTo(2.4 / 2)
   })
 
   it('Key of Sleep: +40% on one target, +20% on 2, +10% on 3 or more (owner\'s reading)', () => {

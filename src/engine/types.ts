@@ -323,21 +323,21 @@ export type EquipRarity = (typeof EQUIP_RARITIES)[number]
 export const EQUIP_SLOTS = ['weapon', 'armor', 'trinket'] as const
 export type EquipSlot = (typeof EQUIP_SLOTS)[number]
 
-/** A piece of equipment: imported from Prydwen (src/data/prydwen-equipment.json, generated), with our Effects for it
- * (src/data/equipmentEffects.ts, keyed by id). */
+/** A piece of equipment: imported (src/data/equipment-pieces.json, generated), with our Effects for it (src/data/equipmentEffects.ts)
+ * and where it's found (src/data/equipmentSources.ts), both keyed by id. */
 export interface EquipmentPreset {
-  /** Prydwen's id ('equip-206'): builds point at it (EquipPick.piece), and its effects' switches are keyed by it ("equip-206|effectId";
+  /** The piece's id ('equip-206'): builds point at it (EquipPick.piece), and its effects' switches are keyed by it ("equip-206|effectId";
    * not by the name, which a card can share: Flashbang). */
   id: string
   name: string
   slot: EquipSlot
   rarity: EquipRarity
-  /** Effect text as Prydwen has it. */
+  /** Effect text as the game shows it. */
   text: string
-  /** Where it drops (a Chaos, the Shop...). */
+  /** Where it drops (a Chaos, the Shop...): equipmentSources.ts. */
   source?: string
   seasonal?: boolean
-  /** Icon (40x40): 'equipment/<id>.webp', copied into public/ by the import. */
+  /** Icon (120x120, shown at 40x40): 'equipment/<id>.webp', copied into public/ by the import. */
   image?: string
   /** The stat boosts and buffs read from its text (switch per build, default on). Empty: its effect isn't counted. */
   effects: Effect[]

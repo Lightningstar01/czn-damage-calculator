@@ -56,44 +56,46 @@ equipment, which apply only in battle (slot 1 always gives flat ATK; any piece m
   `src/data/equipment.ts`). Picking a piece by name takes its rarity. Flat Defense is added like flat Attack (after DEF%); Health is shown on
   Results and read by no damage yet. "If Attack / Defense / Health is X or higher" thresholds still read the stats screen, without equipment
   (**Unconfirmed**, in-game test `threshold-with-equipment`; the owner expects the in-battle stats, so this changes once tested). The top
-  rarity is Mythic in-game (Prydwen: Unique). Source: Prydwen's equipment page, where every weapon of a rarity has the
-  same five values (Rare 25/41/56/67/74, Legendary 28/45/62/74/82, Mythic 31/50/68/81/90); the owner chose the top one for each. What the
-  five steps are is **Unconfirmed** (in-game test weapon-flat-attack). Armor (Rare 9/15/21/24/28, Legendary 10/17/23/27/31, Mythic 11/19/25/30/34) and
-  trinkets (20/37/54/66/75, 22/41/60/73/83, 24/45/66/80/91) work the same way. Prydwen gives 3 weapons out of 82 the Mythic values at a lower rarity
-  (Mountain of Corpses, Legendary; Torch of Wrath and Overcurrent Shock Unit, Rare; all from the Shop): read as its mistakes, **Unconfirmed**
-  (`scripts/import_equipment.py` prints them as CHECK).
+  rarity is Mythic in-game. Every weapon of a rarity has the same five values (Rare 25/41/56/67/74, Legendary 28/45/62/74/82,
+  Mythic 31/50/68/81/90: Rare x0.9 and Mythic x1.1 of Legendary); the owner chose the top one for each. What the five steps are in-game is
+  **Unconfirmed** (in-game test weapon-flat-attack). Armor (Rare 9/15/21/24/28, Legendary 10/17/23/27/31, Mythic 11/19/25/30/34) and
+  trinkets (20/37/54/66/75, 22/41/60/73/83, 24/45/66/80/91) work the same way. An older equipment list gave 3 weapons out of 82 the Mythic
+  values at a lower rarity (Mountain of Corpses, Legendary; Torch of Wrath and Overcurrent Shock Unit, Rare; all from the Shop): read as its
+  mistakes, **Unconfirmed** (in-game test `equipment-odd-weapons`).
 - **Equipment effects (User, 2026-11-13; read batch by batch into `src/data/equipmentEffects.ts`):**
-  - Prydwen's "+" is not reliable on equipment: Lepidola's Whip reads "+25% Damage" there and is multiplicative in-game, like Violet Butterfly's
-    Whip (User). So each piece's type is confirmed with the owner. Confirmed: both Whips, Formica's spears and Twin Swords multiplicative; Mutated Claws
-    and Ritual Dagger additive. Kept as Prydwen words them, **Unconfirmed** (in-game test `equipment-plus-wording`): Executioner's Edge, Mutated Order,
-    Dark Grip's Claws (all multiplicative), Command: #108 (additive). Confirmed in batch 2 (User): Dream of the Devoured, Void of the Devourer
-    and Foggy Crystal Ball ("40% Damage", no verb) multiplicative.
+  - Each piece's text is the game's own wording (imported 2026-12-02), and its "+" decides the type (owner's rule). The effects were first
+    read from an older text whose "+" wasn't reliable: Lepidola's Whip read "+25% Damage" there and is multiplicative in-game, like Violet
+    Butterfly's Whip (User). So the first batches' types were confirmed with the owner. Confirmed: both Whips, Formica's spears and Twin Swords
+    multiplicative; Mutated Claws and Ritual Dagger additive. Multiplicative by the game's wording, **Unconfirmed** in a fight (in-game test
+    `equipment-plus-wording`): Executioner's Edge, Mutated Order, Dark Grip's Claws, Command: #108, Radiant Orb and Chimeranite (the last
+    three were additive by the older text; the owner chose the game's wording, 2026-12-02). Confirmed in batch 2 (User): Dream of the
+    Devoured, Void of the Devourer and Foggy Crystal Ball ("40% Damage", no verb) multiplicative.
   - A bonus for one card is a per-play counter, 0 or 1, set on that play on the Cards tab (User): "next card used" after an Exhaust (Dream of
     the Devoured, Void of the Devourer: counter "Follows an Exhaust") and "(1 per battle)" (Command: #108: one Attack Card, once per battle).
   - "Extra Attack damage +35%" (Second Method) is an additive buff on Extra Attack hits, not the Extra Damage stat (User).
   - "+X% Critical Chance of Attack Cards with cost 0" (RFS-17) adds to the Critical Chance of those cards only.
   - No damage for us (User): Weaken on the enemy (Flashbang: it lowers the damage the enemy deals), Tenacity Damage (Big Game Hunter), Stress.
     Vulnerable a piece applies (Sneering Dagger) isn't added: Vulnerable is the play's own switch.
-  - From the third batch on (User, 2026-11-13: "maybe we can just assume everything else is correct"), Prydwen's "+" wording is taken as it
-    stands, the Whip being its one known mistake; the owner looked over batch 3's types ("I think these are correct"). **Unconfirmed** piece by
-    piece.
+  - From the third batch on (User, 2026-11-13: "maybe we can just assume everything else is correct"), the older text's "+" wording was
+    taken as it stood, the Whip being its one known mistake; the owner looked over batch 3's types ("I think these are correct"). The game's
+    wording agrees with it on every damage buff but the three above. **Unconfirmed** piece by piece.
   - "(1 per turn)" on a damage bonus (Sun-Setting Bow, Mountain of Corpses) is one card per turn (User): a per-play counter, 0 or 1, like the
     "next Attack Card" of Cavalry of Lightning.
-  - "+8% ally Attack" (Tentacles of Chaos) reaches all three combatants, the wearer included (User); a teammate's copy needs their linked build.
+  - "+8% ally Attack" (Tentacles of a Ruined Age) reaches all three combatants, the wearer included (User); a teammate's copy needs their linked build.
   - "If you have 6 or more cards in hand" (Sword Reflected in the Lake) and "If at max HP" (the Flowers of Life) are switches (User).
-  - "(2 per turn)" / "(Max 2 times per turn)" on a "for 1 turn" bonus (Trumpet of Revelation, W-52 Dopamine Injector) is up to 2 stacks,
+  - "(2 per turn)" / "(Max 2 times per turn)" on a "for 1 turn" bonus (Trumpet of Revelation, W-52 "Dopamine Injector") is up to 2 stacks,
     starting at 0 (User): a per-play counter named after the piece, like Ritual Dagger's (a switch's stacks start at 1).
   - "That card +50% Damage Amount" (Replica Core) is for the one Attack Card drawn by an ability: a per-play counter, 0 or 1.
   - Veiled Thorn's 50% is the wearer's damage only (User); Harp of Conflict's 15% says "of allies", so it reaches the team.
   - Punishment, formerly Retribution (User): "When Shield is gained, take Fixed Damage equal to 200% of Attack and reduce by 1 stack". Fixed
     damage, so not counted (Flame of Purification, Singing Sword's second half). Mark a piece applies (Torch of Wrath) isn't added: Mark is the
     play's own number. A card a piece creates (Arm of Lost Valor's Rocket Punch) isn't counted: neutral cards aren't in yet.
-  - "Exhaust cards" (Brilliant Eternal Flame?) are cards with the Exhaust keyword, of any type. An "Exhaust 2" card Exhausts on its second
+  - "Exhaust cards" (Brilliant Eternal Flame) are cards with the Exhaust keyword, of any type. An "Exhaust 2" card Exhausts on its second
     play only (User), so it gets the bonus on the play whose "Second play (it Exhausts)" counter is set, not on its first.
   - Corrupted Gauntlet's Critical Chance is the combatant's, for everything (User): 2% per stack, a per-play counter from 0 to 5. Order's Baton
     follows the Trumpet rule (0 to 2).
-  - Key of Sleep: Prydwen has only its second half. In-game (User, 2026-11-13) it starts "+40% Damage Amount to Attack Cards" and ends "When the
-    target count of the Attack Card is 2 or more, -10% Damage Amount for each target (max -30%)". The owner's reading, **Unconfirmed** (in-game
+  - Key of Sleep: in-game (User, 2026-11-13; the older text had only its second half) it starts "+40% Damage Amount to Attack Cards" and
+    ends "When the target count of the Attack Card is 2 or more, -10% Damage Amount for each target (max -30%)". The owner's reading, **Unconfirmed** (in-game
     test `key-of-sleep-targets`): +40% on one target, +20% on 2, +10% on 3 or more. The play's counter holds the targets hit when there are 2 or
     more; 0 or 1 is a single target and takes nothing off (`minStacks: 2`).
   - "(cannot stack)" (Runic Hammer: "+20% Critical Damage to ally Unique Attack Cards"): the wearer and the allies get it, and it is +20% at
@@ -106,7 +108,7 @@ equipment, which apply only in battle (slot 1 always gives flat ATK; any piece m
     (DEF%, which Defense-based cards read), as a switch with its battle as the hint (Proof of Initiation, Order's Emblem: Chaos Order battles).
   - A bonus given at the start of a battle, or once something has happened, with no duration lasts the whole battle (User): a switch (Madman's
     Masterpiece in an Elite Battle; The Famished One's Belly once a card is Exhausted, "(1 per battle)").
-  - Flower of Dead Souls: in-game "Increase Damage Amount of the second Attack Card onward each turn by 20%" (User; Prydwen's text is garbled).
+  - Flower of Dead Souls: in-game "Increase Damage Amount of the second Attack Card onward each turn by 20%" (User).
     Automatic (`afterFirst`): the wearer's first Attack Card play of the attack list gets nothing, every later one the 20%. The attack list has no
     turn breaks, so it counts as one turn (User, 2026-11-13); a list spanning several turns over-counts it by one play per extra turn.
   - Amorphous Cube ("At the start of battle, +25% Damage") is on for the whole battle (User: strong for a Rare, used over Legendaries).
@@ -138,7 +140,7 @@ equipment, which apply only in battle (slot 1 always gives flat ATK; any piece m
     combatant, so 0 to 3, set per play (User). Invader Observation Logs' Critical Chance is the wearer's for everything, Extra Attacks
     included, per enemy present, 1 to 5 (User). Overloaded Power Engine: "Bind card stacked" is two of the same Bind card in hand combining
     (User); the number is set per play, 0 to 10, until the engine knows it. Split Design Core's 8% lasts the whole battle each time, so 1 to
-    3 stacks by the turn simulated (User). Final Entry's damage is Fixed Damage in the game's text (User; Prydwen says "150% Damage"): not
+    3 stacks by the turn simulated (User). Final Entry's damage is Fixed Damage in the game's text (User): not
     counted. Hymn-Singing Lips' Resonance ("On card Discard, 80% Extra Attack, then decrease Resonance by 1", User) is damage of its own
     and isn't counted until extra damage sources have a model.
   - Armor (User, 2026-11-13): Shield, healing, Max HP, Immunity, Damage Reduction and damage taken (Star-Lit Cloak: "Decrease Damage Taken by
@@ -151,8 +153,9 @@ equipment, which apply only in battle (slot 1 always gives flat ATK; any piece m
     couldn't check; in-game test `armor-stack-readings`): Wings of Freedom's stacks ("When hit ... Max 3 stacks") are taken to last the whole
     battle, as a stack count on the Buffs tab (1 to 3, off for 0); Phytotype Synthetic's "next 1 Attack Card ... (2 times per turn)" is taken
     as two separate Attack Cards with 20% each (0 or 1 on a play), not 40% on one.
-  - "If use more than 5 AP" (Rune Lance) is a switch; the owner thinks it then lasts the rest of the battle (**Unconfirmed**, in-game test
-    `equipment-batch-1-readings`).
+  - "When using 5 or more Action Points ... (1 time per battle)" (Rune Lance) is a switch; the owner thinks it then lasts the rest of the
+    battle (**Unconfirmed**, in-game test `equipment-batch-1-readings`; the older text read "more than 5 AP", without the "(1 time per
+    battle)").
   - Conditional and "for 1 turn" buffs ("Against enemies with HP below 50%", "When drawing a Status Ailment or Curse card ... for 1 turn") are one
     switch with a hint, on while the piece is picked and counted on every hit (snapshot; User). Mutated Claws counts once however many such cards
     are drawn (User: "I believe"; **Unconfirmed**, in-game test `equipment-batch-1-readings`).

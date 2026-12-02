@@ -5,7 +5,7 @@
 // Characters and their cards are imported (scripts/import_cards.py -> kits/<slug>.json,
 // generated: never edit by hand). Our additions (buffs, notes, corrections) go in characters/<slug>.ts, keyed by
 // the imported card ids, so a re-import never overwrites them. Partners (partners/<slug>.ts) and fragment sets
-// (fragmentSets.ts) are entered by hand. Equipment pieces are imported too (scripts/import_equipment.py -> prydwen-equipment.json),
+// (fragmentSets.ts) are entered by hand. Equipment pieces are imported too (scripts/import_equipment.py -> equipment-pieces.json),
 // with our Effects for them in equipmentEffects.ts (equipment.ts merges the two).
 import type { CharacterAdditions, ImportedCharacter, PartnerPreset, Presets } from '../engine/types'
 import { EQUIP_FLAT, EQUIPMENT } from './equipment'

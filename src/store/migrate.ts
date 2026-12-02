@@ -45,7 +45,7 @@ function readEquipment(raw: unknown): Equipment | undefined {
   for (const slot of EQUIP_SLOTS) {
     const pick = raw[slot]
     if (!isObject(pick)) continue
-    // The top rarity was saved as 'Unique' (Prydwen's word) in v12; the game says Mythic (owner, 2026-11-11)
+    // The top rarity was saved as 'Unique' (an older equipment list's word) in v12; the game says Mythic (owner, 2026-11-11)
     const rarity = pick.rarity === 'Unique' ? 'Mythic' : pick.rarity
     if (!(EQUIP_RARITIES as readonly unknown[]).includes(rarity)) continue
     out[slot] = { rarity: rarity as EquipRarity, ...(typeof pick.piece === 'string' && pick.piece ? { piece: pick.piece } : {}) }
@@ -289,7 +289,7 @@ export function migrate(raw: unknown): SaveData {
   }
   if (data.version === 12) {
     // v13: equipment has three slots (weapon, armor, trinket), and a slot's pick may name a piece (`piece`, an id of
-    // src/data/prydwen-equipment.json) besides its rarity (owner, 2026-11-11). A v12 weapon rarity is already a pick, so it stays as it
+    // src/data/equipment-pieces.json) besides its rarity (owner, 2026-11-11). A v12 weapon rarity is already a pick, so it stays as it
     // is and gives the same flat Attack. Equipment typed under My stat boosts / My buffs is left alone: the owner picks the pieces, and
     // Setup warns about a typed row that looks like one. Nothing to convert: the version says a save may hold picks older code can't read.
     data.version = 13

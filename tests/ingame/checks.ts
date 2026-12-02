@@ -314,7 +314,7 @@ export const CHECKS: InGameCheck[] = [
 
   {
     id: 'weapon-flat-attack',
-    question: "Does a weapon at its top level give 74 (Rare), 82 (Legendary) or 90 (Mythic) Attack, whatever the weapon? The numbers are Prydwen's (each rarity has five steps: Rare 25/41/56/67/74, Legendary 28/45/62/74/82, Mythic 31/50/68/81/90); the calculator always uses the top one. What are the five steps in-game, and are your weapons at the top one?",
+    question: "Does a weapon at its top level give 74 (Rare), 82 (Legendary) or 90 (Mythic) Attack, whatever the weapon? Each rarity has five steps: Rare 25/41/56/67/74, Legendary 28/45/62/74/82, Mythic 31/50/68/81/90; the calculator always uses the top one. What are the five steps in-game, and are your weapons at the top one?",
     closes: 'Setup: Equipment, Weapon (src/data/equipment.ts)',
     setup: 'One weapon of each rarity.',
     steps: ["Read the Attack on each weapon's own info.", 'Note whether the weapon shows a level, tier or stars.'],
@@ -322,8 +322,8 @@ export const CHECKS: InGameCheck[] = [
   },
   {
     id: 'equipment-odd-weapons',
-    question: "Prydwen lists three Shop weapons with a Mythic weapon's Attack (31/50/68/81/90) at a lower rarity: Mountain of Corpses (Legendary), Torch of Wrath (Rare) and Overcurrent Shock Unit (Rare). The calculator reads that as Prydwen's mistake and gives them their rarity's Attack (82, 74, 74). What do they show in-game?",
-    closes: 'src/data/equipment.ts (EQUIP_FLAT); scripts/import_equipment.py prints them as CHECK',
+    question: "An older equipment list gave three Shop weapons a Mythic weapon's Attack (31/50/68/81/90) at a lower rarity: Mountain of Corpses (Legendary), Torch of Wrath (Rare) and Overcurrent Shock Unit (Rare). The calculator reads that as that list's mistake and gives them their rarity's Attack (82, 74, 74). What do they show in-game?",
+    closes: 'src/data/equipment.ts (EQUIP_FLAT)',
     setup: 'Any of the three weapons, in the Shop or owned.',
     steps: ["Read the weapon's rarity and its Attack at the top level."],
     record: ['Weapon', 'Rarity', 'Attack'],
@@ -338,15 +338,15 @@ export const CHECKS: InGameCheck[] = [
   },
   {
     id: 'equipment-plus-wording',
-    question: "Prydwen's \"+\" is wrong on some equipment (Lepidola's Whip). Do these weapons read \"Increase ... by X%\" (multiplicative, as the calculator has them) or \"+X%\" (additive) in-game: Executioner's Edge (35%, enemies below 50% HP), Mutated Order (25%, targets that haven't acted), Dark Grip's Claws (25%, attacks on all enemies)? All three drop in The Blue Pot. And is Command: #108 (Shop; \"+40% Attack Card Damage (1 per battle)\") additive, as the calculator has it?",
-    closes: 'docs/FORMULA.md (Equipment effects); src/data/equipmentEffects.ts (equip-15, equip-24, equip-19, equip-70)',
-    setup: 'Any of these weapons, or their entry in the equipment list.',
-    steps: ["Read the piece's effect text.", 'If you own it: play a card with a base % other than 100% with and without it, to see whether the bonus multiplies the card % or adds to it.'],
-    record: ["Each piece's exact wording", 'Damage with and without, if tested'],
+    question: "These pieces read \"Increase ... by X%\" in the game's text, without a \"+\", so the calculator has them multiplicative (owner's rule). Does the bonus really multiply in a fight? Executioner's Edge (35%, enemies with 50% of Max HP or less), Mutated Order (25%, targets that haven't acted), Dark Grip's Claws (25%, All-Target Attacks), all three from The Blue Pot; Command: #108 (Shop; 40% on Attack Cards, 1 time per battle); Radiant Orb (25% against targets holding Shield); Chimeranite (35% on your Attack Cards for 1 turn after Drawing through an ability). The last three were additive until 2026-12-02.",
+    closes: 'docs/FORMULA.md (Equipment effects); src/data/equipmentEffects.ts (equip-15, equip-24, equip-19, equip-70, equip-151, equip-154)',
+    setup: 'Any one of these pieces you own, and a card with a base % other than 100%.',
+    steps: ['Play the card with the piece\'s bonus on and note its damage.', 'Play it again without the piece (or without its condition) and note its damage.'],
+    record: ['The piece', 'The card and its base %', 'Damage with and without'],
   },
   {
     id: 'equipment-batch-1-readings',
-    question: "Two readings of weapon texts. The Destruction of Erysichthon (\"When using an Attack Card, 5% chance to +1 hit\"): is the extra hit one more of the card's own hits (same %), rolled once per card whatever its hits? Mutated Claws (\"When drawing a Status Ailment or Curse card, +15% Damage for 1 turn\"): does drawing two such cards in a turn give +15% once (as the calculator has it) or +30%? Rune Lance (\"If use more than 5 AP, +25% Damage, Shield Gain, and Healing\"): once more than 5 AP are used, does the bonus last the rest of the battle (as the owner thinks) or only that turn?",
+    question: "Two readings of weapon texts. The Destruction of Erysichthon (\"When an Attack Card is activated, 5% chance to add 1 Hit\"): is the extra hit one more of the card's own hits (same %), rolled once per card whatever its hits? Mutated Claws (\"When Drawing a Status Ailment or Curse Card, +15% Damage Amount for 1 turn\"): does drawing two such cards in a turn give +15% once (as the calculator has it) or +30%? Rune Lance (\"When using 5 or more Action Points, +25% Damage Amount, Shield gain, and Healing (1 time per battle)\"): once 5 or more AP are used, does the bonus last the rest of the battle (as the owner thinks), only that turn or only one card? And does \"5 or more\" count AP used in one turn or over the battle?",
     closes: 'docs/FORMULA.md (Equipment effects); src/data/equipmentEffects.ts (equip-33, equip-7, equip-143)',
     setup: 'A character with The Destruction of Erysichthon, then with Mutated Claws and a deck that draws Status Ailment or Curse cards.',
     steps: ['Erysichthon: play Attack Cards with one hit and with several until an extra hit shows; note its damage next to the other hits.', 'Mutated Claws: play the same card after drawing one such card in a turn, then after drawing two.'],
