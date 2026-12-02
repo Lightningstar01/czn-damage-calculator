@@ -488,7 +488,12 @@
    "weaknessApplies": false,
    "text": "[Unique{E1: / Initiation}]\n1 Wave\nAt the start of the turn, 1 Wave",
    "image": "cards/mika/unique_1039_05.webp",
-   "notes": "Mythic card: no epiphanies"
+   "notes": "Mythic card: no epiphanies",
+   "egoCard": {
+    "1": {
+     "tags": "Unique, Initiation"
+    }
+   }
   }
  ],
  "potentials": [

@@ -185,27 +185,36 @@ def category(eid):
     return "Starting Card" if parts[0].startswith("start") else "Unique Card"
 
 
+def card_tags(c, cat, by_id):
+    """The card's tags as the site lists them: Ego skills get 'Ego Skill', X-cost cards 'X-cost', Basic cards their Basic type."""
+    tags = [tag_name(t, by_id) for t in c["tags"]]
+    if cat == "Ego Skill":
+        tags.append("Ego Skill")
+    elif c["cost"] == -1:
+        tags.append("X-cost")
+    if "Basic" in tags:
+        tags.insert(tags.index("Basic") + 1, "Basic Attack" if c["type"] == "Attack" else "Basic Skill")
+    return ", ".join(dict.fromkeys(tags))
+
+
+def card_cost(c, cat):
+    """None for Ego skills and X-cost cards."""
+    return None if cat == "Ego Skill" or c["cost"] == -1 else c["cost"]
+
+
 def card_entry(c, ch, by_id):
     eid = c["id"]
     cat = category(eid)
     parts = eid.split("/")
     root = by_id.get("/".join(parts[:2]))
     base = root["name"] if cat in ("Epiphany Card",) and root else c["name"]
-    tags = [tag_name(t, by_id) for t in c["tags"]]
+    # The card's own type (owner, 2026-12-01): a damaging Ego skill is an Attack card, so Attack Card buffs reach it
     card_type = c["type"]
-    cost = c["cost"]
+    tags = card_tags(c, cat, by_id)
+    cost = card_cost(c, cat)
     notes = []
     if cat == "Unique Card" and c["rarity"] == "Purple" and f"{eid}/ep1" not in by_id:
         notes.append("Mythic card: no epiphanies")
-    if cat == "Ego Skill":
-        # The card's own type (owner, 2026-12-01): a damaging Ego skill is an Attack card, so Attack Card buffs reach it
-        tags.append("Ego Skill")
-        cost = None
-    elif cost == -1:
-        tags.append("X-cost")
-        cost = None
-    if "Basic" in tags:
-        tags.insert(tags.index("Basic") + 1, "Basic Attack" if card_type == "Attack" else "Basic Skill")
     pct, hits, scaling, kind, targets = first_damage(c)
     if pct and not hits:
         hits = 1
@@ -222,7 +231,7 @@ def card_entry(c, ch, by_id):
         "cardType": card_type,
         "cost": cost,
         "element": ch["element"],
-        "tags": ", ".join(dict.fromkeys(tags)),
+        "tags": tags,
         "scaling": scaling,
         "pct": pct,
         "hits": hits,
@@ -253,23 +262,22 @@ def fold(entry, base_card, version, key, by_id, checks, name):
         change["pct"] = pct
     if hits != bhits:
         change["hits"] = hits
+    # The version's Cost and tags (owner, 2026-12-01: modelled, so Cost- and tag-matched buffs see them)
+    cat = entry["category"]
+    cost = card_cost(version, cat)
+    if cost != entry["cost"]:
+        change["cost"] = cost
+    tags = card_tags(version, cat, by_id)
+    added = [t for t in tags.split(", ") if t and t not in entry["tags"].split(", ")]
+    removed = [t for t in entry["tags"].split(", ") if t and t not in tags.split(", ")]
     level = key[1:]
-    if key[0] == "P":
-        if change:
-            entry.setdefault("nodeCard", {})[level] = change
-        added = [t for t in version["tags"] if t not in base_card["tags"]]
-        if added:
-            entry.setdefault("nodeTags", {})[level] = ", ".join(tag_name(t, by_id) for t in added)
-        if [t for t in base_card["tags"] if t not in version["tags"]]:
-            checks.append(f"{name}: Potential {level} removes a tag, which the site doesn't model")
-    else:
-        if change:
-            entry.setdefault("egoCard", {})[level] = change
-        if version["tags"] != base_card["tags"]:
-            checks.append(f"{name}: Manifest Ego E{level} changes its tags ({', '.join(base_card['tags'])} -> {', '.join(version['tags'])}); only the text shows it")
-    if version["cost"] != base_card["cost"]:
-        where = f"Potential {level}" if key[0] == "P" else f"Manifest Ego E{level}"
-        checks.append(f"{name}: {where} changes its Cost {base_card['cost']} -> {version['cost']}; the site doesn't model it")
+    if key[0] == "P" and added and not removed:
+        # Tags a node only adds go on top of the card's others (an Ego version's too)
+        entry.setdefault("nodeTags", {})[level] = ", ".join(added)
+    elif added or removed:
+        change["tags"] = tags
+    if change:
+        entry.setdefault("nodeCard" if key[0] == "P" else "egoCard", {})[level] = change
     if full_text(version) != full_text(base_card):
         entry["text"] = diff_text(entry["text"], full_text(version), key)
 

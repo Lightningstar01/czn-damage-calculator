@@ -46,7 +46,7 @@ Run them after a game update and review the git diff. Commands are in CLAUDE.md.
     a re-import that moves one fails the tests (look at it; `npx vitest -u` accepts it). The importer prints what changed (CHANGED: cards, numbers, tags, text,
     Potential and Ego wording) and never deletes a character. It reads and checks everything before writing anything, and stops with nothing written if a
     character's cards, Potentials or Ego levels come back empty or under half of before. It prints CHECK for what it can't model by itself (status damage
-    dealt by someone else or based on Shield, cost and tag changes from a version) and how many cards have no art.
+    dealt by someone else or based on Shield) and how many cards have no art.
   - Deck per build (`build.deck`, `src/engine/deck.ts`): `{id, preset}` entries resolved live from the presets
     (old non-preset cards keep `{id, custom}`). The Ego skill and the cards a picked card `creates`
     (`creates: [...]` in `characters/<slug>.ts`, e.g. Rossweisse's shards) join automatically with id `auto:<presetId>`,
@@ -91,6 +91,10 @@ Run them after a game update and review the git diff. Commands are in CLAUDE.md.
   `upgrade: null` turns off its potential upgrade (Mei Lin's Jewel V). Tokens nest: `Heal {P3-1:{70%}|{100%}}`.
   A node that adds a keyword also adds the tag: `nodeTags: { '3-1': 'Blessing' }` (only while the node is on; teammates follow their linked build's nodes).
   A node that changes a card's numbers: `nodeCard: { '3-1': { pct: 0.7, hits: 2 } }` (Chizuru's Moonslash).
+  A version (`nodeCard` / `egoCard`, type `CardVersion`) can also change the Cost (`{ 1: { cost: 0 } }`, Olga's End of the Line at E1)
+  and, when it removes a tag, carry the whole tag list (`{ 1: { tags: 'Exhaust' } }`, Amir's Iron Skin loses Finale at E1); node-added
+  `nodeTags` go on top (owner, 2026-12-01: modelled, so Cost- and tag-matched buffs see them). The card faces show the build's version's
+  Cost and tags (`usePresetCard` in CardFace.tsx). An Ego skill's Ego Point cost (Diana's Radiant Smile 5 -> 4 at E3) isn't modelled.
   `{F40%}` is a Fixed damage % (raised only with the potentialFixed setting). `{F100%+50%}` adds a part after the raise (a `Base %` buff such as Maribell's E1), so the text follows the damage. `{120%@id}` is another card preset's base %, raised by that
   card's buffs (the Extra Attack on Renoa's Dirge Bullet).
   The step-by-step process is the `card-review` skill (.claude/skills/card-review).

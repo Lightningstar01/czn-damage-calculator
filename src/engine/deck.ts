@@ -1,7 +1,7 @@
 // A build's deck: the cards picked on the Cards tab, plus the cards that come with them: the Ego skill, and the cards
 // a picked card creates (CardPreset.creates, e.g. Rossweisse's shards), which no one adds by hand (owner, 2026-10-27).
 import { withLinkedTeam, type Saves } from './team'
-import { ELEMENTS, type Build, type Card, type CardPreset, type CardTargets, type CharacterPreset, type CounterHits, type DeckCard, type Element, type LiveTeammate, type PotentialUpgrade } from './types'
+import { ELEMENTS, type Build, type Card, type CardPreset, type CardTargets, type CardVersion, type CharacterPreset, type CounterHits, type DeckCard, type Element, type LiveTeammate, type PotentialUpgrade } from './types'
 
 /** Id prefix of the cards that come with others: 'auto:<preset id>', so attack list plays can point at them. */
 export const AUTO = 'auto:'
@@ -37,10 +37,10 @@ export type NodeOn = (node: string) => boolean
 export const allNodesOn: NodeOn = () => true
 export const buildNodeOn = (build: Pick<Build, 'potentialNodes'>): NodeOn => (node) => build.potentialNodes?.[node] !== false
 
-/** The preset's tags plus the ones its switched-on Potential nodes add (nodeTags). */
-export function presetTags(p: CardPreset, nodeOn: NodeOn = allNodesOn): string {
+/** The preset's tags (or a version's, `base`) plus the ones its switched-on Potential nodes add (nodeTags). */
+export function presetTags(p: CardPreset, nodeOn: NodeOn = allNodesOn, base = p.tags ?? ''): string {
   const added = Object.entries(p.nodeTags ?? {}).filter(([node]) => nodeOn(node)).map(([, tags]) => tags)
-  return [p.tags ?? '', ...added].filter(Boolean).join(', ')
+  return [...new Set([base, ...added].flatMap((t) => t.split(',')).map((t) => t.trim()).filter(Boolean))].join(', ')
 }
 
 /** The card a preset plays as; element: the character's (unless the preset sets its own). */
@@ -48,16 +48,17 @@ export function presetTags(p: CardPreset, nodeOn: NodeOn = allNodesOn): string {
 export const counterHitsList = (card: { counterHits?: CounterHits | CounterHits[] } | undefined): CounterHits[] =>
   card?.counterHits === undefined ? [] : Array.isArray(card.counterHits) ? card.counterHits : [card.counterHits]
 
-/** egoLevel: the build's Manifest Ego level, for the card's egoCard numbers. */
+/** egoLevel: the build's Manifest Ego level, for the card's egoCard version (numbers, Cost, tags). */
 export function presetCard(p: CardPreset, element: Element, id: string, nodeOn: NodeOn = allNodesOn, egoLevel = 0): Card {
   const changed = [
     ...Object.entries(p.nodeCard ?? {}).filter(([node]) => nodeOn(node)).map(([, fields]) => fields),
     ...Object.entries(p.egoCard ?? {}).filter(([level]) => egoLevel >= Number(level)).sort(([a], [b]) => Number(a) - Number(b)).map(([, fields]) => fields),
   ]
+  const { tags: versionTags, ...fields } = Object.assign({}, ...changed) as CardVersion
   const targets = p.targets ?? cardTargets(p.text ?? '')
   return {
-    id, name: p.name, cardType: p.cardType, element: p.element ?? element, cost: p.cost ?? null, tags: presetTags(p, nodeOn),
-    scaling: p.scaling ?? 'ATK', kind: p.kind ?? 'Normal', pct: p.pct, hits: p.hits, ...Object.assign({}, ...changed), weaknessApplies: !!p.weaknessApplies,
+    id, name: p.name, cardType: p.cardType, element: p.element ?? element, cost: p.cost ?? null, tags: presetTags(p, nodeOn, versionTags),
+    scaling: p.scaling ?? 'ATK', kind: p.kind ?? 'Normal', pct: p.pct, hits: p.hits, ...fields, weaknessApplies: !!p.weaknessApplies,
     targetRavaged: !!p.targetRavaged, upgrade: cardUpgrade(p), preset: p.id, ...(p.perCost ? { perCost: true } : {}),
     ...(p.perCount ? { perCount: p.perCount } : {}), ...(p.maxCount ? { maxCount: p.maxCount } : {}), ...(p.countsHits ? { countsHits: true } : {}), ...(p.counterHits ? { counterHits: p.counterHits } : {}), ...(p.ravagedHits ? { ravagedHits: p.ravagedHits } : {}), ...(p.fixedOf ? { fixedOf: p.fixedOf } : {}), ...(p.notACard ? { notACard: true } : {}),
     ...(targets !== 'Single' ? { targets } : {}),

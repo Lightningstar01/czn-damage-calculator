@@ -25,6 +25,8 @@ What the owner confirmed about this character's cards. The general rules are in 
   - Effect hits are normal damage, unraised by card upgrades and skipped by Attack Card buffs, as on Selena and Yuki: Wind Riding II's 120% on each Wind Charge
     (adds itself), Wind Slash IV's 280% at the end of the turn (one play per turn), E2's 80% (one play per Wind Charge moved to hand). The game's unraised
     numbers show this for the first two. **Unconfirmed** for E2, and whether Attack Card buffs reach them (in-game test owen-readings).
+  - Wind Riding II's hit: its status's own description says "Fixed Damage", while the card says "Damage". Kept as normal damage (owner,
+    2026-12-01); **Unconfirmed** (in-game test owen-readings: read it at two Attack values).
   - E6 "Each time the Wind Charge card is activated, +20% Damage Amount": additive, one stack per Wind Charge that turn (**Unconfirmed:** whether it
     stacks; the owner doesn't have E6 yet; in-game test owen-readings).
   - Not counted: Tenacity damage, Shields, Damage Reduction, moved cards, Wind Charge IV's proc of a Skill Card (no Skill Card of Owen's deals damage).

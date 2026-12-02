@@ -4,7 +4,7 @@ import { PRESETS } from '../data/presets'
 import { activeBuffs, findCharacter } from '../engine/buffs'
 import { shownPct } from '../engine/calc'
 import { renderCardText } from '../engine/cardText'
-import { buildNodeOn, presetCard } from '../engine/deck'
+import { allNodesOn, buildNodeOn, presetCard } from '../engine/deck'
 import { withLinkedTeam } from '../engine/team'
 import { ELEMENTS, type Card, type CardPreset, type Teammate } from '../engine/types'
 import { useCharacter, useLinked, useStore } from '../store/store'
@@ -34,6 +34,17 @@ export function useCardText(teammate?: Pick<Teammate, 'character' | 'build' | 'e
         return shownPct(base, presetCard(own, ch?.element ?? ELEMENTS[0], own.id, buildNodeOn(build), build.egoLevel ?? 0), build, ch, buffs, settings, fixed)
       },
     })
+}
+
+/** A card as the build plays it (its Potential-node and Manifest Ego version: Cost, tags), for the card's head; a teammate
+ * without a linked build: their Ego level, every node on. */
+export function usePresetCard(teammate?: Pick<Teammate, 'character' | 'build' | 'egoLevel'>): (p: CardPreset) => Card {
+  const main = useCharacter()!
+  const linked = useLinked(teammate)
+  const { name, build } = linked ? { name: teammate!.character, ...linked } : main
+  const ch = findCharacter(PRESETS, teammate?.character ?? name)
+  const [nodeOn, egoLevel] = teammate && !linked ? [allNodesOn, teammate.egoLevel ?? 0] : [buildNodeOn(build), build.egoLevel ?? 0]
+  return (p) => presetCard(p, ch?.element ?? ELEMENTS[0], p.id, nodeOn, egoLevel)
 }
 
 /** A custom card (from an older save): its numbers instead of card text. */
@@ -103,9 +114,10 @@ export function CardFace({ preset, card, text, note, size = 'tile', badges, onCl
   const fitBox = useFitText(shown)
   const name = preset?.name ?? card?.name ?? ''
   const type = preset?.cardType ?? card?.cardType
-  const tags = preset?.tags ?? card?.tags ?? ''
+  // The card as played (its Ego level's / node's Cost and tags) when there is one
+  const tags = card?.tags ?? preset?.tags ?? ''
   const element = (preset?.element ?? card?.element ?? '').toLowerCase()
-  const cost = costLabel(preset ? preset.cost : card?.cost, tags)
+  const cost = costLabel(card ? card.cost : preset?.cost, tags)
   const rarity = (preset?.rarity ?? 'custom').toLowerCase()
   const body = (
     <>

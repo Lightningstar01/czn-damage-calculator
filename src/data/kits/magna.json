@@ -493,7 +493,12 @@
    "weaknessApplies": false,
    "text": "[Lead{E1: / Initiation}]\n{E1:3|2} Crystallization\nWhen Shield is gained, 1 Counterattack",
    "image": "cards/magna/unique_1010_05.webp",
-   "notes": "Mythic card: no epiphanies"
+   "notes": "Mythic card: no epiphanies",
+   "egoCard": {
+    "1": {
+     "tags": "Lead, Initiation"
+    }
+   }
   }
  ],
  "potentials": [

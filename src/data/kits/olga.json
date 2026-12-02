@@ -500,7 +500,12 @@
    "text": "[Unique / Rapacity]\n2 Shattering, {200%} Damage, 2 Fracture, and 4 Agony\nWhen this card is activated, change into Reckoning",
    "targets": "Single",
    "image": "cards/olga/unique_30117_05.webp",
-   "notes": "Mythic card: no epiphanies"
+   "notes": "Mythic card: no epiphanies",
+   "egoCard": {
+    "1": {
+     "cost": 0
+    }
+   }
   },
   {
    "id": "unique4-plus1",

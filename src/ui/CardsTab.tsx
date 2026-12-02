@@ -12,7 +12,7 @@ import { withLinkedTeam } from '../engine/team'
 import { TEAM_SIZE, type Card, type CardPreset, type CharacterPreset, type LiveTeammate, type RotationPlay } from '../engine/types'
 import { newId } from '../store/save'
 import { useCharacter, useLinked, useStore } from '../store/store'
-import { CardFace, customText, useCardText } from './CardFace'
+import { CardFace, customText, useCardText, usePresetCard } from './CardFace'
 import { pct } from './format'
 import { NumberField, Section, SelectField, Sheet, Stepper, Toggle } from './inputs'
 
@@ -151,6 +151,7 @@ function DeckCardSheet({ owner, tile, onClose }: { owner: Owner; tile: Tile; onC
   const { build, updateBuild } = useCharacter()!
   const { data: { characters } } = useStore()
   const text = useCardText(owner.teammate)
+  const cardOf = usePresetCard(owner.teammate)
   const [changing, setChanging] = useState(false)
   const [played, setPlayed] = useState(0)
   const { item } = tile
@@ -200,7 +201,7 @@ function DeckCardSheet({ owner, tile, onClose }: { owner: Owner; tile: Tile; onC
       {changing && p && (
         <div className="card-grid gap-top">
           {versions.map((v) => (
-            <CardFace key={v.id} preset={v} text={text(v)} onClick={v.id === p.id ? undefined : () => change(v)}
+            <CardFace key={v.id} preset={v} card={cardOf(v)} text={text(v)} onClick={v.id === p.id ? undefined : () => change(v)}
               badges={v.id === p.id && <span className="cf-badge">Now</span>} />
           ))}
         </div>
@@ -219,6 +220,7 @@ function AddCardsSection() {
   // A teammate slot that was emptied falls back to the build's character
   const owner = who === OTHER.key ? OTHER : owners.find((o) => o.key === who && (o.ch || o.key === 'main')) ?? owners[0]
   const text = useCardText(owner.teammate)
+  const cardOf = usePresetCard(owner.teammate)
   const bases = baseCards(owner.ch)
   const picked = owner.teammate ? owner.teammate.cards : build.deck.flatMap((d) => d.preset ?? [])
   const inDeck = (ids: string[]) => picked.filter((id) => ids.includes(id)).length
@@ -252,14 +254,14 @@ function AddCardsSection() {
           </div>
           <div className="card-grid">
             {open.versions.map((v) => (
-              <CardFace key={v.id} preset={v} text={text(v)} onClick={() => setAdding(v)} badges={inDeckBadge(inDeck([v.id]))} />
+              <CardFace key={v.id} preset={v} card={cardOf(v)} text={text(v)} onClick={() => setAdding(v)} badges={inDeckBadge(inDeck([v.id]))} />
             ))}
           </div>
         </>
       ) : (
         <div className="card-grid">
           {bases.map(({ base: b, versions }) => (
-            <CardFace key={b.id} preset={b} text={text(b)} onClick={() => versions.length > 1 ? setBase(b.base) : setAdding(b)}
+            <CardFace key={b.id} preset={b} card={cardOf(b)} text={text(b)} onClick={() => versions.length > 1 ? setBase(b.base) : setAdding(b)}
               note={versions.length > 1 ? `Base + ${versions.length - 1} epiphanies ›` : undefined}
               badges={inDeckBadge(inDeck(versions.map((v) => v.id)))} />
           ))}
@@ -269,7 +271,7 @@ function AddCardsSection() {
       <p className="muted small">Card art: Chaos Zero Nightmare, via cznmetadecks.com.</p>
       {adding && (
         <Sheet title={`Add ${adding.name}?`} onClose={() => setAdding(null)}>
-          <div className="sheet-card"><CardFace size="big" preset={adding} text={text(adding)} /></div>
+          <div className="sheet-card"><CardFace size="big" preset={adding} card={cardOf(adding)} text={text(adding)} /></div>
           {!!adding.creates?.length && (
             <p className="muted">Comes with: {deckItems(owner.ch, [{ id: 'new', preset: adding.id }])
               .filter((i) => i.createdBy && i.createdBy !== 'Auto' && !isEgoCard(i.createdBy)).map((i) => i.card.name).join(', ')}</p>

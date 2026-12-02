@@ -521,7 +521,12 @@
    "weaknessApplies": false,
    "text": "[Finale{E1: / Retain}]\n{E1:{120%}|{100%}} Shield for each X\nFor 1 turn, Retain all cards in hand (cannot stack)",
    "image": "cards/khalipe/unique_1008_02.webp",
-   "notes": "Mythic card: no epiphanies"
+   "notes": "Mythic card: no epiphanies",
+   "egoCard": {
+    "1": {
+     "tags": "Finale, Retain, X-cost"
+    }
+   }
   }
  ],
  "potentials": [

@@ -615,7 +615,12 @@
    "weaknessApplies": false,
    "text": "[Unique]\n{E1:{300%}|{200%}} Shield\n25% Shield Retention",
    "image": "cards/adelheid/unique_1055_05.webp",
-   "notes": "Mythic card: no epiphanies"
+   "notes": "Mythic card: no epiphanies",
+   "egoCard": {
+    "1": {
+     "cost": 0
+    }
+   }
   }
  ],
  "potentials": [

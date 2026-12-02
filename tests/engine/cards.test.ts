@@ -6,7 +6,7 @@ import { activeBuffs, buffMatches } from '../../src/engine/buffs'
 import { ADDITIONS, IMPORTED, PARTNERS, PRESETS } from '../../src/data/presets'
 import { checkAdditions, checkEffects, checkPartnersAndSets, mergeCharacter } from '../../src/data/merge'
 import { newBuild, newCharacterSave } from '../../src/store/save'
-import { type Build, type Card, type Effect, type PartnerPreset } from '../../src/engine/types'
+import { type Build, type Card, type CardPreset, type Effect, type PartnerPreset } from '../../src/engine/types'
 import { addCards, cardFromPreset, newCard, noStrikeNode, plays, setPlays, settings } from '../helpers'
 
 describe('card presets', () => {
@@ -174,6 +174,26 @@ describe('card presets', () => {
     expect(mult()).toBeCloseTo(1.2)
     a.presetSwitches['Mei Lin|e4-atk'] = false
     expect(mult()).toBeCloseTo(1)
+  })
+
+  it("an Ego level's or Potential node's version changes the card's Cost and tags from that level or node", () => {
+    const card = (name: string, id: string, nodes: Record<string, boolean>, ego: number) => {
+      const ch = PRESETS.characters.find((c) => c.name === name)!
+      return presetCard(ch.cards!.find((p) => p.id === id)!, ch.element, id, (n) => nodes[n] !== false, ego)
+    }
+    // Olga's End of the Line: Cost 1, 0 from E1
+    expect(card('Olga', 'unique4', {}, 0).cost).toBe(1)
+    expect(card('Olga', 'unique4', {}, 1).cost).toBe(0)
+    // Amir's Iron Skin loses Finale at E1
+    expect(card('Amir', 'unique4', {}, 0).tags).toBe('Exhaust, Finale')
+    expect(card('Amir', 'unique4', {}, 1).tags).toBe('Exhaust')
+    // Rossweisse's Sword Slash: Cost 0 with node 3-1
+    expect(card('Rossweisse', 'start1', { '3-1': false }, 0).cost).toBe(1)
+    expect(card('Rossweisse', 'start1', {}, 0).cost).toBe(0)
+    // Tags a node adds stay on top of an Ego version's list
+    const p = { id: 'x', base: 'X', name: 'X', text: '', cardType: 'Attack', cost: 1, tags: 'Exhaust, Finale', pct: 1, hits: 1,
+      nodeTags: { '3-1': 'Retain' }, egoCard: { 1: { tags: 'Exhaust' } } } as CardPreset
+    expect(presetCard(p, 'Passion', 'x', allNodesOn, 1).tags).toBe('Exhaust, Retain')
   })
 
   it('additions merge into the imported cards', () => {

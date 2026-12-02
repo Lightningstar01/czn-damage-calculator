@@ -524,7 +524,12 @@
    "weaknessApplies": false,
    "text": "Activate Agony inflicted by this unit on the target",
    "image": "cards/tressa/unique_1009_02.webp",
-   "notes": "Mythic card: no epiphanies"
+   "notes": "Mythic card: no epiphanies",
+   "egoCard": {
+    "1": {
+     "cost": 0
+    }
+   }
   }
  ],
  "potentials": [

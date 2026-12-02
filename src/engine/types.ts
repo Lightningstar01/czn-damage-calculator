@@ -274,10 +274,10 @@ export interface CardPreset {
   upgrade?: PotentialUpgrade | null
   /** Tags a Potential node adds while it's on (build.potentialNodes): { '3-1': 'Blessing' } (Adelheid's Basic cards). */
   nodeTags?: Record<string, string>
-  /** Base % and hits a Potential node changes the card to while it's on: { '3-1': { pct: 0.7, hits: 2 } } (Chizuru's Moonslash). */
-  nodeCard?: Record<string, { pct?: number; hits?: number }>
-  /** Base % and hits from a Manifest Ego level on: { 3: { pct: 7 } } (Chizuru's Ego skill at E3); the highest level reached wins. */
-  egoCard?: Record<number, { pct?: number; hits?: number }>
+  /** What a Potential node changes the card to while it's on: { '3-1': { pct: 0.7, hits: 2 } } (Chizuru's Moonslash). */
+  nodeCard?: Record<string, CardVersion>
+  /** What a Manifest Ego level changes from that level on: { 3: { pct: 7 } } (Chizuru's Ego skill at E3); the highest level reached wins. */
+  egoCard?: Record<number, CardVersion>
   notes?: string
   /** Stat boosts / buffs the card gives while it's in the deck (switch per build, default on). */
   effects?: Effect[]
@@ -289,6 +289,10 @@ export interface CardPreset {
   /** See Card.notACard. */
   notACard?: boolean
 }
+
+/** A card's Potential-node or Manifest Ego version: base %, hits, Cost, and its whole tag list when it adds and removes tags
+ * (tags a node only adds are nodeTags, added on top). */
+export interface CardVersion { pct?: number; hits?: number; cost?: number | null; tags?: string }
 
 export interface PartnerPreset {
   name: string

@@ -643,7 +643,12 @@
    "weaknessApplies": false,
    "text": "{E1:[Retain]}\nHeal {200%}\nActivate the Retain effect of all cards in hand",
    "image": "cards/orlea/unique_1024_02.webp",
-   "notes": "Mythic card: no epiphanies"
+   "notes": "Mythic card: no epiphanies",
+   "egoCard": {
+    "1": {
+     "tags": "Retain"
+    }
+   }
   }
  ],
  "potentials": [

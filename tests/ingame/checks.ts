@@ -642,6 +642,7 @@ export const CHECKS: InGameCheck[] = [
       'Read a Downward Cut with one Wind Charge II before it, then with two.',
       'Read a Downward Cut with and without Break Armor I played first, with a multiplicative buff on and off, and read Break Armor I\'s own hit.',
       'Read the E2 hit, Wind Slash IV\'s hit and Wind Riding II\'s hit with and without a buff to Attack Cards.',
+      'Read Wind Riding II\'s hit at two Attack values: normal damage (as the calculator has it) changes with Attack; Fixed Damage (as its status\'s description says) doesn\'t.',
       'Screenshot Downward Cut after unlocking each node.',
       'With E6, play Wind Charge twice in a turn and read a card after each.',
     ],

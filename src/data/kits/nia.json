@@ -482,7 +482,12 @@
    "weaknessApplies": false,
    "text": "Check 3 random cards in Draw Pile\nSelect and Draw one\nDiscard the rest",
    "image": "cards/nia/unique_1003_03.webp",
-   "notes": "Mythic card: no epiphanies"
+   "notes": "Mythic card: no epiphanies",
+   "egoCard": {
+    "1": {
+     "cost": 0
+    }
+   }
   }
  ],
  "potentials": [

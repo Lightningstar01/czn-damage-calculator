@@ -493,7 +493,12 @@
    "weaknessApplies": false,
    "text": "[Exhaust{E1:| / Finale}]\nDecrease Damage Taken by {E1:40%|20%} for 1 turn\nDecrease up to {E1:3|4} Metallization\nAdditionally decrease Damage Taken by 20% for each",
    "image": "cards/amir/unique_1017_04.webp",
-   "notes": "Mythic card: no epiphanies"
+   "notes": "Mythic card: no epiphanies",
+   "egoCard": {
+    "1": {
+     "tags": "Exhaust"
+    }
+   }
   }
  ],
  "potentials": [

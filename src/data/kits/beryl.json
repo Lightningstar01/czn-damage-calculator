@@ -530,7 +530,12 @@
    "weaknessApplies": false,
    "text": "Create 1 Opening Found or Charged Shot, then apply Exhaust to that card and decrease Cost by 1 until activated",
    "image": "cards/beryl/unique_1040_02.webp",
-   "notes": "Mythic card: no epiphanies"
+   "notes": "Mythic card: no epiphanies",
+   "egoCard": {
+    "1": {
+     "cost": 0
+    }
+   }
   }
  ],
  "potentials": [

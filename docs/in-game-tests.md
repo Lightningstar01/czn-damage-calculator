@@ -716,8 +716,9 @@ Closes: docs/FORMULA.md
 1. Read a Downward Cut with one Wind Charge II before it, then with two.
 2. Read a Downward Cut with and without Break Armor I played first, with a multiplicative buff on and off, and read Break Armor I's own hit.
 3. Read the E2 hit, Wind Slash IV's hit and Wind Riding II's hit with and without a buff to Attack Cards.
-4. Screenshot Downward Cut after unlocking each node.
-5. With E6, play Wind Charge twice in a turn and read a card after each.
+4. Read Wind Riding II's hit at two Attack values: normal damage (as the calculator has it) changes with Attack; Fixed Damage (as its status's description says) doesn't.
+5. Screenshot Downward Cut after unlocking each node.
+6. With E6, play Wind Charge twice in a turn and read a card after each.
 
 **Send:** The damage numbers; The Downward Cut %; The Basic level; Attack in battle.
 
