@@ -3,7 +3,7 @@ import { computeBuild, shownPct } from '../../src/engine/calc'
 import { renderCardText } from '../../src/engine/cardText'
 import { allNodesOn, AUTO, buildDeck, changeEpiphany, presetCard, prunePlays } from '../../src/engine/deck'
 import { activeBuffs, buffMatches } from '../../src/engine/buffs'
-import { ADDITIONS, IMPORTED, PARTNERS, PRESETS } from '../../src/data/presets'
+import { ADDITIONS, IMPORTED, PRESETS } from '../../src/data/presets'
 import { checkAdditions, checkEffects, checkPartnersAndSets, mergeCharacter } from '../../src/data/merge'
 import { newBuild, newCharacterSave } from '../../src/store/save'
 import { type Build, type Card, type CardPreset, type Effect, type PartnerPreset } from '../../src/engine/types'
@@ -141,13 +141,12 @@ describe('card presets', () => {
     expect(PRESETS.characters.filter((c) => c.verified).map((c) => c.slug).sort()).toEqual(Object.keys(ADDITIONS).sort())
   })
 
-  it('partners and fragment sets have default exports, unique names and unique effect ids', () => {
-    expect(checkPartnersAndSets(PARTNERS, PRESETS.fragmentSets)).toEqual([])
+  it('partners and fragment sets have unique names and unique effect ids', () => {
+    expect(checkPartnersAndSets(PRESETS.partners, PRESETS.fragmentSets)).toEqual([])
     const effect = PRESETS.fragmentSets[0].effects[0]
     const partner: PartnerPreset = { name: 'P', class: 'Vanguard', baseHp: 0, baseDef: 0, baseAtk: 0, effects: [effect, effect] }
-    expect(checkPartnersAndSets({ none: undefined }, [])).toEqual(['partners/none.ts: no default export'])
-    expect(checkPartnersAndSets({ p: partner }, [])).toHaveLength(1)
-    expect(checkPartnersAndSets({ p: { ...partner, effects: [] } }, [{ name: 'P', pieces: 2, effects: [] }])).toHaveLength(1)
+    expect(checkPartnersAndSets([partner], [])).toHaveLength(1)
+    expect(checkPartnersAndSets([{ ...partner, effects: [] }], [{ name: 'P', pieces: 2, effects: [] }])).toHaveLength(1)
   })
 
   it('every character has potentials, 6 Manifest Ego levels and one Basic Skill (Maribell two; Tenebria: Rhythm: Fermata too)', () => {

@@ -1,12 +1,13 @@
 // Setup: build management, partner, Manifest Ego level, memory fragment sets, team, stats-screen values, stat boosts, fight.
 import { useState } from 'react'
 import { PRESETS } from '../data/presets'
-import { equipped, equippedLabel, findCharacter, findFragmentSet, findPartner, fragmentPiecesUsed, hasTeam, statReadable } from '../engine/buffs'
+import { equipped, equippedLabel, findCharacter, findFragmentSet, fragmentPiecesUsed, hasTeam, partnerLevel, statReadable } from '../engine/buffs'
 import { unlockedPotentialEgo } from '../engine/calc'
 import { pruneTeamPlays } from '../engine/deck'
 import { linkedBuild } from '../engine/team'
-import { CATEGORIES, ELEMENTS, FRAGMENT_SET_PICKS, MAX_EGO_LEVEL, MAX_POTENTIAL_LEVEL, FRAGMENT_SLOTS, NO_BUILD, STATS, TEAM_SIZE, type Fight, type ScreenStats, type StatName, type Teammate } from '../engine/types'
+import { CATEGORIES, ELEMENTS, FRAGMENT_SET_PICKS, MAX_EGO_LEVEL, MAX_POTENTIAL_LEVEL, FRAGMENT_SLOTS, NO_BUILD, PARTNER_LEVELS, STATS, TEAM_SIZE, type Fight, type ScreenStats, type StatName, type Teammate } from '../engine/types'
 import { EquipmentSection } from './EquipmentSection'
+import { PartnerSection } from './PartnerSection'
 import { activeFight, duplicateBuild, newBoost, newFight, newTeammate } from '../store/save'
 import { FromField } from './FromField'
 import { useCharacter, useStore } from '../store/store'
@@ -176,32 +177,6 @@ function PotentialNodes() {
   )
 }
 
-function PartnerSection() {
-  const { name, cs, build, updateCs, updateBuild } = useCharacter()!
-  const ch = findCharacter(PRESETS, name)
-  const partners = PRESETS.partners.filter((p) => cs.showAllPartners || !ch || p.class === ch.class)
-    .sort((a, b) => a.class.localeCompare(b.class) || a.name.localeCompare(b.name))
-  const p = findPartner(PRESETS, build.partner)
-  return (
-    <Section title="Partner">
-      <SelectField ariaLabel="Partner" value={build.partner}
-        options={[{ value: '', label: 'None' }, ...partners.map((x) => ({ value: x.name, label: cs.showAllPartners ? `${x.name} (${x.class})` : x.name })),
-          ...(p && !partners.includes(p) ? [{ value: p.name, label: `${p.name} (${p.class})` }] : [])]}
-        onChange={(v) => updateBuild((b) => { b.partner = v })} />
-      <label className="check">
-        <input type="checkbox" checked={cs.showAllPartners} onChange={(e) => updateCs((c) => { c.showAllPartners = e.target.checked })} />
-        Show partners of every class
-      </label>
-      {p && (
-        <p className="muted">
-          {p.class} · base HP {p.baseHp} / DEF {p.baseDef} / ATK {p.baseAtk} (already in the stats screen)
-          {ch && p.class !== ch.class && <span className="warn"> · Class mismatch: class-limited effects are off</span>}
-        </p>
-      )}
-    </Section>
-  )
-}
-
 function FragmentSection() {
   const { build, updateBuild } = useCharacter()!
   const picks = Array.from({ length: FRAGMENT_SET_PICKS }, (_, i) => build.fragments?.[i] ?? '')
@@ -233,7 +208,8 @@ function FragmentSection() {
   )
 }
 
-const egoOptions = Array.from({ length: MAX_EGO_LEVEL + 1 }, (_, i) => ({ value: String(i), label: i === 0 ? 'E0 (none)' : `E${i}` }))
+const PASSIVE_LEVELS = Array.from({ length: PARTNER_LEVELS }, (_, i) => String(i + 1))
+const egoOptions =Array.from({ length: MAX_EGO_LEVEL + 1 }, (_, i) => ({ value: String(i), label: i === 0 ? 'E0 (none)' : `E${i}` }))
 
 /** The build's 2 teammates. Linked to one of their saved builds, they deal damage in the attack list; their ally buffs and enemy
  * debuffs show on the Buffs tab. */
@@ -278,7 +254,7 @@ function TeamSection() {
             </div>
             {linked && (
               <p className="muted">
-                {[`E${linked.build.egoLevel ?? 0}`, linked.build.partner || 'no partner', ...(linked.build.fragments ?? []).filter(Boolean),
+                {[`E${linked.build.egoLevel ?? 0}`, linked.build.partner ? `${linked.build.partner} (passive ${partnerLevel(linked.build.partnerLevel)})` : 'no partner', ...(linked.build.fragments ?? []).filter(Boolean),
                   ...equipped(PRESETS, linked.build.equipment).map(equippedLabel)].join(' · ')}
                 {' '}(from {t!.character}'s build; change them there)
               </p>
@@ -301,6 +277,8 @@ function TeammateFields({ t, onChange }: { t: Teammate; onChange: (fn: (t: Teamm
       <SelectField label="Partner" value={t.partner}
         options={[{ value: '', label: 'None' }, ...partners.map((p) => ({ value: p.name, label: `${p.name} (${p.class})` }))]}
         onChange={(v) => onChange((x) => { x.partner = v })} />
+      {t.partner && <SelectField label="Passive level" value={String(partnerLevel(t.partnerLevel))} options={PASSIVE_LEVELS}
+        onChange={(v) => onChange((x) => { x.partnerLevel = Number(v) })} />}
       {picks.map((v, i) => (
         <SelectField key={i} label={`Set ${i + 1}`} value={v}
           options={[{ value: '', label: 'None' }, ...sets.map((f) => ({ value: f.name, label: `${f.name} (${f.pieces}-piece)` }))]}

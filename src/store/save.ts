@@ -4,7 +4,7 @@ import { DEFAULT_SETTINGS } from '../data/settings'
 import { ELEMENTS, FRAGMENT_SET_PICKS, NO_ENEMY, type Build, type CharacterSave, type Enemy, type Fight, type SaveData, type ScreenStats, type Teammate, type UserBoost, type UserBuff } from '../engine/types'
 
 /** Bump when the save format changes, and add a step to migrate(). */
-export const SAVE_VERSION = 13
+export const SAVE_VERSION = 14
 
 export function newId(): string {
   return Math.random().toString(36).slice(2, 10)
@@ -21,14 +21,14 @@ export function newStats(): ScreenStats {
 
 export function newBuild(name: string): Build {
   return {
-    id: newId(), name, partner: '', fragments: Array(FRAGMENT_SET_PICKS).fill(''), stats: newStats(),
+    id: newId(), name, partner: '', partnerLevel: 1, fragments: Array(FRAGMENT_SET_PICKS).fill(''), stats: newStats(),
     morale: 0, egoLevel: 0, basicLevel: 0, signatureLevel: 0, presetSwitches: {}, team: [], deck: [], rotation: [],
     boosts: [], buffs: [],
   }
 }
 
 export function newTeammate(): Teammate {
-  return { character: '', egoLevel: 0, partner: '', fragments: Array(FRAGMENT_SET_PICKS).fill(''), cards: [] }
+  return { character: '', egoLevel: 0, partner: '', partnerLevel: 1, fragments: Array(FRAGMENT_SET_PICKS).fill(''), cards: [] }
 }
 
 export function newFight(name: string, enemy: Enemy = NO_ENEMY): Fight {

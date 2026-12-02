@@ -66,6 +66,8 @@ export interface StatEffect {
   hint?: string
   /** "(cannot stack)" (Runic Hammer; owner, 2026-11-13): when several combatants bring the same effect (the same piece), it counts once. */
   noStack?: boolean
+  /** A partner passive's value at passive levels 1-5 (Build.partnerLevel picks one; `value` is level 1's). */
+  levels?: string[]
 }
 
 export interface BuffEffect {
@@ -88,6 +90,8 @@ export interface BuffEffect {
   maxStacks?: number
   defaultStacks?: number
   classLimited?: boolean
+  /** See StatEffect.levels. */
+  levels?: string[]
   /** Manifest Ego level (1-6) that unlocks it: off for builds below that level. */
   egoLevel?: number
   /** See StatEffect.egoBelow. */
@@ -294,18 +298,34 @@ export interface CardPreset {
  * (tags a node only adds are nodeTags, added on top). */
 export interface CardVersion { pct?: number; hits?: number; cost?: number | null; tags?: string }
 
+/** A partner's passive levels (Setup > Partner, Build.partnerLevel). */
+export const PARTNER_LEVELS = 5
+
+/** A partner: imported (src/data/partners.json, generated: its stats, passive text and the effects of its plain stat lines) with our
+ * reading of the rest of its passive (src/data/partners/<slug>.ts), merged by src/data/partners.ts. Keyed by its name in saves. */
 export interface PartnerPreset {
   name: string
   class: CharClass
-  /** Reference only: already included in the stats-screen numbers. */
+  /** 'R' / 'SR' / 'SSR'. */
+  rarity?: string
+  /** Reference only: already included in the stats-screen numbers (level 60, every ascension). */
   baseHp: number
   baseDef: number
   baseAtk: number
+  /** The passive as the game words it: its name, and part 1 and part 2 at passive levels 1-5. */
+  passive?: { name: string; parts: string[][] }
+  /** Icon in public/ (120x120, shown at 40x40). */
+  image?: string
+  /** What of the passive isn't counted, shown as text; missing = all of it is (or it has no effects: nothing is). */
+  notCounted?: string
   notes?: string
-  /** Passive effects, plus the effects of the partner's Ego skill (category 'Partner Ego Skill'), which the
-   * character holding the partner can use besides their own Ego skill. */
+  /** Passive effects (a `levels` value per passive level), plus the effects of the partner's Ego skill (category 'Partner Ego
+   * Skill'), which the character holding the partner can use besides their own Ego skill. */
   effects: Effect[]
 }
+
+/** Our reading of a partner's passive (src/data/partners/<slug>.ts): effects replace the imported ones with the same id. */
+export type PartnerAdditions = Pick<PartnerPreset, 'effects'> & Partial<Pick<PartnerPreset, 'notCounted' | 'notes'>>
 
 /** A memory fragment set: a 2-piece or a 4-piece set (one size only). 6 fragment slots per character. */
 export interface FragmentSetPreset {
@@ -447,6 +467,8 @@ export interface Build {
   id: string
   name: string
   partner: string
+  /** The partner's passive level, 1-PARTNER_LEVELS (owner, 2026-12-02): picks each passive effect's value from its `levels`. */
+  partnerLevel: number
   /** Memory fragment set names, one per dropdown ('' = none). */
   fragments: string[]
   stats: ScreenStats
@@ -502,6 +524,8 @@ export interface Teammate {
   character: string
   egoLevel: number
   partner: string
+  /** See Build.partnerLevel. */
+  partnerLevel: number
   /** Memory fragment set names, one per dropdown. */
   fragments: string[]
   /** Card preset ids picked for their deck (Cards tab; copies allowed): those cards' team effects count, with their Ego skill and

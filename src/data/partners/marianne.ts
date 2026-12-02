@@ -1,24 +1,25 @@
-import type { PartnerPreset } from '../../engine/types'
+import type { PartnerAdditions } from '../../engine/types'
 
+// Marianne's passive, Eyes on the Target (read with the owner, 2026-10-27; the values at each passive level are the game's text,
+// 2026-12-02). Part 1's Attack line is read by the importer (id 'atk').
 export default {
-  name: 'Marianne', class: 'Striker', baseHp: 144, baseDef: 5, baseAtk: 155,
-  notes: 'Base stats are already included in the stats-screen numbers (not added again)',
   effects: [
-    // In-game (owner, 2026-10-27): "Increase the assigned Combatant's Attack by 16%."
-    { kind: 'Stat', id: 'atk', name: 'Attack', category: 'Partner', stat: 'ATK%', value: '16%', classLimited: true },
-    // "...and +5% Weakness Damage Amount."
-    { kind: 'Stat', id: 'weak', name: 'Weakness Damage Amount', category: 'Partner', stat: 'Weakness DMG', value: '5%', classLimited: true },
-    // "Increase Damage Amount dealt by the assigned Combatant to targets in a Ravage state by 15%.": no '+', so
+    // Part 2: "... and +5% Weakness Damage Amount" (level 1; +25% at level 5)
+    {
+      kind: 'Stat', id: 'weak', name: 'Weakness Damage Amount', category: 'Partner', stat: 'Weakness DMG', value: '5%',
+      levels: ['5%', '10%', '15%', '20%', '25%'], classLimited: true,
+    },
+    // Part 1: "Increase Damage Amount dealt by the assigned Combatant to targets in a Ravage state by 15%.": no '+', so
     // multiplicative (owner's rule)
     {
       kind: 'Buff', id: 'ravaged', name: 'Damage Amount to targets in a Ravage state', category: 'Partner', value: '15%',
-      appliesTo: 'ALL', hitScope: 'All hits', condition: 'Ravaged only', classLimited: true,
+      levels: ['15%', '19%', '23%', '27%', '30%'], appliesTo: 'ALL', hitScope: 'All hits', condition: 'Ravaged only', classLimited: true,
     },
-    // "Always apply the assigned Combatant's Basic Cards as Weakness Damage": Weakness DMG applies to Basic
+    // Part 2: "Always apply the assigned Combatant's Basic Cards as Weakness Damage": Weakness DMG applies to Basic
     // Attack cards even when the target isn't weak
     {
       kind: 'Buff', id: 'basic-weak', name: 'Basic Cards always apply as Weakness Damage', category: 'Partner',
       value: 'Weakness Attack', appliesTo: 'Basic Attack', hitScope: 'All hits', condition: 'Always', classLimited: true,
     },
   ],
-} satisfies PartnerPreset
+} satisfies PartnerAdditions

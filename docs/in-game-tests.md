@@ -2,7 +2,7 @@
 
 Made from `tests/ingame/checks.ts`; change it there, not here, then run `npx vitest run -u tests/ingame`.
 
-76 to run, 6 measured. Send the numbers under **Send** with the game version; they then become tests here and close the question.
+77 to run, 6 measured. Send the numbers under **Send** with the game version; they then become tests here and close the question.
 Use non-crit hits unless the test is about crits, and note anything else that was on.
 
 ## To run
@@ -447,6 +447,20 @@ Closes: Settings: Ravaged: extra damage taken
 **Send:** Both non-crit numbers; The buff; Attack in battle.
 
 Closes: docs/FORMULA.md, Weakness, Vulnerable, Ravaged; src/engine/calc.ts: computeBuild
+
+### partner-class-parts
+
+**Question:** A partner's passive has two parts. Which of them only work when the partner's class matches the character's? The calculator turns both off on a mismatch.
+
+**Setup:** A partner whose first part raises Attack (Marianne), on a character of her class (Striker) and then on one of another class.
+
+**Steps:**
+1. Read the Attack in battle with the partner on each character, and without a partner if possible.
+2. Hit a target with a Basic card on each, to see if the second part (Weakness) still works.
+
+**Send:** Attack on the stats screen and in battle, each character; Whether each part shows or works on the mismatched character.
+
+Closes: docs/FORMULA.md, Partners; src/data/partners.ts: autoEffect
 
 ### marianne-ravaged
 

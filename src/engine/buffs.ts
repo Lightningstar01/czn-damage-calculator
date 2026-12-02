@@ -1,6 +1,6 @@
 // Which stat boosts and buffs are active for a build, and which buffs match a card.
 import { buildDeck, deckPresets, teammateDeck } from './deck'
-import { CARD_TYPES, EQUIP_SLOTS } from './types'
+import { CARD_TYPES, EQUIP_SLOTS, PARTNER_LEVELS } from './types'
 import type {
   BuffEffect, BuffType, Build, Card, CardPreset, CharacterPreset, Condition, Effect, EquipmentPreset, EquipRarity, EquipSlot, Equipment,
   FragmentSetPreset, HitScope, LiveBuild, PartnerPreset, Presets, ScreenStats, Settings, StatEffect, StatName, Switch,
@@ -171,6 +171,17 @@ export function findPartner(presets: Presets, name: string): PartnerPreset | und
   return presets.partners.find((p) => p.name === name)
 }
 
+/** The passive level a build or teammate has (1 when missing or out of range: what saves before levels counted). */
+export function partnerLevel(level: number | undefined): number {
+  return level !== undefined && Number.isInteger(level) && level >= 1 && level <= PARTNER_LEVELS ? level : 1
+}
+
+/** A partner's effects at a passive level: each effect with `levels` takes that level's value. */
+export function atPartnerLevel(effects: Effect[], level: number | undefined): Effect[] {
+  const i = partnerLevel(level) - 1
+  return effects.map((e) => e.levels?.[i] ? { ...e, value: e.levels[i] } : e)
+}
+
 export function findFragmentSet(presets: Presets, name: string): FragmentSetPreset | undefined {
   return presets.fragmentSets.find((f) => f.name === name)
 }
@@ -281,23 +292,23 @@ export function presetStates(presets: Presets, charName: string, build: LiveBuil
         ...(doubled ? { doubled } : {}), ...(team ? { teammate: team.slot, teammateName: team.name } : {}) })
     }
   }
-  const addAll = (ch: CharacterPreset | undefined, partner: string, fragments: string[], who: Who, cardPresets: CardPreset[],
-    team?: { slot: number; name: string }) => {
+  const addAll = (ch: CharacterPreset | undefined, partner: string, level: number | undefined, fragments: string[], who: Who,
+    cardPresets: CardPreset[], team?: { slot: number; name: string }) => {
     if (ch) add(ch.name, 'Character', ch.effects, () => false, who, undefined, team)
     const p = partner ? findPartner(presets, partner) : undefined
-    if (p) add(p.name, 'Partner', p.effects, (e) => !!e.classLimited && p.class !== ch?.class, who, undefined, team)
+    if (p) add(p.name, 'Partner', atPartnerLevel(p.effects, level), (e) => !!e.classLimited && p.class !== ch?.class, who, undefined, team)
     for (const f of distinctSets(presets, fragments)) add(f.name, 'Memory Fragment', f.effects, () => false, who, undefined, team)
     // Keyed by the piece's id, not its name: a piece can share its name with a card (Flashbang), and a rename upstream keeps the switch
     for (const e of equipped(presets, who.equipment)) if (e.piece) add(e.piece.name, 'Equipment', e.piece.effects, () => false, who, undefined, team, e.piece.id)
     for (const c of cardPresets) add(c.name, 'Card', c.effects ?? [], () => false, who, c.id, team)
   }
   const ch = findCharacter(presets, charName)
-  addAll(ch, build.partner, build.fragments ?? [], { ego: build.egoLevel ?? 0, stats: build.stats, nodes: build.potentialNodes, equipment: build.equipment },
+  addAll(ch, build.partner, build.partnerLevel, build.fragments ?? [], { ego: build.egoLevel ?? 0, stats: build.stats, nodes: build.potentialNodes, equipment: build.equipment },
     deckPresets(buildDeck(ch, build)))
   ;(build.team ?? []).forEach((t, slot) => {
     if (!t.character || t.character === charName) return
     const tch = findCharacter(presets, t.character)
-    addAll(tch, t.partner, t.fragments ?? [], { ego: t.egoLevel ?? 0, stats: t.live?.stats, nodes: t.live?.potentialNodes, equipment: t.live?.equipment },
+    addAll(tch, t.partner, t.partnerLevel, t.fragments ?? [], { ego: t.egoLevel ?? 0, stats: t.live?.stats, nodes: t.live?.potentialNodes, equipment: t.live?.equipment },
       deckPresets(teammateDeck(tch, t)), { slot, name: t.character })
   })
   return out

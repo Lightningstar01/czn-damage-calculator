@@ -79,7 +79,7 @@ describe('Renoa', () => {
     const cs = newCharacterSave()
     const [a] = cs.builds
     a.stats.attack = 100
-    a.team = [{ character: 'Renoa', egoLevel: 0, partner: '', fragments: [], cards: [] }]
+    a.team = [{ character: 'Renoa', egoLevel: 0, partner: '', partnerLevel: 1, fragments: [], cards: [] }]
     a.deck.push({ id: 'ef', preset: 'start1' })
     a.rotation = [{ cardId: 'ef', stacks: { 'Dirge Bullets discarded': 2 } }]
     const r = computeBuild(PRESETS, 'Selena', a, settings, { Renoa: renoaSave })

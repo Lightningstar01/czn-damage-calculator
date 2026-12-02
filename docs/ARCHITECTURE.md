@@ -18,6 +18,13 @@ Run them after a game update and review the git diff. Commands are in CLAUDE.md.
   read, text left unfilled, an id the site had that is gone, or a missing icon; prints CHANGED lines for ids, names, slots, rarities and
   wording. Hand data per piece, keyed by its id: our Effects (src/data/equipmentEffects.ts) and where it's found
   (src/data/equipmentSources.ts).
+- `scripts/import_partners.py --from <partner data file>` re-imports every released partner (name, class, rarity, the base HP / DEF / ATK
+  at max level and ascension, the passive's name and both parts' wording at passive levels 1-5) from the owner's partner data file, kept
+  outside the repo -> src/data/partners.json (generated, never edit by hand), and each partner's 120x120 icon from the `partner-icons/`
+  folder next to that file -> public/partners/<slug>.webp (owner, 2026-12-02). A plain stat line, "Increase the assigned Combatant's
+  Attack / Defense / Damage Amount by N%." at all five levels, becomes an effect by itself (`auto`: ids `atk`, `def`, `dmg`; Health, Heal
+  and Shield lines change no damage); every other line is counted in `unread` until it's read by hand. Checks everything before writing
+  (a field that doesn't read, text left unfilled, a missing icon, a name the site had that is gone) and prints CHANGED lines.
 - The original Excel workbook generator was removed (owner, 2026-10-27); it is in git history if ever needed.
 
 ## Code
@@ -61,8 +68,13 @@ Run them after a game update and review the git diff. Commands are in CLAUDE.md.
     picture comes with the card data file (its `art/<slug>/` folder, same size and quality), and the import copies the missing ones. Pictures
     already on the site are never replaced (some animated cards' pictures differ from the card data file's still). `extraCards`
     can set `image` to any of them (Rossweisse's base shards).
-- `src/data/presets.ts` loads the above, plus partners (`src/data/partners/<slug>.ts`) and memory fragment sets
-  (`src/data/fragmentSets.ts`) with their effects (entered by hand, not imported). The owner and Claude edit these files; there is no
+- `src/data/presets.ts` loads the above, plus partners and memory fragment sets (`src/data/fragmentSets.ts`, entered by hand).
+  Partners (owner, 2026-12-02): `src/data/partners.json` (imported) merged by `mergePartners()` (src/data/partners.ts) with our readings of
+  the rest of a passive, `src/data/partners/<slug>.ts` (hand, `satisfies PartnerAdditions`; an effect with an imported id replaces the
+  auto one). Every passive effect is class-limited and carries `levels` (its value at passive levels 1-5, each found in that level's
+  text: `checkPartners()`); `notCounted` says what isn't read (by default "the rest of its passive" while lines are unread). Unreleased partners are left
+  out (owner). Setup > Partner (`src/ui/PartnerSection.tsx`) picks one from a searchable list with icons, and the passive level
+  (`build.partnerLevel` / `Teammate.partnerLevel`, 1-5, save v14; `atPartnerLevel()` in buffs.ts sets each effect's value). The owner and Claude edit these files; there is no
   in-app preset editor. Effect ids must be unique per owner, because saved switches are keyed
   `"Owner|effectId"` (owner = character, partner, set or card name). Renaming an id resets that switch.
   Partner Ego skill damage is out of scope (owner, 2026-10-27: nobody uses it for damage); character

@@ -12,7 +12,7 @@ describe('migrate', () => {
     ] } } }
     const save = migrate(old)
     const [a, b] = save.characters.X.builds
-    expect(save.version).toBe(13)
+    expect(save.version).toBe(SAVE_VERSION)
     expect(a.equipment).toEqual({ weapon: { rarity: 'Legendary' } })
     expect(a.boosts).toHaveLength(1)
     expect(a.boosts[0]).toMatchObject({ source: 'Sword', value: '82', on: true })
@@ -22,6 +22,16 @@ describe('migrate', () => {
     // The top rarity was saved as 'Unique' before it took the game's name
     expect(migrate({ version: 12, characters: { X: { builds: [{ id: 'a', equipment: { weapon: { rarity: 'Unique' } } }] } } }).characters.X.builds[0].equipment)
       .toEqual({ weapon: { rarity: 'Mythic' } })
+  })
+
+  it('v14: builds and teammates get passive level 1 (what older saves counted); a level out of range is reset to 1', () => {
+    const old = { version: 13, characters: { X: { activeBuild: 'a', builds: [
+      { id: 'a', partner: 'Marianne', team: [{ character: 'Y', partner: 'Marianne' }] },
+      { id: 'b', partner: 'Marianne', partnerLevel: 9, team: [{ character: 'Y', partnerLevel: 3 }] },
+    ] } } }
+    const [a, b] = migrate(old).characters.X.builds
+    expect([a.partnerLevel, a.team[0].partnerLevel]).toEqual([1, 1])
+    expect([b.partnerLevel, b.team[0].partnerLevel]).toEqual([1, 3])
   })
 
   it("equipment the site can't read is dropped slot by slot, not refused: an unknown rarity or slot, a piece that isn't text", () => {

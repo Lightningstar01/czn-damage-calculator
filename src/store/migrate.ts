@@ -1,7 +1,7 @@
 // Brings older saves up to the current format. If the save format changes: bump SAVE_VERSION (save.ts) and add a step here.
 import { PRESETS } from '../data/presets'
 import { readSettings } from '../data/settings'
-import { switchStacks } from '../engine/buffs'
+import { partnerLevel, switchStacks } from '../engine/buffs'
 import { AUTO, cardUpgrade, deckItems } from '../engine/deck'
 import { ELEMENTS, CARD_TYPES, EQUIP_RARITIES, EQUIP_SLOTS, FRAGMENT_SET_PICKS, NO_ENEMY, type Build, type Card, type CharacterPreset, type CharacterSave, type DeckCard, type Element, type Equipment, type EquipRarity, type Fight, type RotationPlay, type SaveData, type Switch, type UserBoost, type UserBuff } from '../engine/types'
 import { defaultFight, defaultSave, newBoost, newBuff, newBuild, newFight, newStats, newTeammate, SAVE_VERSION } from './save'
@@ -58,7 +58,8 @@ function completeCharacter(name: string, cs: CharacterSave) {
   if (!cs.builds.some((b) => b.id === cs.activeBuild)) cs.activeBuild = cs.builds[0].id
   cs.builds = cs.builds.map((b) => {
     const stats = newStats()
-    return { ...newBuild('Build'), ...b, stats: { ...stats, ...b.stats, elemDmg: { ...stats.elemDmg, ...b.stats?.elemDmg } } }
+    return { ...newBuild('Build'), ...b, partnerLevel: partnerLevel(b.partnerLevel),
+      stats: { ...stats, ...b.stats, elemDmg: { ...stats.elemDmg, ...b.stats?.elemDmg } } }
   })
   const lists = cs.builds.flatMap((b) => [b.team, b.deck, b.rotation, b.boosts, b.buffs])
   if (!lists.every(isObjectList) || !cs.builds.every((b) => isObject(b.presetSwitches))) throw new Error(`${NOT_A_SAVE} ${name} has unreadable builds.`)
@@ -66,7 +67,7 @@ function completeCharacter(name: string, cs: CharacterSave) {
   for (const b of cs.builds) {
     b.boosts = b.boosts.map((r) => ({ ...newBoost(), on: false, ...r }))
     b.buffs = b.buffs.map((r) => ({ ...newBuff(), on: false, ...r }))
-    b.team = b.team.map((t) => ({ ...newTeammate(), ...t, cards: Array.isArray(t.cards) ? t.cards : [] }))
+    b.team = b.team.map((t) => ({ ...newTeammate(), ...t, partnerLevel: partnerLevel(t.partnerLevel), cards: Array.isArray(t.cards) ? t.cards : [] }))
     const equipment = readEquipment(b.equipment)
     if (equipment) b.equipment = equipment
     else delete b.equipment
@@ -294,7 +295,12 @@ export function migrate(raw: unknown): SaveData {
     // Setup warns about a typed row that looks like one. Nothing to convert: the version says a save may hold picks older code can't read.
     data.version = 13
   }
-  // Future migrations go here, in version order: if (data.version === 13) { ...; data.version = 14 }
+  if (data.version === 13) {
+    // v14: a partner's passive has levels 1-5 (owner, 2026-12-02), picked per build and per teammate. Older saves counted level 1's
+    // numbers, so they get level 1 (completeCharacter fills it in from newBuild / newTeammate, and resets a level out of range).
+    data.version = 14
+  }
+  // Future migrations go here, in version order: if (data.version === 14) { ...; data.version = 15 }
   for (const [name, cs] of Object.entries(data.characters)) completeCharacter(name, cs)
   completeFights(data)
   return {

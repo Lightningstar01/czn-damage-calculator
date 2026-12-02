@@ -11,11 +11,12 @@ const SLOT_NAME: Record<EquipSlot, string> = { weapon: 'Weapon', armor: 'Armor',
 const flatOf = (slot: EquipSlot, rarity: EquipRarity) => PRESETS.equipFlat?.[slot]?.[rarity] ?? 0
 const flatText = (slot: EquipSlot, rarity: EquipRarity) => `+${flatOf(slot, rarity)} ${EQUIP_STAT[slot].label}`
 
-function Icon({ piece }: { piece?: EquipmentPreset }) {
+/** A 40x40 icon from public/ (equipment, partners); an empty square while it's missing or doesn't load. */
+export function Icon({ image }: { image?: string }) {
   const [broken, setBroken] = useState(false)
   return (
     <span className="equip-icon" aria-hidden="true">
-      {piece?.image && !broken && <img src={`${import.meta.env.BASE_URL}${piece.image}`} alt="" width={40} height={40} loading="lazy" onError={() => setBroken(true)} />}
+      {image && !broken && <img src={`${import.meta.env.BASE_URL}${image}`} alt="" width={40} height={40} loading="lazy" onError={() => setBroken(true)} />}
     </span>
   )
 }
@@ -47,7 +48,7 @@ export function EquipmentSection() {
           return (
             <li key={slot} className="row col">
               <button type="button" className="equip-slot" aria-label={`${SLOT_NAME[slot]}: ${slotTitle(e)}`} onClick={() => setOpen(slot)}>
-                <Icon piece={e?.piece} />
+                <Icon image={e?.piece?.image} />
                 <span className="row-main">
                   <span className="equip-kind">{SLOT_NAME[slot]}</span>
                   <span className="row-title">{slotTitle(e)}</span>
@@ -117,7 +118,7 @@ function PieceSheet({ slot, current, onPick, onClose }: {
           <li key={p.id}>
             <button type="button" className={`equip-row ${current?.piece === p.id ? 'sel' : ''}`} aria-pressed={current?.piece === p.id}
               onClick={() => onPick({ rarity: p.rarity, piece: p.id })}>
-              <Icon piece={p} />
+              <Icon image={p.image} />
               <span className="row-main">
                 <span className="row-title">{p.name}<span className="tag">{p.rarity}</span>{p.seasonal && <span className="tag">Seasonal</span>}</span>
                 <span className="row-sub">{p.text}</span>

@@ -244,19 +244,16 @@ export function checkEffects(characters: CharacterPreset[], others: { name: stri
   return problems
 }
 
-/** Problems with the hand-entered partners and sets: a file without a default export, repeated names or effect ids (saved switches are keyed "Owner|effectId"). Checked by the tests. */
-export function checkPartnersAndSets(partners: Record<string, PartnerPreset | undefined>, sets: FragmentSetPreset[]): string[] {
+/** Problems with the partners and sets: repeated names (a partner and a set can't share one) or effect ids (saved switches are keyed
+ * "Owner|effectId"). Checked by the tests; the partners' own files are checked by checkPartners (partners.ts). */
+export function checkPartnersAndSets(partners: PartnerPreset[], sets: FragmentSetPreset[]): string[] {
   const problems: string[] = []
   const names = new Set<string>()
   const owners = [
-    ...Object.entries(partners).map(([slug, p]) => [`partners/${slug}.ts`, p] as const),
+    ...partners.map((p) => [`partner ${p.name}`, p] as const),
     ...sets.map((s) => ['fragmentSets.ts', s] as const),
   ]
   for (const [file, owner] of owners) {
-    if (!owner) {
-      problems.push(`${file}: no default export`)
-      continue
-    }
     if (names.has(owner.name)) problems.push(`${file}: the name '${owner.name}' is used twice`)
     names.add(owner.name)
     const ids = new Set<string>()

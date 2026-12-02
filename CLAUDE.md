@@ -30,8 +30,8 @@ Android phone, and also on desktop), data saved in the browser.
 
 - **Read the sections of [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) you need before changing code in `src/`**: it holds the
   rules decided for each feature.
-- `src/data/kits/*.json` and `src/data/equipment-pieces.json` are generated: never edit them by hand; corrections go in
-  `src/data/characters/<slug>.ts` and `src/data/equipmentEffects.ts`.
+- `src/data/kits/*.json`, `src/data/equipment-pieces.json` and `src/data/partners.json` are generated: never edit them by hand; corrections go in
+  `src/data/characters/<slug>.ts`, `src/data/equipmentEffects.ts` and `src/data/partners/<slug>.ts`.
 - Effect ids must be unique per owner and never renamed (saved switches are keyed by them; a rename resets the switch).
 - Constants and rules belong in settings (`src/data/settings.ts`), never hard-coded in the engine.
 - If you change the save format, bump `SAVE_VERSION` and add a step to `migrate()` so the owner's saved data keeps working.
@@ -56,6 +56,7 @@ npm run screenshot # phone (390px) + desktop PNGs of every tab -> screenshots/ (
 .venv\Scripts\python.exe scripts/import_cards.py --from <card data file>               # every character (the file is the owner's, kept outside the repo)
 .venv\Scripts\python.exe scripts/import_cards.py --from <card data file> --only <slug> # one new character only
 .venv\Scripts\python.exe scripts/import_equipment.py --from <equipment data file>       # every equipment piece and its icon (the file is the owner's)
+.venv\Scripts\python.exe scripts/import_partners.py --from <partner data file>           # every partner, its passive and icon (the file is the owner's)
 ```
 
 To use the site yourself (try a change, read real numbers), run `npm run dev` in the background and drive it with the Playwright CLI;

@@ -63,7 +63,7 @@ describe('team', () => {
     const x = card('X', '', 1)
     addCards(cs, x)
     a.rotation = plays(x.id)
-    a.team = [{ character: 'Helper', egoLevel: 0, partner: 'Buddy', fragments: ['', '', ''], cards: [] }]
+    a.team = [{ character: 'Helper', egoLevel: 0, partner: 'Buddy', partnerLevel: 1, fragments: ['', '', ''], cards: [] }]
     const run = () => computeBuild(teamPresets, 'Testy', a, settings)
     return { cs, a, run }
   }

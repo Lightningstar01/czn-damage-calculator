@@ -35,7 +35,7 @@ export function withLinkedTeam(build: Build, saves: Saves): LiveBuild {
     ...build,
     team: build.team.map((t) => {
       const l = linkedBuild(saves, t)
-      return l ? { ...t, egoLevel: l.build.egoLevel ?? 0, partner: l.build.partner, fragments: l.build.fragments ?? [],
+      return l ? { ...t, egoLevel: l.build.egoLevel ?? 0, partner: l.build.partner, partnerLevel: l.build.partnerLevel, fragments: l.build.fragments ?? [],
         live: { stats: l.build.stats, potentialNodes: l.build.potentialNodes, equipment: l.build.equipment } } : t
     }),
   }
@@ -48,7 +48,7 @@ export function teammateView(charName: string, build: LiveBuild, slot: number, s
   const l = linkedBuild(saves, t)
   if (!t || !l) return undefined
   const me: LiveTeammate = {
-    character: charName, egoLevel: build.egoLevel ?? 0, partner: build.partner, fragments: build.fragments ?? [],
+    character: charName, egoLevel: build.egoLevel ?? 0, partner: build.partner, partnerLevel: build.partnerLevel, fragments: build.fragments ?? [],
     cards: (build.deck ?? []).flatMap((d) => d.preset ?? []),
     live: { stats: build.stats, potentialNodes: build.potentialNodes, equipment: build.equipment },
   }

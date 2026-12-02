@@ -17,10 +17,10 @@ The site is a set of files that runs entirely in the browser: there is no server
 
 What happens inside, in four steps:
 
-1. **Game data is imported.** Two scripts write characters, cards and equipment into the repo: one reads the owner's card data
-   file, the other the owner's equipment data file. These generated files are never edited by hand: a re-import would overwrite the changes.
+1. **Game data is imported.** Three scripts write characters, cards, equipment and partners into the repo, each from one of the owner's
+   data files. These generated files are never edited by hand: a re-import would overwrite the changes.
 2. **Corrections go on top.** For each character checked against the game there's a hand-written file with the in-game card
-   wording, buffs and fixes. Partners, memory fragment sets and equipment effects are written by hand the same way.
+   wording, buffs and fixes. Memory fragment sets, and the effects of equipment and partners, are written by hand the same way.
 3. **The engine does the math.** It combines a build with those presets and works out each hit of each card in the attack list.
    It has no screen code, so it can be tested on its own.
 4. **The tabs show it.** Setup, Buffs, Cards, Results (the damage, with a color-coded formula strip for each play) and Settings.
@@ -30,12 +30,12 @@ What happens inside, in four steps:
 | Folder | What's in it | Edited by |
 |---|---|---|
 | `src/engine/` | The math: the damage formula (`calc.ts`), which buffs apply to which card (`buffs.ts`), the shape of all the data (`types.ts`) | Hand |
-| `src/data/kits/`, `src/data/equipment-pieces.json` | Characters, cards and equipment as imported | The import scripts only |
+| `src/data/kits/`, `src/data/equipment-pieces.json`, `src/data/partners.json` | Characters, cards, equipment and partners as imported | The import scripts only |
 | `src/data/characters/` | One file per reviewed character: in-game wording, buffs, corrections | Hand, during a card review |
-| `src/data/` (the rest) | Partners, memory fragment sets, equipment effects, formula settings, and the code that merges imports with corrections | Hand |
+| `src/data/` (the rest) | Partner and equipment effects, memory fragment sets, formula settings, and the code that merges imports with corrections | Hand |
 | `src/store/` | Saving, loading, backups, and upgrading saves made by older versions of the site | Hand |
 | `src/ui/` | The tabs and the parts they're built from | Hand |
-| `public/` | Card art and equipment icons | The import scripts |
+| `public/` | Card art, equipment and partner icons | The import scripts |
 | `tests/` | Tests of the math, one test file per character, and the open in-game questions | Hand |
 | `e2e/` | Browser tests: the built site on an Android phone and a desktop screen | Hand |
 | `scripts/` | The two import scripts and a screenshot tool | Hand |

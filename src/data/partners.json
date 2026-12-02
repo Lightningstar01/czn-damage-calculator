@@ -1,0 +1,2266 @@
+{
+ "partners": [
+  {
+   "name": "Akad",
+   "class": "Hunter",
+   "rarity": "SR",
+   "stats": {
+    "atk": 101,
+    "def": 5,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Self Defense",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.\nIncrease Damage Amount of the assigned Combatant's Bullet cards by 10%.",
+      "Increase the assigned Combatant's Attack by 10%.\nIncrease Damage Amount of the assigned Combatant's Bullet cards by 13%.",
+      "Increase the assigned Combatant's Attack by 12%.\nIncrease Damage Amount of the assigned Combatant's Bullet cards by 15%.",
+      "Increase the assigned Combatant's Attack by 14%.\nIncrease Damage Amount of the assigned Combatant's Bullet cards by 18%.",
+      "Increase the assigned Combatant's Attack by 16%.\nIncrease Damage Amount of the assigned Combatant's Bullet cards by 20%."
+     ],
+     [
+      "When a Critical Hit is inflicted by the assigned Combatant for the first time, increase Damage Amount of Bullet cards by 12% for 1 turn.",
+      "When a Critical Hit is inflicted by the assigned Combatant for the first time, increase Damage Amount of Bullet cards by 15% for 1 turn.",
+      "When a Critical Hit is inflicted by the assigned Combatant for the first time, increase Damage Amount of Bullet cards by 18% for 1 turn.",
+      "When a Critical Hit is inflicted by the assigned Combatant for the first time, increase Damage Amount of Bullet cards by 21% for 1 turn.",
+      "When a Critical Hit is inflicted by the assigned Combatant for the first time, increase Damage Amount of Bullet cards by 24% for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/akad.webp"
+  },
+  {
+   "name": "Alcea",
+   "class": "Vanguard",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 61,
+    "hp": 144
+   },
+   "passive": {
+    "name": "You're Quite High Maintenance",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 16%.\nWhen an Exhaust card of the assigned Combatant is Exhausted or activated, increase Defense-Based Damage Amount of the next Attack Card activated by 20% (cannot stack).",
+      "Increase the assigned Combatant's Defense by 18%.\nWhen an Exhaust card of the assigned Combatant is Exhausted or activated, increase Defense-Based Damage Amount of the next Attack Card activated by 25% (cannot stack).",
+      "Increase the assigned Combatant's Defense by 20%.\nWhen an Exhaust card of the assigned Combatant is Exhausted or activated, increase Defense-Based Damage Amount of the next Attack Card activated by 30% (cannot stack).",
+      "Increase the assigned Combatant's Defense by 22%.\nWhen an Exhaust card of the assigned Combatant is Exhausted or activated, increase Defense-Based Damage Amount of the next Attack Card activated by 35% (cannot stack).",
+      "Increase the assigned Combatant's Defense by 24%.\nWhen an Exhaust card of the assigned Combatant is Exhausted or activated, increase Defense-Based Damage Amount of the next Attack Card activated by 40% (cannot stack)."
+     ],
+     [
+      "When a 2-Cost or higher card of the assigned Combatant is Exhausted, gain 100% Fixed Shield (1 time per turn).",
+      "When a 2-Cost or higher card of the assigned Combatant is Exhausted, gain 125% Fixed Shield (1 time per turn).",
+      "When a 2-Cost or higher card of the assigned Combatant is Exhausted, gain 150% Fixed Shield (1 time per turn).",
+      "When a 2-Cost or higher card of the assigned Combatant is Exhausted, gain 175% Fixed Shield (1 time per turn).",
+      "When a 2-Cost or higher card of the assigned Combatant is Exhausted, gain 200% Fixed Shield (1 time per turn)."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/alcea.webp"
+  },
+  {
+   "name": "Alyssa",
+   "class": "Controller",
+   "rarity": "SR",
+   "stats": {
+    "atk": 5,
+    "def": 40,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Alchemical Fruits",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 12%.",
+      "Increase the assigned Combatant's Defense by 15%.",
+      "Increase the assigned Combatant's Defense by 18%.",
+      "Increase the assigned Combatant's Defense by 21%.",
+      "Increase the assigned Combatant's Defense by 24%."
+     ],
+     [
+      "At the end of battle, Recover 3% Health.",
+      "At the end of battle, Recover 3.8% Health.",
+      "At the end of battle, Recover 4.5% Health.",
+      "At the end of battle, Recover 5.3% Health.",
+      "At the end of battle, Recover 6% Health."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "12%",
+      "15%",
+      "18%",
+      "21%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/alyssa.webp"
+  },
+  {
+   "name": "Anteia",
+   "class": "Psionic",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 113,
+    "def": 5,
+    "hp": 105
+   },
+   "passive": {
+    "name": "Clairvoyance",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack, Health, and Damage Amount by 12%.",
+      "Increase the assigned Combatant's Attack, Health, and Damage Amount by 14%.",
+      "Increase the assigned Combatant's Attack, Health, and Damage Amount by 16%.",
+      "Increase the assigned Combatant's Attack, Health, and Damage Amount by 18%.",
+      "Increase the assigned Combatant's Attack, Health, and Damage Amount by 20%."
+     ],
+     [
+      "When a card is created for the first time by the assigned Combatant each turn, +8% Damage Amount to Attack Cards for 1 turn.",
+      "When a card is created for the first time by the assigned Combatant each turn, +10% Damage Amount to Attack Cards for 1 turn.",
+      "When a card is created for the first time by the assigned Combatant each turn, +12% Damage Amount to Attack Cards for 1 turn.",
+      "When a card is created for the first time by the assigned Combatant each turn, +14% Damage Amount to Attack Cards for 1 turn.",
+      "When a card is created for the first time by the assigned Combatant each turn, +16% Damage Amount to Attack Cards for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "12%",
+      "14%",
+      "16%",
+      "18%",
+      "20%"
+     ]
+    },
+    {
+     "id": "dmg",
+     "name": "Damage Amount",
+     "values": [
+      "12%",
+      "14%",
+      "16%",
+      "18%",
+      "20%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/anteia.webp"
+  },
+  {
+   "name": "Aria",
+   "class": "Psionic",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Aria On Stage",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nIncrease Damage Amount of the assigned Combatant's Basic Attack Cards by 4% for each Basic Attack Card that shares the same name (max 24%).",
+      "Increase the assigned Combatant's Attack by 18%.\nIncrease Damage Amount of the assigned Combatant's Basic Attack Cards by 5% for each Basic Attack Card that shares the same name (max 30%).",
+      "Increase the assigned Combatant's Attack by 20%.\nIncrease Damage Amount of the assigned Combatant's Basic Attack Cards by 6% for each Basic Attack Card that shares the same name (max 36%).",
+      "Increase the assigned Combatant's Attack by 22%.\nIncrease Damage Amount of the assigned Combatant's Basic Attack Cards by 7% for each Basic Attack Card that shares the same name (max 42%).",
+      "Increase the assigned Combatant's Attack by 24%.\nIncrease Damage Amount of the assigned Combatant's Basic Attack Cards by 8% for each Basic Attack Card that shares the same name (max 48%)."
+     ],
+     [
+      "When a Basic Attack Card is activated, the assigned Combatant gains 1 Swelling Melody.\nSwelling Melody: +5% Critical Damage to the assigned Combatant (max 4 stacks)",
+      "When a Basic Attack Card is activated, the assigned Combatant gains 1 Swelling Melody.\nSwelling Melody: +7% Critical Damage to the assigned Combatant (max 4 stacks)",
+      "When a Basic Attack Card is activated, the assigned Combatant gains 1 Swelling Melody.\nSwelling Melody: +8% Critical Damage to the assigned Combatant (max 4 stacks)",
+      "When a Basic Attack Card is activated, the assigned Combatant gains 1 Swelling Melody.\nSwelling Melody: +9% Critical Damage to the assigned Combatant (max 4 stacks)",
+      "When a Basic Attack Card is activated, the assigned Combatant gains 1 Swelling Melody.\nSwelling Melody: +10% Critical Damage to the assigned Combatant (max 4 stacks)"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 3,
+   "image": "partners/aria.webp"
+  },
+  {
+   "name": "Arwen",
+   "class": "Controller",
+   "rarity": "SR",
+   "stats": {
+    "atk": 5,
+    "def": 40,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Starshine Intellect",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Health and Heal Amount by 8%.",
+      "Increase the assigned Combatant's Health and Heal Amount by 9%.",
+      "Increase the assigned Combatant's Health and Heal Amount by 10%.",
+      "Increase the assigned Combatant's Health and Heal Amount by 11%.",
+      "Increase the assigned Combatant's Health and Heal Amount by 12%."
+     ],
+     [
+      "At the start of the turn, gain [Ponopoko's Cheer] for each enemy with an Anticipated Action in a Attack state.\n[Ponopoko's Cheer]: -10% Damage Amount taken\nOn effect activation, remove Ponopoko's Cheer (max 3 stacks)",
+      "At the start of the turn, gain [Ponopoko's Cheer] for each enemy with an Anticipated Action in a Attack state.\n[Ponopoko's Cheer]: -13% Damage Amount taken\nOn effect activation, remove Ponopoko's Cheer (max 3 stacks)",
+      "At the start of the turn, gain [Ponopoko's Cheer] for each enemy with an Anticipated Action in a Attack state.\n[Ponopoko's Cheer]: -15% Damage Amount taken\nOn effect activation, remove Ponopoko's Cheer (max 3 stacks)",
+      "At the start of the turn, gain [Ponopoko's Cheer] for each enemy with an Anticipated Action in a Attack state.\n[Ponopoko's Cheer]: -18% Damage Amount taken\nOn effect activation, remove Ponopoko's Cheer (max 3 stacks)",
+      "At the start of the turn, gain [Ponopoko's Cheer] for each enemy with an Anticipated Action in a Attack state.\n[Ponopoko's Cheer]: -20% Damage Amount taken\nOn effect activation, remove Ponopoko's Cheer (max 3 stacks)"
+     ]
+    ]
+   },
+   "auto": [],
+   "unread": 3,
+   "image": "partners/arwen.webp"
+  },
+  {
+   "name": "Asteria",
+   "class": "Striker",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Starshine-piercing Lighthouse",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\n+30% Damage Amount to base 2-Cost or higher Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 18%.\n+38% Damage Amount to base 2-Cost or higher Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 20%.\n+45% Damage Amount to base 2-Cost or higher Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 22%.\n+53% Damage Amount to base 2-Cost or higher Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 24%.\n+60% Damage Amount to base 2-Cost or higher Attack Cards of the assigned Combatant."
+     ],
+     [
+      "Increase Damage Amount of the assigned Combatant's Pulverize cards by 20%.",
+      "Increase Damage Amount of the assigned Combatant's Pulverize cards by 25%.",
+      "Increase Damage Amount of the assigned Combatant's Pulverize cards by 30%.",
+      "Increase Damage Amount of the assigned Combatant's Pulverize cards by 35%.",
+      "Increase Damage Amount of the assigned Combatant's Pulverize cards by 40%."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/asteria.webp"
+  },
+  {
+   "name": "Blanche",
+   "class": "Vanguard",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 44,
+    "hp": 105
+   },
+   "passive": {
+    "name": "Blood Detection",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 18%.",
+      "Increase the assigned Combatant's Defense by 21%.",
+      "Increase the assigned Combatant's Defense by 24%.",
+      "Increase the assigned Combatant's Defense by 27%.",
+      "Increase the assigned Combatant's Defense by 30%."
+     ],
+     [
+      "Each time the assigned Combatant Draws a 2-Cost or higher card, gain 25% Shield",
+      "Each time the assigned Combatant Draws a 2-Cost or higher card, gain 32% Shield",
+      "Each time the assigned Combatant Draws a 2-Cost or higher card, gain 38% Shield",
+      "Each time the assigned Combatant Draws a 2-Cost or higher card, gain 44% Shield",
+      "Each time the assigned Combatant Draws a 2-Cost or higher card, gain 50% Shield"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "18%",
+      "21%",
+      "24%",
+      "27%",
+      "30%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/blanche.webp"
+  },
+  {
+   "name": "Bria",
+   "class": "Psionic",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Check the instructions",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nWhen the assigned Combatant creates a card, gain Risk Factor Report\nRisk Factor Report: Increase Damage Amount of the assigned Combatant's Attack Cards by 10% for 1 turn (max 3 stacks)",
+      "Increase the assigned Combatant's Attack by 18%.\nWhen the assigned Combatant creates a card, gain Risk Factor Report\nRisk Factor Report: Increase Damage Amount of the assigned Combatant's Attack Cards by 13% for 1 turn (max 3 stacks)",
+      "Increase the assigned Combatant's Attack by 20%.\nWhen the assigned Combatant creates a card, gain Risk Factor Report\nRisk Factor Report: Increase Damage Amount of the assigned Combatant's Attack Cards by 15% for 1 turn (max 3 stacks)",
+      "Increase the assigned Combatant's Attack by 22%.\nWhen the assigned Combatant creates a card, gain Risk Factor Report\nRisk Factor Report: Increase Damage Amount of the assigned Combatant's Attack Cards by 18% for 1 turn (max 3 stacks)",
+      "Increase the assigned Combatant's Attack by 24%.\nWhen the assigned Combatant creates a card, gain Risk Factor Report\nRisk Factor Report: Increase Damage Amount of the assigned Combatant's Attack Cards by 20% for 1 turn (max 3 stacks)"
+     ],
+     [
+      "When the assigned Combatant creates a Status Ailment card for the first time (includes cards that have been changed from Status Ailment cards), +25% Damage Amount to Attack Cards for 1 turn.",
+      "When the assigned Combatant creates a Status Ailment card for the first time (includes cards that have been changed from Status Ailment cards), +32% Damage Amount to Attack Cards for 1 turn.",
+      "When the assigned Combatant creates a Status Ailment card for the first time (includes cards that have been changed from Status Ailment cards), +38% Damage Amount to Attack Cards for 1 turn.",
+      "When the assigned Combatant creates a Status Ailment card for the first time (includes cards that have been changed from Status Ailment cards), +44% Damage Amount to Attack Cards for 1 turn.",
+      "When the assigned Combatant creates a Status Ailment card for the first time (includes cards that have been changed from Status Ailment cards), +50% Damage Amount to Attack Cards for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 3,
+   "image": "partners/bria.webp"
+  },
+  {
+   "name": "Carroty",
+   "class": "Hunter",
+   "rarity": "SR",
+   "stats": {
+    "atk": 101,
+    "def": 5,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Super Carrot Power!",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.\nAt the start of the turn, increase Damage Amount of 1 Attack Card of the assigned Combatant by 10%.",
+      "Increase the assigned Combatant's Attack by 10%.\nAt the start of the turn, increase Damage Amount of 1 Attack Card of the assigned Combatant by 13%.",
+      "Increase the assigned Combatant's Attack by 12%.\nAt the start of the turn, increase Damage Amount of 1 Attack Card of the assigned Combatant by 15%.",
+      "Increase the assigned Combatant's Attack by 14%.\nAt the start of the turn, increase Damage Amount of 1 Attack Card of the assigned Combatant by 18%.",
+      "Increase the assigned Combatant's Attack by 16%.\nAt the start of the turn, increase Damage Amount of 1 Attack Card of the assigned Combatant by 20%."
+     ],
+     [
+      "When the assigned Combatant creates a card for the first time, increase Damage Amount of Attack Cards by 10% for 1 turn.",
+      "When the assigned Combatant creates a card for the first time, increase Damage Amount of Attack Cards by 13% for 1 turn.",
+      "When the assigned Combatant creates a card for the first time, increase Damage Amount of Attack Cards by 15% for 1 turn.",
+      "When the assigned Combatant creates a card for the first time, increase Damage Amount of Attack Cards by 18% for 1 turn.",
+      "When the assigned Combatant creates a card for the first time, increase Damage Amount of Attack Cards by 20% for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/carroty.webp"
+  },
+  {
+   "name": "Clara",
+   "class": "Vanguard",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 61,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Dreamwoven Prism",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 16%.\nWhen a card with the Blessing effect applied by the assigned Combatant is activated, Fixed Heal 40% (5 times per turn).",
+      "Increase the assigned Combatant's Defense by 18%.\nWhen a card with the Blessing effect applied by the assigned Combatant is activated, Fixed Heal 45% (5 times per turn).",
+      "Increase the assigned Combatant's Defense by 20%.\nWhen a card with the Blessing effect applied by the assigned Combatant is activated, Fixed Heal 50% (5 times per turn).",
+      "Increase the assigned Combatant's Defense by 22%.\nWhen a card with the Blessing effect applied by the assigned Combatant is activated, Fixed Heal 55% (5 times per turn).",
+      "Increase the assigned Combatant's Defense by 24%.\nWhen a card with the Blessing effect applied by the assigned Combatant is activated, Fixed Heal 60% (5 times per turn)."
+     ],
+     [
+      "When the assigned Combatant's Blessing card is activated, allies gain 1 Prism.\nPrism: Increase Damage Amount of Attack Cards and Shield Gain Amount of Skill Cards by 5% (max 4 stacks)",
+      "When the assigned Combatant's Blessing card is activated, allies gain 1 Prism.\nPrism: Increase Damage Amount of Attack Cards and Shield Gain Amount of Skill Cards by 7% (max 4 stacks)",
+      "When the assigned Combatant's Blessing card is activated, allies gain 1 Prism.\nPrism: Increase Damage Amount of Attack Cards and Shield Gain Amount of Skill Cards by 8% (max 4 stacks)",
+      "When the assigned Combatant's Blessing card is activated, allies gain 1 Prism.\nPrism: Increase Damage Amount of Attack Cards and Shield Gain Amount of Skill Cards by 9% (max 4 stacks)",
+      "When the assigned Combatant's Blessing card is activated, allies gain 1 Prism.\nPrism: Increase Damage Amount of Attack Cards and Shield Gain Amount of Skill Cards by 10% (max 4 stacks)"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 3,
+   "image": "partners/clara.webp"
+  },
+  {
+   "name": "Daisy",
+   "class": "Ranger",
+   "rarity": "SR",
+   "stats": {
+    "atk": 101,
+    "def": 5,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Dowsing",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.\nIncrease Damage Amount of the assigned Combatant's Extra Attacks by 10%.",
+      "Increase the assigned Combatant's Attack by 10%.\nIncrease Damage Amount of the assigned Combatant's Extra Attacks by 13%.",
+      "Increase the assigned Combatant's Attack by 12%.\nIncrease Damage Amount of the assigned Combatant's Extra Attacks by 15%.",
+      "Increase the assigned Combatant's Attack by 14%.\nIncrease Damage Amount of the assigned Combatant's Extra Attacks by 18%.",
+      "Increase the assigned Combatant's Attack by 16%.\nIncrease Damage Amount of the assigned Combatant's Extra Attacks by 20%."
+     ],
+     [
+      "When the assigned Combatant Draws for the first time each turn using an ability, has a 20% chance to gain 1 Morale for 1 turn.",
+      "When the assigned Combatant Draws for the first time each turn using an ability, has a 25% chance to gain 1 Morale for 1 turn.",
+      "When the assigned Combatant Draws for the first time each turn using an ability, has a 30% chance to gain 1 Morale for 1 turn.",
+      "When the assigned Combatant Draws for the first time each turn using an ability, has a 35% chance to gain 1 Morale for 1 turn.",
+      "When the assigned Combatant Draws for the first time each turn using an ability, has a 40% chance to gain 1 Morale for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/daisy.webp"
+  },
+  {
+   "name": "Douglas",
+   "class": "Striker",
+   "rarity": "R",
+   "stats": {
+    "atk": 89,
+    "def": 5,
+    "hp": 85
+   },
+   "passive": {
+    "name": "Guard",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.",
+      "Increase the assigned Combatant's Attack by 10%.",
+      "Increase the assigned Combatant's Attack by 12%.",
+      "Increase the assigned Combatant's Attack by 14%.",
+      "Increase the assigned Combatant's Attack by 16%."
+     ],
+     [
+      "At the start of battle, Damage dealt by the assigned combatant increases by 8% for 1 turn.",
+      "At the start of battle, Damage dealt by the assigned combatant increases by 10% for 1 turn.",
+      "At the start of battle, Damage dealt by the assigned combatant increases by 12% for 1 turn.",
+      "At the start of battle, Damage dealt by the assigned combatant increases by 14% for 1 turn.",
+      "At the start of battle, Damage dealt by the assigned combatant increases by 16% for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/douglas.webp"
+  },
+  {
+   "name": "Eishlen",
+   "class": "Vanguard",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 44,
+    "hp": 105
+   },
+   "passive": {
+    "name": "Arcane Wave",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense, Health, and Shield Gain Amount by 12%.",
+      "Increase the assigned Combatant's Defense, Health, and Shield Gain Amount by 14%.",
+      "Increase the assigned Combatant's Defense, Health, and Shield Gain Amount by 16%.",
+      "Increase the assigned Combatant's Defense, Health, and Shield Gain Amount by 18%.",
+      "Increase the assigned Combatant's Defense, Health, and Shield Gain Amount by 20%."
+     ],
+     [
+      "When the assigned Combatant gains Counterattack for the first time, +15% Defense-Based Damage Amount.",
+      "When the assigned Combatant gains Counterattack for the first time, +19% Defense-Based Damage Amount.",
+      "When the assigned Combatant gains Counterattack for the first time, +23% Defense-Based Damage Amount.",
+      "When the assigned Combatant gains Counterattack for the first time, +27% Defense-Based Damage Amount.",
+      "When the assigned Combatant gains Counterattack for the first time, +30% Defense-Based Damage Amount."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "12%",
+      "14%",
+      "16%",
+      "18%",
+      "20%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/eishlen.webp"
+  },
+  {
+   "name": "Eloise",
+   "class": "Psionic",
+   "rarity": "SR",
+   "stats": {
+    "atk": 101,
+    "def": 5,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Technical Support",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.\nIncrease Damage Amount of the assigned Combatant's Attack Cards by 10%.",
+      "Increase the assigned Combatant's Attack by 10%.\nIncrease Damage Amount of the assigned Combatant's Attack Cards by 13%.",
+      "Increase the assigned Combatant's Attack by 12%.\nIncrease Damage Amount of the assigned Combatant's Attack Cards by 15%.",
+      "Increase the assigned Combatant's Attack by 14%.\nIncrease Damage Amount of the assigned Combatant's Attack Cards by 18%.",
+      "Increase the assigned Combatant's Attack by 16%.\nIncrease Damage Amount of the assigned Combatant's Attack Cards by 20%."
+     ],
+     [
+      "The first time the assigned Combatant either Exhausts a card or gains a Status Ailment card (includes cards that have been changed from Status Ailment cards), increases Damage Amount of Attack Cards by 12% for 1 turn.",
+      "The first time the assigned Combatant either Exhausts a card or gains a Status Ailment card (includes cards that have been changed from Status Ailment cards), increases Damage Amount of Attack Cards by 15% for 1 turn.",
+      "The first time the assigned Combatant either Exhausts a card or gains a Status Ailment card (includes cards that have been changed from Status Ailment cards), increases Damage Amount of Attack Cards by 18% for 1 turn.",
+      "The first time the assigned Combatant either Exhausts a card or gains a Status Ailment card (includes cards that have been changed from Status Ailment cards), increases Damage Amount of Attack Cards by 21% for 1 turn.",
+      "The first time the assigned Combatant either Exhausts a card or gains a Status Ailment card (includes cards that have been changed from Status Ailment cards), increases Damage Amount of Attack Cards by 24% for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/eloise.webp"
+  },
+  {
+   "name": "Emilie",
+   "class": "Psionic",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "As My Mistress Wishes",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.",
+      "Increase the assigned Combatant's Attack by 18%.",
+      "Increase the assigned Combatant's Attack by 20%.",
+      "Increase the assigned Combatant's Attack by 22%.",
+      "Increase the assigned Combatant's Attack by 24%."
+     ],
+     [
+      "When Fracture is inflicted through a card of the assigned Combatant, +10% to Critical Chance and increase Damage Amount of ally Fracture and Scorched by 15% (cannot stack).",
+      "When Fracture is inflicted through a card of the assigned Combatant, +13% to Critical Chance and increase Damage Amount of ally Fracture and Scorched by 19% (cannot stack).",
+      "When Fracture is inflicted through a card of the assigned Combatant, +15% to Critical Chance and increase Damage Amount of ally Fracture and Scorched by 23% (cannot stack).",
+      "When Fracture is inflicted through a card of the assigned Combatant, +18% to Critical Chance and increase Damage Amount of ally Fracture and Scorched by 27% (cannot stack).",
+      "When Fracture is inflicted through a card of the assigned Combatant, +20% to Critical Chance and increase Damage Amount of ally Fracture and Scorched by 30% (cannot stack)."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/emilie.webp"
+  },
+  {
+   "name": "Erica",
+   "class": "Vanguard",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 61,
+    "hp": 144
+   },
+   "passive": {
+    "name": "No Speeding!",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 16%.\nIncrease Damage Amount of the assigned Combatant's Counterattacks by 15%.",
+      "Increase the assigned Combatant's Defense by 18%.\nIncrease Damage Amount of the assigned Combatant's Counterattacks by 19%.",
+      "Increase the assigned Combatant's Defense by 20%.\nIncrease Damage Amount of the assigned Combatant's Counterattacks by 23%.",
+      "Increase the assigned Combatant's Defense by 22%.\nIncrease Damage Amount of the assigned Combatant's Counterattacks by 27%.",
+      "Increase the assigned Combatant's Defense by 24%.\nIncrease Damage Amount of the assigned Combatant's Counterattacks by 30%."
+     ],
+     [
+      "When the assigned Combatant activates a Skill or Upgrade Card, has a 50% chance to gain Counterattack.",
+      "When the assigned Combatant activates a Skill or Upgrade Card, has a 63% chance to gain Counterattack.",
+      "When the assigned Combatant activates a Skill or Upgrade Card, has a 75% chance to gain Counterattack.",
+      "When the assigned Combatant activates a Skill or Upgrade Card, has a 88% chance to gain Counterattack.",
+      "When the assigned Combatant activates a Skill or Upgrade Card, has a 100% chance to gain Counterattack."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/erica.webp"
+  },
+  {
+   "name": "Eunie",
+   "class": "Ranger",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Battlefield Saturation Doctrine",
+    "parts": [
+     [
+      "Increase Attack of the assigned Combatant by 16%.\nWhen the assigned Combatant creates an Instinct-Attribute Attack Card in Draw Pile, increase Damage Amount of the Extra Attack of that card by 40% until activated.",
+      "Increase Attack of the assigned Combatant by 18%.\nWhen the assigned Combatant creates an Instinct-Attribute Attack Card in Draw Pile, increase Damage Amount of the Extra Attack of that card by 50% until activated.",
+      "Increase Attack of the assigned Combatant by 20%.\nWhen the assigned Combatant creates an Instinct-Attribute Attack Card in Draw Pile, increase Damage Amount of the Extra Attack of that card by 60% until activated.",
+      "Increase Attack of the assigned Combatant by 22%.\nWhen the assigned Combatant creates an Instinct-Attribute Attack Card in Draw Pile, increase Damage Amount of the Extra Attack of that card by 70% until activated.",
+      "Increase Attack of the assigned Combatant by 24%.\nWhen the assigned Combatant creates an Instinct-Attribute Attack Card in Draw Pile, increase Damage Amount of the Extra Attack of that card by 80% until activated."
+     ],
+     [
+      "If that card is an Unusable card, gain 1 Preparing Live Rounds.\nPreparing Live Rounds: +10% Critical Chance to the assigned Combatant (cannot stack)",
+      "If that card is an Unusable card, gain 1 Preparing Live Rounds.\nPreparing Live Rounds: +13% Critical Chance to the assigned Combatant (cannot stack)",
+      "If that card is an Unusable card, gain 1 Preparing Live Rounds.\nPreparing Live Rounds: +15% Critical Chance to the assigned Combatant (cannot stack)",
+      "If that card is an Unusable card, gain 1 Preparing Live Rounds.\nPreparing Live Rounds: +18% Critical Chance to the assigned Combatant (cannot stack)",
+      "If that card is an Unusable card, gain 1 Preparing Live Rounds.\nPreparing Live Rounds: +20% Critical Chance to the assigned Combatant (cannot stack)"
+     ]
+    ]
+   },
+   "auto": [],
+   "unread": 4,
+   "image": "partners/eunie.webp"
+  },
+  {
+   "name": "Gaya",
+   "class": "Controller",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 61,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Snow Upon the Heart",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 16%.\n+20% Defense-Based Damage Amount to the assigned Combatant's Instinct Cards.",
+      "Increase the assigned Combatant's Defense by 18%.\n+25% Defense-Based Damage Amount to the assigned Combatant's Instinct Cards.",
+      "Increase the assigned Combatant's Defense by 20%.\n+30% Defense-Based Damage Amount to the assigned Combatant's Instinct Cards.",
+      "Increase the assigned Combatant's Defense by 22%.\n+35% Defense-Based Damage Amount to the assigned Combatant's Instinct Cards.",
+      "Increase the assigned Combatant's Defense by 24%.\n+40% Defense-Based Damage Amount to the assigned Combatant's Instinct Cards."
+     ],
+     [
+      "When a base 6-Cost Unique Attack Card of the assigned Combatant is activated, +20% Damage Amount to allies (cannot stack).",
+      "When a base 6-Cost Unique Attack Card of the assigned Combatant is activated, +25% Damage Amount to allies (cannot stack).",
+      "When a base 6-Cost Unique Attack Card of the assigned Combatant is activated, +30% Damage Amount to allies (cannot stack).",
+      "When a base 6-Cost Unique Attack Card of the assigned Combatant is activated, +35% Damage Amount to allies (cannot stack).",
+      "When a base 6-Cost Unique Attack Card of the assigned Combatant is activated, +40% Damage Amount to allies (cannot stack)."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/gaya.webp"
+  },
+  {
+   "name": "Itsuku",
+   "class": "Psionic",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Tranquil Marker",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nEach time the assigned Combatant's cards stack, increase Damage Amount of Attack Cards by 5%. Can stack up to 3 times.",
+      "Increase the assigned Combatant's Attack by 18%.\nEach time the assigned Combatant's cards stack, increase Damage Amount of Attack Cards by 7%. Can stack up to 3 times.",
+      "Increase the assigned Combatant's Attack by 20%.\nEach time the assigned Combatant's cards stack, increase Damage Amount of Attack Cards by 8%. Can stack up to 3 times.",
+      "Increase the assigned Combatant's Attack by 22%.\nEach time the assigned Combatant's cards stack, increase Damage Amount of Attack Cards by 9%. Can stack up to 3 times.",
+      "Increase the assigned Combatant's Attack by 24%.\nEach time the assigned Combatant's cards stack, increase Damage Amount of Attack Cards by 10%. Can stack up to 3 times."
+     ],
+     [
+      "Each time the assigned Combatant Hits 2 times with 1 Attack Card, inflict 60% Fixed Damage on the target.",
+      "Each time the assigned Combatant Hits 2 times with 1 Attack Card, inflict 75% Fixed Damage on the target.",
+      "Each time the assigned Combatant Hits 2 times with 1 Attack Card, inflict 90% Fixed Damage on the target.",
+      "Each time the assigned Combatant Hits 2 times with 1 Attack Card, inflict 105% Fixed Damage on the target.",
+      "Each time the assigned Combatant Hits 2 times with 1 Attack Card, inflict 120% Fixed Damage on the target."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/itsuku.webp"
+  },
+  {
+   "name": "Ivy",
+   "class": "Psionic",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "All of Me",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nWhen a 2-Cost or higher Justice-Attribute Attack Card of the assigned Combatant is activated, increase Damage Amount of the assigned Combatant's next Attack Card activated by 25%.",
+      "Increase the assigned Combatant's Attack by 18%.\nWhen a 2-Cost or higher Justice-Attribute Attack Card of the assigned Combatant is activated, increase Damage Amount of the assigned Combatant's next Attack Card activated by 32%.",
+      "Increase the assigned Combatant's Attack by 20%.\nWhen a 2-Cost or higher Justice-Attribute Attack Card of the assigned Combatant is activated, increase Damage Amount of the assigned Combatant's next Attack Card activated by 38%.",
+      "Increase the assigned Combatant's Attack by 22%.\nWhen a 2-Cost or higher Justice-Attribute Attack Card of the assigned Combatant is activated, increase Damage Amount of the assigned Combatant's next Attack Card activated by 44%.",
+      "Increase the assigned Combatant's Attack by 24%.\nWhen a 2-Cost or higher Justice-Attribute Attack Card of the assigned Combatant is activated, increase Damage Amount of the assigned Combatant's next Attack Card activated by 50%."
+     ],
+     [
+      "If a 2-, 3-, or 4-Cost Attack Card of the assigned Combatant is activated, gain 1 Premonition (max 1 time each).\nPremonition: Increase the assigned Combatant's Damage Amount by 5% (max 3 stacks)",
+      "If a 2-, 3-, or 4-Cost Attack Card of the assigned Combatant is activated, gain 1 Premonition (max 1 time each).\nPremonition: Increase the assigned Combatant's Damage Amount by 7% (max 3 stacks)",
+      "If a 2-, 3-, or 4-Cost Attack Card of the assigned Combatant is activated, gain 1 Premonition (max 1 time each).\nPremonition: Increase the assigned Combatant's Damage Amount by 8% (max 3 stacks)",
+      "If a 2-, 3-, or 4-Cost Attack Card of the assigned Combatant is activated, gain 1 Premonition (max 1 time each).\nPremonition: Increase the assigned Combatant's Damage Amount by 9% (max 3 stacks)",
+      "If a 2-, 3-, or 4-Cost Attack Card of the assigned Combatant is activated, gain 1 Premonition (max 1 time each).\nPremonition: Increase the assigned Combatant's Damage Amount by 10% (max 3 stacks)"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 3,
+   "image": "partners/ivy.webp"
+  },
+  {
+   "name": "Janet",
+   "class": "Hunter",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Understanding and Ideas",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\n+9% Critical Chance to 1-Cost or lower Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 18%.\n+12% Critical Chance to 1-Cost or lower Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 20%.\n+14% Critical Chance to 1-Cost or lower Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 22%.\n+16% Critical Chance to 1-Cost or lower Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 24%.\n+18% Critical Chance to 1-Cost or lower Attack Cards of the assigned Combatant."
+     ],
+     [
+      "When the assigned Combatant activates 5 Bullet cards, create a random Handgun Bullet card. Increase Damage Amount of the created card by 50%.",
+      "When the assigned Combatant activates 5 Bullet cards, create a random Handgun Bullet card. Increase Damage Amount of the created card by 88%.",
+      "When the assigned Combatant activates 5 Bullet cards, create a random Handgun Bullet card. Increase Damage Amount of the created card by 125%.",
+      "When the assigned Combatant activates 5 Bullet cards, create a random Handgun Bullet card. Increase Damage Amount of the created card by 163%.",
+      "When the assigned Combatant activates 5 Bullet cards, create a random Handgun Bullet card. Increase Damage Amount of the created card by 200%."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/janet.webp"
+  },
+  {
+   "name": "Kiara",
+   "class": "Hunter",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Analyze Weakness",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nWhen 10 or more cards are in the Graveyard, increase Damage Amount of the assigned Combatant's Attack Cards by 15%.",
+      "Increase the assigned Combatant's Attack by 18%.\nWhen 10 or more cards are in the Graveyard, increase Damage Amount of the assigned Combatant's Attack Cards by 19%.",
+      "Increase the assigned Combatant's Attack by 20%.\nWhen 10 or more cards are in the Graveyard, increase Damage Amount of the assigned Combatant's Attack Cards by 23%.",
+      "Increase the assigned Combatant's Attack by 22%.\nWhen 10 or more cards are in the Graveyard, increase Damage Amount of the assigned Combatant's Attack Cards by 27%.",
+      "Increase the assigned Combatant's Attack by 24%.\nWhen 10 or more cards are in the Graveyard, increase Damage Amount of the assigned Combatant's Attack Cards by 30%."
+     ],
+     [
+      "When a card is Discarded for the first time by the assigned Combatant each turn, +25% Damage Amount to Attack Cards for 1 turn.",
+      "When a card is Discarded for the first time by the assigned Combatant each turn, +32% Damage Amount to Attack Cards for 1 turn.",
+      "When a card is Discarded for the first time by the assigned Combatant each turn, +38% Damage Amount to Attack Cards for 1 turn.",
+      "When a card is Discarded for the first time by the assigned Combatant each turn, +44% Damage Amount to Attack Cards for 1 turn.",
+      "When a card is Discarded for the first time by the assigned Combatant each turn, +50% Damage Amount to Attack Cards for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/kiara.webp"
+  },
+  {
+   "name": "Licinia",
+   "class": "Striker",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Poison-Laced Atonement",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nWhen Fracture is applied through an ability of the assigned Combatant, +10% to Critical Chance (cannot stack).",
+      "Increase the assigned Combatant's Attack by 18%.\nWhen Fracture is applied through an ability of the assigned Combatant, +13% to Critical Chance (cannot stack).",
+      "Increase the assigned Combatant's Attack by 20%.\nWhen Fracture is applied through an ability of the assigned Combatant, +15% to Critical Chance (cannot stack).",
+      "Increase the assigned Combatant's Attack by 22%.\nWhen Fracture is applied through an ability of the assigned Combatant, +18% to Critical Chance (cannot stack).",
+      "Increase the assigned Combatant's Attack by 24%.\nWhen Fracture is applied through an ability of the assigned Combatant, +20% to Critical Chance (cannot stack)."
+     ],
+     [
+      "When Fracture is activated through an ability of the assigned Combatant, inflict 1 Virutoxin on the target.\nVirutoxin: Increase Damage Amount taken from the assigned Combatant by 4% (max 4 stacks)",
+      "When Fracture is activated through an ability of the assigned Combatant, inflict 1 Virutoxin on the target.\nVirutoxin: Increase Damage Amount taken from the assigned Combatant by 5% (max 4 stacks)",
+      "When Fracture is activated through an ability of the assigned Combatant, inflict 1 Virutoxin on the target.\nVirutoxin: Increase Damage Amount taken from the assigned Combatant by 6% (max 4 stacks)",
+      "When Fracture is activated through an ability of the assigned Combatant, inflict 1 Virutoxin on the target.\nVirutoxin: Increase Damage Amount taken from the assigned Combatant by 7% (max 4 stacks)",
+      "When Fracture is activated through an ability of the assigned Combatant, inflict 1 Virutoxin on the target.\nVirutoxin: Increase Damage Amount taken from the assigned Combatant by 8% (max 4 stacks)"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 3,
+   "image": "partners/licinia.webp"
+  },
+  {
+   "name": "Lillian",
+   "class": "Striker",
+   "rarity": "SR",
+   "stats": {
+    "atk": 101,
+    "def": 5,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Poltergeist",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.\n+10% Damage Amount to 1-Cost or lower Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 10%.\n+13% Damage Amount to 1-Cost or lower Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 12%.\n+15% Damage Amount to 1-Cost or lower Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 14%.\n+18% Damage Amount to 1-Cost or lower Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 16%.\n+20% Damage Amount to 1-Cost or lower Attack Cards of the assigned Combatant."
+     ],
+     [
+      "When a Skill Card of the assigned Combatant is activated, +10% Damage Amount to Attack Cards for 1 turn. Stacks up to 3 times.",
+      "When a Skill Card of the assigned Combatant is activated, +13% Damage Amount to Attack Cards for 1 turn. Stacks up to 3 times.",
+      "When a Skill Card of the assigned Combatant is activated, +15% Damage Amount to Attack Cards for 1 turn. Stacks up to 3 times.",
+      "When a Skill Card of the assigned Combatant is activated, +18% Damage Amount to Attack Cards for 1 turn. Stacks up to 3 times.",
+      "When a Skill Card of the assigned Combatant is activated, +20% Damage Amount to Attack Cards for 1 turn. Stacks up to 3 times."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/lillian.webp"
+  },
+  {
+   "name": "Marianne",
+   "class": "Striker",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Eyes on the Target",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nIncrease Damage Amount dealt by the assigned Combatant to targets in a Ravage state by 15%.",
+      "Increase the assigned Combatant's Attack by 18%.\nIncrease Damage Amount dealt by the assigned Combatant to targets in a Ravage state by 19%.",
+      "Increase the assigned Combatant's Attack by 20%.\nIncrease Damage Amount dealt by the assigned Combatant to targets in a Ravage state by 23%.",
+      "Increase the assigned Combatant's Attack by 22%.\nIncrease Damage Amount dealt by the assigned Combatant to targets in a Ravage state by 27%.",
+      "Increase the assigned Combatant's Attack by 24%.\nIncrease Damage Amount dealt by the assigned Combatant to targets in a Ravage state by 30%."
+     ],
+     [
+      "Always apply the assigned Combatant's Basic Cards as Weakness Damage, and +5% Weakness Damage Amount",
+      "Always apply the assigned Combatant's Basic Cards as Weakness Damage, and +10% Weakness Damage Amount",
+      "Always apply the assigned Combatant's Basic Cards as Weakness Damage, and +15% Weakness Damage Amount",
+      "Always apply the assigned Combatant's Basic Cards as Weakness Damage, and +20% Weakness Damage Amount",
+      "Always apply the assigned Combatant's Basic Cards as Weakness Damage, and +25% Weakness Damage Amount"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/marianne.webp"
+  },
+  {
+   "name": "Marin",
+   "class": "Ranger",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Raging Wave",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nIncrease Damage Amount of Extra Attacks of cards created by the assigned Combatant's abilities by 15%.",
+      "Increase the assigned Combatant's Attack by 18%.\nIncrease Damage Amount of Extra Attacks of cards created by the assigned Combatant's abilities by 19%.",
+      "Increase the assigned Combatant's Attack by 20%.\nIncrease Damage Amount of Extra Attacks of cards created by the assigned Combatant's abilities by 23%.",
+      "Increase the assigned Combatant's Attack by 22%.\nIncrease Damage Amount of Extra Attacks of cards created by the assigned Combatant's abilities by 27%.",
+      "Increase the assigned Combatant's Attack by 24%.\nIncrease Damage Amount of Extra Attacks of cards created by the assigned Combatant's abilities by 30%."
+     ],
+     [
+      "When the assigned Combatant activates a Skill Card for the first time each turn, +25% Damage Amount to Extra Attacks for 1 turn.",
+      "When the assigned Combatant activates a Skill Card for the first time each turn, +32% Damage Amount to Extra Attacks for 1 turn.",
+      "When the assigned Combatant activates a Skill Card for the first time each turn, +38% Damage Amount to Extra Attacks for 1 turn.",
+      "When the assigned Combatant activates a Skill Card for the first time each turn, +44% Damage Amount to Extra Attacks for 1 turn.",
+      "When the assigned Combatant activates a Skill Card for the first time each turn, +50% Damage Amount to Extra Attacks for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/marin.webp"
+  },
+  {
+   "name": "Nakia",
+   "class": "Ranger",
+   "rarity": "R",
+   "stats": {
+    "atk": 89,
+    "def": 5,
+    "hp": 85
+   },
+   "passive": {
+    "name": "Hot-Blooded Soldier",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.",
+      "Increase the assigned Combatant's Attack by 10%.",
+      "Increase the assigned Combatant's Attack by 12%.",
+      "Increase the assigned Combatant's Attack by 14%.",
+      "Increase the assigned Combatant's Attack by 16%."
+     ],
+     [
+      "When an ally defeats an enemy, gain [Rear Support].\n[Rear Support]: +10% Damage Amount to Attack Cards\nOn effect activation, decrease Rear Support by 1 (max 3 stacks).",
+      "When an ally defeats an enemy, gain [Rear Support].\n[Rear Support]: +13% Damage Amount to Attack Cards\nOn effect activation, decrease Rear Support by 1 (max 3 stacks).",
+      "When an ally defeats an enemy, gain [Rear Support].\n[Rear Support]: +15% Damage Amount to Attack Cards\nOn effect activation, decrease Rear Support by 1 (max 3 stacks).",
+      "When an ally defeats an enemy, gain [Rear Support].\n[Rear Support]: +18% Damage Amount to Attack Cards\nOn effect activation, decrease Rear Support by 1 (max 3 stacks).",
+      "When an ally defeats an enemy, gain [Rear Support].\n[Rear Support]: +20% Damage Amount to Attack Cards\nOn effect activation, decrease Rear Support by 1 (max 3 stacks)."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 3,
+   "image": "partners/nakia.webp"
+  },
+  {
+   "name": "Noel",
+   "class": "Controller",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 61,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Hymn of Blessing",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 16%.\nIncrease Damage, Shield Gain, and Heal Amounts of the assigned Combatant's Retain cards by 15%.",
+      "Increase the assigned Combatant's Defense by 18%.\nIncrease Damage, Shield Gain, and Heal Amounts of the assigned Combatant's Retain cards by 19%.",
+      "Increase the assigned Combatant's Defense by 20%.\nIncrease Damage, Shield Gain, and Heal Amounts of the assigned Combatant's Retain cards by 23%.",
+      "Increase the assigned Combatant's Defense by 22%.\nIncrease Damage, Shield Gain, and Heal Amounts of the assigned Combatant's Retain cards by 27%.",
+      "Increase the assigned Combatant's Defense by 24%.\nIncrease Damage, Shield Gain, and Heal Amounts of the assigned Combatant's Retain cards by 30%."
+     ],
+     [
+      "At the end of the turn, deal Fixed Damage to all enemies equal to 15% for each retained card of the assigned combatant. +5% Damage for enemies with the Instinct attribute.",
+      "At the end of the turn, deal Fixed Damage to all enemies equal to 19% for each retained card of the assigned combatant. +5% Damage for enemies with the Instinct attribute.",
+      "At the end of the turn, deal Fixed Damage to all enemies equal to 23% for each retained card of the assigned combatant. +5% Damage for enemies with the Instinct attribute.",
+      "At the end of the turn, deal Fixed Damage to all enemies equal to 27% for each retained card of the assigned combatant. +5% Damage for enemies with the Instinct attribute.",
+      "At the end of the turn, deal Fixed Damage to all enemies equal to 30% for each retained card of the assigned combatant. +5% Damage for enemies with the Instinct attribute."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/noel.webp"
+  },
+  {
+   "name": "Nyx",
+   "class": "Controller",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 44,
+    "hp": 105
+   },
+   "passive": {
+    "name": "Resonance",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense, Health, and Heal Amount by 12%.",
+      "Increase the assigned Combatant's Defense, Health, and Heal Amount by 14%.",
+      "Increase the assigned Combatant's Defense, Health, and Heal Amount by 16%.",
+      "Increase the assigned Combatant's Defense, Health, and Heal Amount by 18%.",
+      "Increase the assigned Combatant's Defense, Health, and Heal Amount by 20%."
+     ],
+     [
+      "When the assigned combatant Draws for the first time each turn using an ability, +8% Damage dealt by allies for 1 turn.",
+      "When the assigned combatant Draws for the first time each turn using an ability, +10% Damage dealt by allies for 1 turn.",
+      "When the assigned combatant Draws for the first time each turn using an ability, +12% Damage dealt by allies for 1 turn.",
+      "When the assigned combatant Draws for the first time each turn using an ability, +14% Damage dealt by allies for 1 turn.",
+      "When the assigned combatant Draws for the first time each turn using an ability, +16% Damage dealt by allies for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "12%",
+      "14%",
+      "16%",
+      "18%",
+      "20%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/nyx.webp"
+  },
+  {
+   "name": "Peko",
+   "class": "Hunter",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Peko's Multi-Purpose Kit",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nWhen the assigned Combatant's card moves from Graveyard to hand, gain 1 Repairs Complete!.\nRepairs Complete!: +40% Damage Amount to the assigned Combatant's Attack Cards (max 1 stack)",
+      "Increase the assigned Combatant's Attack by 18%.\nWhen the assigned Combatant's card moves from Graveyard to hand, gain 1 Repairs Complete!.\nRepairs Complete!: +50% Damage Amount to the assigned Combatant's Attack Cards (max 1 stack)",
+      "Increase the assigned Combatant's Attack by 20%.\nWhen the assigned Combatant's card moves from Graveyard to hand, gain 1 Repairs Complete!.\nRepairs Complete!: +60% Damage Amount to the assigned Combatant's Attack Cards (max 1 stack)",
+      "Increase the assigned Combatant's Attack by 22%.\nWhen the assigned Combatant's card moves from Graveyard to hand, gain 1 Repairs Complete!.\nRepairs Complete!: +70% Damage Amount to the assigned Combatant's Attack Cards (max 1 stack)",
+      "Increase the assigned Combatant's Attack by 24%.\nWhen the assigned Combatant's card moves from Graveyard to hand, gain 1 Repairs Complete!.\nRepairs Complete!: +80% Damage Amount to the assigned Combatant's Attack Cards (max 1 stack)"
+     ],
+     [
+      "Increase Damage Amount of the assigned Combatant's Attack Cards by 20% when used against targets in a Ravage state.",
+      "Increase Damage Amount of the assigned Combatant's Attack Cards by 25% when used against targets in a Ravage state.",
+      "Increase Damage Amount of the assigned Combatant's Attack Cards by 30% when used against targets in a Ravage state.",
+      "Increase Damage Amount of the assigned Combatant's Attack Cards by 35% when used against targets in a Ravage state.",
+      "Increase Damage Amount of the assigned Combatant's Attack Cards by 40% when used against targets in a Ravage state."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 3,
+   "image": "partners/peko.webp"
+  },
+  {
+   "name": "Priscilla",
+   "class": "Striker",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 113,
+    "def": 5,
+    "hp": 105
+   },
+   "passive": {
+    "name": "Arachnid Domain",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack, Health, and Damage Amount by 12%.",
+      "Increase the assigned Combatant's Attack, Health, and Damage Amount by 14%.",
+      "Increase the assigned Combatant's Attack, Health, and Damage Amount by 16%.",
+      "Increase the assigned Combatant's Attack, Health, and Damage Amount by 18%.",
+      "Increase the assigned Combatant's Attack, Health, and Damage Amount by 20%."
+     ],
+     [
+      "+25% Damage Amount dealt by the assigned Combatant to targets in a Ravage state.",
+      "+32% Damage Amount dealt by the assigned Combatant to targets in a Ravage state.",
+      "+38% Damage Amount dealt by the assigned Combatant to targets in a Ravage state.",
+      "+44% Damage Amount dealt by the assigned Combatant to targets in a Ravage state.",
+      "+50% Damage Amount dealt by the assigned Combatant to targets in a Ravage state."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "12%",
+      "14%",
+      "16%",
+      "18%",
+      "20%"
+     ]
+    },
+    {
+     "id": "dmg",
+     "name": "Damage Amount",
+     "values": [
+      "12%",
+      "14%",
+      "16%",
+      "18%",
+      "20%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/priscilla.webp"
+  },
+  {
+   "name": "Rachel",
+   "class": "Vanguard",
+   "rarity": "SR",
+   "stats": {
+    "atk": 5,
+    "def": 40,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Replenish Energy",
+    "parts": [
+     [
+      "The assigned combatant's skill card shield gain is increased by 10%.",
+      "The assigned combatant's skill card shield gain is increased by 13%.",
+      "The assigned combatant's skill card shield gain is increased by 15%.",
+      "The assigned combatant's skill card shield gain is increased by 18%.",
+      "The assigned combatant's skill card shield gain is increased by 20%."
+     ],
+     [
+      "When the assigned combatant gains Shield, 20% chance to gain 1 Counterattack.",
+      "When the assigned combatant gains Shield, 25% chance to gain 1 Counterattack.",
+      "When the assigned combatant gains Shield, 30% chance to gain 1 Counterattack.",
+      "When the assigned combatant gains Shield, 35% chance to gain 1 Counterattack.",
+      "When the assigned combatant gains Shield, 40% chance to gain 1 Counterattack."
+     ]
+    ]
+   },
+   "auto": [],
+   "unread": 2,
+   "image": "partners/rachel.webp"
+  },
+  {
+   "name": "Raidel",
+   "class": "Vanguard",
+   "rarity": "R",
+   "stats": {
+    "atk": 5,
+    "def": 36,
+    "hp": 85
+   },
+   "passive": {
+    "name": "Strategic Analysis",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Health by 8%.",
+      "Increase the assigned Combatant's Health by 10%.",
+      "Increase the assigned Combatant's Health by 12%.",
+      "Increase the assigned Combatant's Health by 14%.",
+      "Increase the assigned Combatant's Health by 16%."
+     ],
+     [
+      "If the assigned Combatant is in a Counterattack state, increase Defense-Based Damage Amount by 8%.",
+      "If the assigned Combatant is in a Counterattack state, increase Defense-Based Damage Amount by 10%.",
+      "If the assigned Combatant is in a Counterattack state, increase Defense-Based Damage Amount by 12%.",
+      "If the assigned Combatant is in a Counterattack state, increase Defense-Based Damage Amount by 14%.",
+      "If the assigned Combatant is in a Counterattack state, increase Defense-Based Damage Amount by 16%."
+     ]
+    ]
+   },
+   "auto": [],
+   "unread": 1,
+   "image": "partners/raidel.webp"
+  },
+  {
+   "name": "Ritochka",
+   "class": "Striker",
+   "rarity": "SR",
+   "stats": {
+    "atk": 101,
+    "def": 5,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Construction Support",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.\n+10% Damage Amount to 2-Cost or higher Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 10%.\n+13% Damage Amount to 2-Cost or higher Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 12%.\n+15% Damage Amount to 2-Cost or higher Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 14%.\n+18% Damage Amount to 2-Cost or higher Attack Cards of the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 16%.\n+20% Damage Amount to 2-Cost or higher Attack Cards of the assigned Combatant."
+     ],
+     [
+      "At the start of the turn, 1 of the assigned Combatant's attack cards gains +5% damage for every point of the total cost of attack cards.",
+      "At the start of the turn, 1 of the assigned combatant's attack cards gains +7% damage for every point of the total cost of attack cards.",
+      "At the start of the turn, 1 of the assigned combatant's attack cards gains +8% damage for every point of the total cost of attack cards.",
+      "At the start of the turn, 1 of the assigned combatant's attack cards gains +9% damage for every point of the total cost of attack cards.",
+      "At the start of the turn, 1 of the assigned combatant's attack cards gains +10% damage for every point of the total cost of attack cards."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/ritochka.webp"
+  },
+  {
+   "name": "Rosaria",
+   "class": "Ranger",
+   "rarity": "SR",
+   "stats": {
+    "atk": 101,
+    "def": 5,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Financial Support",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.\nIncrease Damage Amount of the assigned Combatant's Extra Attacks by 10%.",
+      "Increase the assigned Combatant's Attack by 10%.\nIncrease Damage Amount of the assigned Combatant's Extra Attacks by 13%.",
+      "Increase the assigned Combatant's Attack by 12%.\nIncrease Damage Amount of the assigned Combatant's Extra Attacks by 15%.",
+      "Increase the assigned Combatant's Attack by 14%.\nIncrease Damage Amount of the assigned Combatant's Extra Attacks by 18%.",
+      "Increase the assigned Combatant's Attack by 16%.\nIncrease Damage Amount of the assigned Combatant's Extra Attacks by 20%."
+     ],
+     [
+      "When the assigned Combatant activates an Upgrade or Skill Card, has a 25% chance to gain 1 Morale for 1 turn.",
+      "When the assigned Combatant activates an Upgrade or Skill Card, has a 32% chance to gain 1 Morale for 1 turn.",
+      "When the assigned Combatant activates an Upgrade or Skill Card, has a 38% chance to gain 1 Morale for 1 turn.",
+      "When the assigned Combatant activates an Upgrade or Skill Card, has a 44% chance to gain 1 Morale for 1 turn.",
+      "When the assigned Combatant activates an Upgrade or Skill Card, has a 50% chance to gain 1 Morale for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/rosaria.webp"
+  },
+  {
+   "name": "Ruixiang",
+   "class": "Ranger",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "A Pleasant Aroma Lingers",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nEach time the assigned Combatant creates a Void-Attribute Attack Card in Draw Pile, gain 1 Gentle Aroma.",
+      "Increase the assigned Combatant's Attack by 18%.\nEach time the assigned Combatant creates a Void-Attribute Attack Card in Draw Pile, gain 1 Gentle Aroma.",
+      "Increase the assigned Combatant's Attack by 20%.\nEach time the assigned Combatant creates a Void-Attribute Attack Card in Draw Pile, gain 1 Gentle Aroma.",
+      "Increase the assigned Combatant's Attack by 22%.\nEach time the assigned Combatant creates a Void-Attribute Attack Card in Draw Pile, gain 1 Gentle Aroma.",
+      "Increase the assigned Combatant's Attack by 24%.\nEach time the assigned Combatant creates a Void-Attribute Attack Card in Draw Pile, gain 1 Gentle Aroma."
+     ],
+     [
+      "When Gentle Aroma reaches 5 stacks, +20% Critical Damage to the assigned Combatant.\nGentle Aroma: +5% Damage Amount to the assigned Combatant (max 5 stacks)",
+      "When Gentle Aroma reaches 5 stacks, +25% Critical Damage to the assigned Combatant.\nGentle Aroma: +7% Damage Amount to the assigned Combatant (max 5 stacks)",
+      "When Gentle Aroma reaches 5 stacks, +30% Critical Damage to the assigned Combatant.\nGentle Aroma: +8% Damage Amount to the assigned Combatant (max 5 stacks)",
+      "When Gentle Aroma reaches 5 stacks, +35% Critical Damage to the assigned Combatant.\nGentle Aroma: +9% Damage Amount to the assigned Combatant (max 5 stacks)",
+      "When Gentle Aroma reaches 5 stacks, +40% Critical Damage to the assigned Combatant.\nGentle Aroma: +10% Damage Amount to the assigned Combatant (max 5 stacks)"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 3,
+   "image": "partners/ruixiang.webp"
+  },
+  {
+   "name": "Scarlet",
+   "class": "Striker",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Noose of Mastery",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nIf the assigned Combatant's card was activated just before, +15% Damage Amount to Attack Cards. Can stack up to 2 times and is removed when a different Combatant's card is activated.",
+      "Increase the assigned Combatant's Attack by 18%.\nIf the assigned Combatant's card was activated just before, +19% Damage Amount to Attack Cards. Can stack up to 2 times and is removed when a different Combatant's card is activated.",
+      "Increase the assigned Combatant's Attack by 20%.\nIf the assigned Combatant's card was activated just before, +23% Damage Amount to Attack Cards. Can stack up to 2 times and is removed when a different Combatant's card is activated.",
+      "Increase the assigned Combatant's Attack by 22%.\nIf the assigned Combatant's card was activated just before, +27% Damage Amount to Attack Cards. Can stack up to 2 times and is removed when a different Combatant's card is activated.",
+      "Increase the assigned Combatant's Attack by 24%.\nIf the assigned Combatant's card was activated just before, +30% Damage Amount to Attack Cards. Can stack up to 2 times and is removed when a different Combatant's card is activated."
+     ],
+     [
+      "Each time 2 of the assigned Combatant's cards are activated, gain Focus.\nFocus: Increase Damage Amount of the assigned Combatant's Attack Cards by 20%\nOn effect activation, decrease Focus by 1, and when another Combatant's card is activated, remove Focus",
+      "Each time 2 of the assigned Combatant's cards are activated, gain Focus.\nFocus: Increase Damage Amount of the assigned Combatant's Attack Cards by 25%\nOn effect activation, decrease Focus by 1, and when another Combatant's card is activated, remove Focus",
+      "Each time 2 of the assigned Combatant's cards are activated, gain Focus.\nFocus: Increase Damage Amount of the assigned Combatant's Attack Cards by 30%\nOn effect activation, decrease Focus by 1, and when another Combatant's card is activated, remove Focus",
+      "Each time 2 of the assigned Combatant's cards are activated, gain Focus.\nFocus: Increase Damage Amount of the assigned Combatant's Attack Cards by 35%\nOn effect activation, decrease Focus by 1, and when another Combatant's card is activated, remove Focus",
+      "Each time 2 of the assigned Combatant's cards are activated, gain Focus.\nFocus: Increase Damage Amount of the assigned Combatant's Attack Cards by 40%\nOn effect activation, decrease Focus by 1, and when another Combatant's card is activated, remove Focus"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 4,
+   "image": "partners/scarlet.webp"
+  },
+  {
+   "name": "Serithea",
+   "class": "Hunter",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 113,
+    "def": 5,
+    "hp": 105
+   },
+   "passive": {
+    "name": "Ensemble",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 12%.\n+8% Critical Chance to the assigned Combatant's Attack Cards.",
+      "Increase the assigned Combatant's Attack by 14%.\n+10% Critical Chance to the assigned Combatant's Attack Cards.",
+      "Increase the assigned Combatant's Attack by 16%.\n+12% Critical Chance to the assigned Combatant's Attack Cards.",
+      "Increase the assigned Combatant's Attack by 18%.\n+14% Critical Chance to the assigned Combatant's Attack Cards.",
+      "Increase the assigned Combatant's Attack by 20%.\n+16% Critical Chance to the assigned Combatant's Attack Cards."
+     ],
+     [
+      "+3% Critical Damage when the assigned Combatant's Attack Card inflicts a Critical Hit. Can stack up to 5 times.",
+      "+3.5% Critical Damage when the assigned Combatant's Attack Card inflicts a Critical Hit. Can stack up to 5 times.",
+      "+4% Critical Damage when the assigned Combatant's Attack Card inflicts a Critical Hit. Can stack up to 5 times.",
+      "+4.5% Critical Damage when the assigned Combatant's Attack Card inflicts a Critical Hit. Can stack up to 5 times.",
+      "+5% Critical Damage when the assigned Combatant's Attack Card inflicts a Critical Hit. Can stack up to 5 times."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "12%",
+      "14%",
+      "16%",
+      "18%",
+      "20%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/serithea.webp"
+  },
+  {
+   "name": "Sig",
+   "class": "Striker",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Child of the Cycle",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nWhen a Justice Card of the assigned Combatant is polarized, +10% to Critical Chance (cannot stack).",
+      "Increase the assigned Combatant's Attack by 18%.\nWhen a Justice Card of the assigned Combatant is polarized, +13% to Critical Chance (cannot stack).",
+      "Increase the assigned Combatant's Attack by 20%.\nWhen a Justice Card of the assigned Combatant is polarized, +15% to Critical Chance (cannot stack).",
+      "Increase the assigned Combatant's Attack by 22%.\nWhen a Justice Card of the assigned Combatant is polarized, +18% to Critical Chance (cannot stack).",
+      "Increase the assigned Combatant's Attack by 24%.\nWhen a Justice Card of the assigned Combatant is polarized, +20% to Critical Chance (cannot stack)."
+     ],
+     [
+      "When the assigned Combatant's Bind card is stacked, gain 1 Memory of a Past Life.\nMemory of a Past Life: +15% Critical Damage to the assigned Combatant and an additional +15% Critical Damage to the assigned Combatant's Unique Attack Cards (cannot stack)",
+      "When the assigned Combatant's Bind card is stacked, gain 1 Memory of a Past Life.\nMemory of a Past Life: +19% Critical Damage to the assigned Combatant and an additional +19% Critical Damage to the assigned Combatant's Unique Attack Cards (cannot stack)",
+      "When the assigned Combatant's Bind card is stacked, gain 1 Memory of a Past Life.\nMemory of a Past Life: +23% Critical Damage to the assigned Combatant and an additional +23% Critical Damage to the assigned Combatant's Unique Attack Cards (cannot stack)",
+      "When the assigned Combatant's Bind card is stacked, gain 1 Memory of a Past Life.\nMemory of a Past Life: +27% Critical Damage to the assigned Combatant and an additional +27% Critical Damage to the assigned Combatant's Unique Attack Cards (cannot stack)",
+      "When the assigned Combatant's Bind card is stacked, gain 1 Memory of a Past Life.\nMemory of a Past Life: +30% Critical Damage to the assigned Combatant and an additional +30% Critical Damage to the assigned Combatant's Unique Attack Cards (cannot stack)"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 3,
+   "image": "partners/sig.webp"
+  },
+  {
+   "name": "Solia",
+   "class": "Ranger",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 113,
+    "def": 5,
+    "hp": 105
+   },
+   "passive": {
+    "name": "Spacetime Warp",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 12%.\n+20% Damage Amount to Extra Attacks dealt by the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 14%.\n+25% Damage Amount to Extra Attacks dealt by the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 16%.\n+30% Damage Amount to Extra Attacks dealt by the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 18%.\n+35% Damage Amount to Extra Attacks dealt by the assigned Combatant.",
+      "Increase the assigned Combatant's Attack by 20%.\n+40% Damage Amount to Extra Attacks dealt by the assigned Combatant."
+     ],
+     [
+      "When the assigned combatant Draws for the first time each turn through an ability, +10% Damage Amount to Attack Cards for 1 turn.",
+      "When the assigned combatant Draws for the first time each turn through an ability, +13% Damage Amount to Attack Cards for 1 turn.",
+      "When the assigned combatant Draws for the first time each turn through an ability, +15% Damage Amount to Attack Cards for 1 turn.",
+      "When the assigned combatant Draws for the first time each turn through an ability, +18% Damage Amount to Attack Cards for 1 turn.",
+      "When the assigned combatant Draws for the first time each turn through an ability, +20% Damage Amount to Attack Cards for 1 turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "12%",
+      "14%",
+      "16%",
+      "18%",
+      "20%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/solia.webp"
+  },
+  {
+   "name": "Sophia",
+   "class": "Hunter",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Milky Way Chorus",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nWhen a Passion Quietus card of the assigned Combatant is Discarded, +5% Critical Damage (max 4 stacks).",
+      "Increase the assigned Combatant's Attack by 18%.\nWhen a Passion Quietus card of the assigned Combatant is Discarded, +7% Critical Damage (max 4 stacks).",
+      "Increase the assigned Combatant's Attack by 20%.\nWhen a Passion Quietus card of the assigned Combatant is Discarded, +8% Critical Damage (max 4 stacks).",
+      "Increase the assigned Combatant's Attack by 22%.\nWhen a Passion Quietus card of the assigned Combatant is Discarded, +9% Critical Damage (max 4 stacks).",
+      "Increase the assigned Combatant's Attack by 24%.\nWhen a Passion Quietus card of the assigned Combatant is Discarded, +10% Critical Damage (max 4 stacks)."
+     ],
+     [
+      "When 3 Bullet cards are Discarded, the assigned Combatant performs a 200% Extra Attack on a random enemy (2 times per turn).",
+      "When 3 Bullet cards are Discarded, the assigned Combatant performs a 250% Extra Attack on a random enemy (2 times per turn).",
+      "When 3 Bullet cards are Discarded, the assigned Combatant performs a 300% Extra Attack on a random enemy (2 times per turn).",
+      "When 3 Bullet cards are Discarded, the assigned Combatant performs a 350% Extra Attack on a random enemy (2 times per turn).",
+      "When 3 Bullet cards are Discarded, the assigned Combatant performs a 400% Extra Attack on a random enemy (2 times per turn)."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/sophia.webp"
+  },
+  {
+   "name": "Sylvia",
+   "class": "Ranger",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Auroric Wingbeats",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nEach time the assigned Combatant's Linked cards are used or Discarded, gain 1 Zephyr.",
+      "Increase the assigned Combatant's Attack by 18%.\nEach time the assigned Combatant's Linked cards are used or Discarded, gain 1 Zephyr.",
+      "Increase the assigned Combatant's Attack by 20%.\nEach time the assigned Combatant's Linked cards are used or Discarded, gain 1 Zephyr.",
+      "Increase the assigned Combatant's Attack by 22%.\nEach time the assigned Combatant's Linked cards are used or Discarded, gain 1 Zephyr.",
+      "Increase the assigned Combatant's Attack by 24%.\nEach time the assigned Combatant's Linked cards are used or Discarded, gain 1 Zephyr."
+     ],
+     [
+      "When Zephyr reaches 3 stacks, +20% Critical Damage to the assigned Combatant.\nZephyr: +15% Damage Amount to the assigned Combatant's Passion Attack Cards (max 3 stacks)",
+      "When Zephyr reaches 3 stacks, +25% Critical Damage to the assigned Combatant.\nZephyr: +19% Damage Amount to the assigned Combatant's Passion Attack Cards (max 3 stacks)",
+      "When Zephyr reaches 3 stacks, +30% Critical Damage to the assigned Combatant.\nZephyr: +23% Damage Amount to the assigned Combatant's Passion Attack Cards (max 3 stacks)",
+      "When Zephyr reaches 3 stacks, +35% Critical Damage to the assigned Combatant.\nZephyr: +27% Damage Amount to the assigned Combatant's Passion Attack Cards (max 3 stacks)",
+      "When Zephyr reaches 3 stacks, +40% Critical Damage to the assigned Combatant.\nZephyr: +30% Damage Amount to the assigned Combatant's Passion Attack Cards (max 3 stacks)"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 3,
+   "image": "partners/sylvia.webp"
+  },
+  {
+   "name": "Tiana",
+   "class": "Controller",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 61,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Star in the Darkness",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 16%.\nWhen the assigned Combatant creates 3 Exhaust cards, increase Damage Amount of the next Attack Card of allies activated by 15% (max 2stacks).",
+      "Increase the assigned Combatant's Defense by 18%.\nWhen the assigned Combatant creates 3 Exhaust cards, increase Damage Amount of the next Attack Card of allies activated by 19% (max 2stacks).",
+      "Increase the assigned Combatant's Defense by 20%.\nWhen the assigned Combatant creates 3 Exhaust cards, increase Damage Amount of the next Attack Card of allies activated by 23% (max 2stacks).",
+      "Increase the assigned Combatant's Defense by 22%.\nWhen the assigned Combatant creates 3 Exhaust cards, increase Damage Amount of the next Attack Card of allies activated by 27% (max 2stacks).",
+      "Increase the assigned Combatant's Defense by 24%.\nWhen the assigned Combatant creates 3 Exhaust cards, increase Damage Amount of the next Attack Card of allies activated by 30% (max 2stacks)."
+     ],
+     [
+      "When the assigned Combatant has activated both Shield Gain and Heal through Order Cards, +6% Critical Chance to allies for 1 turn (cannot stack).",
+      "When the assigned Combatant has activated both Shield Gain and Heal through Order Cards, +8% Critical Chance to allies for 1 turn (cannot stack).",
+      "When the assigned Combatant has activated both Shield Gain and Heal through Order Cards, +9% Critical Chance to allies for 1 turn (cannot stack).",
+      "When the assigned Combatant has activated both Shield Gain and Heal through Order Cards, +11% Critical Chance to allies for 1 turn (cannot stack).",
+      "When the assigned Combatant has activated both Shield Gain and Heal through Order Cards, +12% Critical Chance to allies for 1 turn (cannot stack)."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/tiana.webp"
+  },
+  {
+   "name": "Tina",
+   "class": "Ranger",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Communication Support",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nIncrease Damage Amount of Order Attribute Extra Attacks by 15%.",
+      "Increase the assigned Combatant's Attack by 18%.\nIncrease Damage Amount of Order Attribute Extra Attacks by 19%.",
+      "Increase the assigned Combatant's Attack by 20%.\nIncrease Damage Amount of Order Attribute Extra Attacks by 23%.",
+      "Increase the assigned Combatant's Attack by 22%.\nIncrease Damage Amount of Order Attribute Extra Attacks by 27%.",
+      "Increase the assigned Combatant's Attack by 24%.\nIncrease Damage Amount of Order Attribute Extra Attacks by 30%."
+     ],
+     [
+      "+25% Damage Amount to Extra Attacks activated through Targeting Attack Cards.",
+      "+32% Damage Amount to Extra Attacks activated through Targeting Attack Cards.",
+      "+38% Damage Amount to Extra Attacks activated through Targeting Attack Cards.",
+      "+44% Damage Amount to Extra Attacks activated through Targeting Attack Cards.",
+      "+50% Damage Amount to Extra Attacks activated through Targeting Attack Cards."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/tina.webp"
+  },
+  {
+   "name": "Vivian",
+   "class": "Controller",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 61,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Ring of Black Smoke",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 16%.\nWhen a Bind count of 4 or higher is reached on a card of the assigned Combatant, increase Damage Amount of Attack Cards of Justice Attribute allies by 20% (cannot stack).",
+      "Increase the assigned Combatant's Defense by 18%.\nWhen a Bind count of 4 or higher is reached on a card of the assigned Combatant, increase Damage Amount of Attack Cards of Justice Attribute allies by 25% (cannot stack).",
+      "Increase the assigned Combatant's Defense by 20%.\nWhen a Bind count of 4 or higher is reached on a card of the assigned Combatant, increase Damage Amount of Attack Cards of Justice Attribute allies by 30% (cannot stack).",
+      "Increase the assigned Combatant's Defense by 22%.\nWhen a Bind count of 4 or higher is reached on a card of the assigned Combatant, increase Damage Amount of Attack Cards of Justice Attribute allies by 35% (cannot stack).",
+      "Increase the assigned Combatant's Defense by 24%.\nWhen a Bind count of 4 or higher is reached on a card of the assigned Combatant, increase Damage Amount of Attack Cards of Justice Attribute allies by 40% (cannot stack)."
+     ],
+     [
+      "When a Justice Bind card of the assigned Combatant is stacked, +6% Critical Chance to Justice Attribute allies for 1 turn (cannot stack).",
+      "When a Justice Bind card of the assigned Combatant is stacked, +8% Critical Chance to Justice Attribute allies for 1 turn (cannot stack).",
+      "When a Justice Bind card of the assigned Combatant is stacked, +9% Critical Chance to Justice Attribute allies for 1 turn (cannot stack).",
+      "When a Justice Bind card of the assigned Combatant is stacked, +11% Critical Chance to Justice Attribute allies for 1 turn (cannot stack).",
+      "When a Justice Bind card of the assigned Combatant is stacked, +12% Critical Chance to Justice Attribute allies for 1 turn (cannot stack)."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/vivian.webp"
+  },
+  {
+   "name": "Westmacott",
+   "class": "Striker",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 155,
+    "def": 5,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Gleaming Deduction",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 16%.\nWhen an Attack Card of the assigned Combatant is Drawn through that Combatant's ability, +25% Damage Amount to that card for 1 turn.",
+      "Increase the assigned Combatant's Attack by 18%.\nWhen an Attack Card of the assigned Combatant is Drawn through that Combatant's ability, +32% Damage Amount to that card for 1 turn.",
+      "Increase the assigned Combatant's Attack by 20%.\nWhen an Attack Card of the assigned Combatant is Drawn through that Combatant's ability, +38% Damage Amount to that card for 1 turn.",
+      "Increase the assigned Combatant's Attack by 22%.\nWhen an Attack Card of the assigned Combatant is Drawn through that Combatant's ability, +44% Damage Amount to that card for 1 turn.",
+      "Increase the assigned Combatant's Attack by 24%.\nWhen an Attack Card of the assigned Combatant is Drawn through that Combatant's ability, +50% Damage Amount to that card for 1 turn."
+     ],
+     [
+      "Increase Damage Amount of the assigned Combatant's cards that have Inspiration by 20%.",
+      "Increase Damage Amount of the assigned Combatant's cards that have Inspiration by 25%.",
+      "Increase Damage Amount of the assigned Combatant's cards that have Inspiration by 30%.",
+      "Increase Damage Amount of the assigned Combatant's cards that have Inspiration by 35%.",
+      "Increase Damage Amount of the assigned Combatant's cards that have Inspiration by 40%."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/westmacott.webp"
+  },
+  {
+   "name": "Wilhelmina",
+   "class": "Vanguard",
+   "rarity": "SR",
+   "stats": {
+    "atk": 5,
+    "def": 40,
+    "hp": 95
+   },
+   "passive": {
+    "name": "Battle Command",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 12%.",
+      "Increase the assigned Combatant's Defense by 15%.",
+      "Increase the assigned Combatant's Defense by 18%.",
+      "Increase the assigned Combatant's Defense by 21%.",
+      "Increase the assigned Combatant's Defense by 24%."
+     ],
+     [
+      "+10% Defense-Based Damage Amount to the assigned Combatant's Attack Cards against targets in a Vulnerable state.",
+      "+13% Defense-Based Damage Amount to the assigned Combatant's Attack Cards against targets in a Vulnerable state.",
+      "+15% Defense-Based Damage Amount to the assigned Combatant's Attack Cards against targets in a Vulnerable state.",
+      "+18% Defense-Based Damage Amount to the assigned Combatant's Attack Cards against targets in a Vulnerable state.",
+      "+20% Defense-Based Damage Amount to the assigned Combatant's Attack Cards against targets in a Vulnerable state."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "12%",
+      "15%",
+      "18%",
+      "21%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/wilhelmina.webp"
+  },
+  {
+   "name": "Yuri",
+   "class": "Hunter",
+   "rarity": "R",
+   "stats": {
+    "atk": 89,
+    "def": 5,
+    "hp": 85
+   },
+   "passive": {
+    "name": "Cantrip",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.",
+      "Increase the assigned Combatant's Attack by 10%.",
+      "Increase the assigned Combatant's Attack by 12%.",
+      "Increase the assigned Combatant's Attack by 14%.",
+      "Increase the assigned Combatant's Attack by 16%."
+     ],
+     [
+      "Upon the first shuffle, the assigned combatant's damage dealt is increased by 8%.",
+      "Upon the first shuffle, the assigned combatant's damage dealt is increased by 10%.",
+      "Upon the first shuffle, the assigned combatant's damage dealt is increased by 12%.",
+      "Upon the first shuffle, the assigned combatant's damage dealt is increased by 14%.",
+      "Upon the first shuffle, the assigned combatant's damage dealt is increased by 16%."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/yuri.webp"
+  },
+  {
+   "name": "Yvonne",
+   "class": "Controller",
+   "rarity": "R",
+   "stats": {
+    "atk": 5,
+    "def": 36,
+    "hp": 85
+   },
+   "passive": {
+    "name": "Bless",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 8%.",
+      "Increase the assigned Combatant's Defense by 10%.",
+      "Increase the assigned Combatant's Defense by 12%.",
+      "Increase the assigned Combatant's Defense by 14%.",
+      "Increase the assigned Combatant's Defense by 16%."
+     ],
+     [
+      "When the assigned Combatant does not activate an Attack Card by the end of the turn, Heal 30% to recover Health at the start of the next turn.",
+      "When the assigned Combatant does not activate an Attack Card by the end of the turn, Heal 38% to recover Health at the start of the next turn.",
+      "When the assigned Combatant does not activate an Attack Card by the end of the turn, Heal 45% to recover Health at the start of the next turn.",
+      "When the assigned Combatant does not activate an Attack Card by the end of the turn, Heal 53% to recover Health at the start of the next turn.",
+      "When the assigned Combatant does not activate an Attack Card by the end of the turn, Heal 60% to recover Health at the start of the next turn."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/yvonne.webp"
+  },
+  {
+   "name": "Zatera",
+   "class": "Psionic",
+   "rarity": "R",
+   "stats": {
+    "atk": 89,
+    "def": 5,
+    "hp": 85
+   },
+   "passive": {
+    "name": "Fortune Telling",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Attack by 8%.",
+      "Increase the assigned Combatant's Attack by 10%.",
+      "Increase the assigned Combatant's Attack by 12%.",
+      "Increase the assigned Combatant's Attack by 14%.",
+      "Increase the assigned Combatant's Attack by 16%."
+     ],
+     [
+      "If below 30% Health at the end of battle, recover 4% Health.",
+      "If below 30% Health at the end of battle, recover 5% Health.",
+      "If below 30% Health at the end of battle, recover 6% Health.",
+      "If below 30% Health at the end of battle, recover 7% Health.",
+      "If below 30% Health at the end of battle, recover 8% Health."
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "values": [
+      "8%",
+      "10%",
+      "12%",
+      "14%",
+      "16%"
+     ]
+    }
+   ],
+   "unread": 1,
+   "image": "partners/zatera.webp"
+  },
+  {
+   "name": "Zeta",
+   "class": "Vanguard",
+   "rarity": "SSR",
+   "stats": {
+    "atk": 5,
+    "def": 61,
+    "hp": 144
+   },
+   "passive": {
+    "name": "Deadly Poison",
+    "parts": [
+     [
+      "Increase the assigned Combatant's Defense by 16%.\nIncrease Defense-Based Damage Amount of the assigned Combatant's Instinct Cards by 15%.",
+      "Increase the assigned Combatant's Defense by 18%.\nIncrease Defense-Based Damage Amount of the assigned Combatant's Instinct Cards by 19%.",
+      "Increase the assigned Combatant's Defense by 20%.\nIncrease Defense-Based Damage Amount of the assigned Combatant's Instinct Cards by 23%.",
+      "Increase the assigned Combatant's Defense by 22%.\nIncrease Defense-Based Damage Amount of the assigned Combatant's Instinct Cards by 27%.",
+      "Increase the assigned Combatant's Defense by 24%.\nIncrease Defense-Based Damage Amount of the assigned Combatant's Instinct Cards by 30%."
+     ],
+     [
+      "+25% Defense-Based Damage and Shield Gain Amounts to the assigned Combatant's Celestial cards",
+      "+32% Defense-Based Damage and Shield Gain Amounts to the assigned Combatant's Celestial cards",
+      "+38% Defense-Based Damage and Shield Gain Amounts to the assigned Combatant's Celestial cards",
+      "+44% Defense-Based Damage and Shield Gain Amounts to the assigned Combatant's Celestial cards",
+      "+50% Defense-Based Damage and Shield Gain Amounts to the assigned Combatant's Celestial cards"
+     ]
+    ]
+   },
+   "auto": [
+    {
+     "id": "def",
+     "name": "Defense",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 2,
+   "image": "partners/zeta.webp"
+  }
+ ]
+}

@@ -311,8 +311,12 @@ A card's buffs count while it's in the deck, on by default, with a switch per bu
 ## Partners and memory fragment sets
 
 - **Class-limited effects (User):** any partner goes with any character, but class-limited effects only work when the classes match. Base stats and the Ego skill always apply.
-- **Marianne (User):** Striker; 144 HP, 5 DEF, 155 ATK. Class-limited: +16% Attack, +5% Weakness DMG, "15% increased damage to Ravaged enemies" (multiplicative under the "+" rule: **Unconfirmed**),
-  and Basic Attack cards always count as Weakness Attacks.
+  Which parts of a passive are class-limited is **Unconfirmed**: the calculator limits both parts (owner, 2026-12-02; in-game test `partner-class-parts`).
+- **Partner passive level (owner, 2026-12-02):** picked per build, 1-5 (old saves: 1); each effect's value is the one the game's text gives at that level.
+- **Imported plain lines:** "Increase the assigned Combatant's Attack / Defense by N%." is ATK% / DEF% (joins Final ATK / DEF); "... Damage Amount
+  by N%." has no "+", so it's multiplicative (owner's rule). Other lines are read by hand, in batches with the owner; until then they're shown as not counted.
+- **Marianne (User):** Striker; 144 HP, 5 DEF, 155 ATK. Class-limited: Attack 16-24%, Weakness DMG +5-25%, "Damage Amount ... to targets in a Ravage state by 15-30%"
+  (multiplicative under the "+" rule: **Unconfirmed**), and Basic cards always count as Weakness Attacks.
 - **Sets (User):** 6 slots; a set is either 2-piece or 4-piece, never both bonuses, so three 2-piece sets or one 4-piece and one 2-piece. A set picked twice counts once. Texts from Prydwen.
 - Triggered set buffs default to on at max stacks; conditional ones the calculator can't check stay on. Switch them per build (User).
 - Prelude to a Hero ("+15% ... max 15%, max 2 stacks") and Sanguine Thorn ("+25% ... max 25%, max 2 stacks") give 15% / 25% in total: the "stacks" are turns of duration (User).

@@ -468,6 +468,14 @@ export const CHECKS: InGameCheck[] = [
     record: ['Both non-crit numbers', 'The buff', 'Attack in battle'],
   },
   {
+    id: 'partner-class-parts',
+    question: 'A partner\'s passive has two parts. Which of them only work when the partner\'s class matches the character\'s? The calculator turns both off on a mismatch.',
+    closes: 'docs/FORMULA.md, Partners; src/data/partners.ts: autoEffect',
+    setup: 'A partner whose first part raises Attack (Marianne), on a character of her class (Striker) and then on one of another class.',
+    steps: ['Read the Attack in battle with the partner on each character, and without a partner if possible.', 'Hit a target with a Basic card on each, to see if the second part (Weakness) still works.'],
+    record: ['Attack on the stats screen and in battle, each character', 'Whether each part shows or works on the mismatched character'],
+  },
+  {
     id: 'marianne-ravaged',
     question: "Is Marianne's \"15% increased damage to Ravaged enemies\" multiplicative (no \"+\") or additive?",
     closes: 'src/data/partners/marianne.ts',

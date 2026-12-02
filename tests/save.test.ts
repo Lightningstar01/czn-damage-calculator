@@ -5,7 +5,7 @@ import { duplicateBuild, newBoost, newBuff, newCharacterSave } from '../src/stor
 describe('duplicate build', () => {
   it('works inside an immer update (as the Setup tab calls it) and copies the team and attack list', () => {
     const cs = newCharacterSave()
-    cs.builds[0].team = [{ character: 'Helper', egoLevel: 2, partner: '', fragments: ['', '', ''], cards: ['h-1'] }]
+    cs.builds[0].team = [{ character: 'Helper', egoLevel: 2, partner: '', partnerLevel: 1, fragments: ['', '', ''], cards: ['h-1'] }]
     cs.builds[0].rotation = [{ cardId: 'x', vulnerable: true, stacks: { Ember: 2 } }]
     cs.builds[0].boosts = [{ ...newBoost(), source: 'Ring', stat: 'ATK%', value: '12%' }]
     cs.builds[0].buffs = [{ ...newBuff(), value: '+25%' }]
