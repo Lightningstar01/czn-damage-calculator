@@ -313,8 +313,12 @@ A card's buffs count while it's in the deck, on by default, with a switch per bu
 - **Class-limited effects (User):** any partner goes with any character, but class-limited effects only work when the classes match. Base stats and the Ego skill always apply.
   Which parts of a passive are class-limited is **Unconfirmed**: the calculator limits both parts (owner, 2026-12-02; in-game test `partner-class-parts`).
 - **Partner passive level (owner, 2026-12-02):** picked per build, 1-5 (old saves: 1); each effect's value is the one the game's text gives at that level.
-- **Imported plain lines:** "Increase the assigned Combatant's Attack / Defense by N%." is ATK% / DEF% (joins Final ATK / DEF); "... Damage Amount
-  by N%." has no "+", so it's multiplicative (owner's rule). Other lines are read by hand, in batches with the owner; until then they're shown as not counted.
+- **Imported lines (owner, 2026-12-02):** "Increase the assigned Combatant's Attack / Defense by N%." is ATK% / DEF% (joins Final ATK / DEF); "... Damage Amount
+  by N%." has no "+", so it's multiplicative (owner's rule). Lines aimed at a group of the assigned Combatant's cards ("+10% Damage Amount to 1-Cost or lower
+  Attack Cards of the assigned Combatant.") or at Ravaged / Vulnerable targets are read the same way: "+" Additive, else Multiplicative; "Defense-Based
+  Damage Amount" only reaches Defense-based cards. "Base 2-Cost or higher" (Asteria) is read as the card's Cost in the build (its Ego / Potential
+  version): **Unconfirmed**, in-game test `partner-base-cost`. A line that doesn't say whose cards (Tina's "Order Attribute Extra Attacks") and every
+  line with a condition are read by hand; until then they're shown as not counted.
 - **Marianne (User):** Striker; 144 HP, 5 DEF, 155 ATK. Class-limited: Attack 16-24%, Weakness DMG +5-25%, "Damage Amount ... to targets in a Ravage state by 15-30%"
   (multiplicative under the "+" rule: **Unconfirmed**), and Basic cards always count as Weakness Attacks.
 - **Sets (User):** 6 slots; a set is either 2-piece or 4-piece, never both bonuses, so three 2-piece sets or one 4-piece and one 2-piece. A set picked twice counts once. Texts from Prydwen.

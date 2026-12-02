@@ -32,6 +32,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -39,9 +40,21 @@
       "14%",
       "16%"
      ]
+    },
+    {
+     "id": "dmg-bullet-cards",
+     "name": "Damage Amount of Bullet cards",
+     "appliesTo": "Bullet",
+     "values": [
+      "10%",
+      "13%",
+      "15%",
+      "18%",
+      "20%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/akad.webp"
   },
   {
@@ -76,6 +89,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "16%",
       "18%",
@@ -120,6 +134,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "12%",
       "15%",
@@ -164,6 +179,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "12%",
       "14%",
@@ -175,6 +191,7 @@
     {
      "id": "dmg",
      "name": "Damage Amount",
+     "appliesTo": "ALL",
      "values": [
       "12%",
       "14%",
@@ -219,6 +236,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -295,6 +313,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -302,9 +321,33 @@
       "22%",
       "24%"
      ]
+    },
+    {
+     "id": "dmg-base-2-cost-or-higher-attack-cards",
+     "name": "Damage Amount of base 2-Cost or higher Attack Cards",
+     "appliesTo": "Attack & 2+ cost",
+     "values": [
+      "+30%",
+      "+38%",
+      "+45%",
+      "+53%",
+      "+60%"
+     ]
+    },
+    {
+     "id": "dmg-pulverize-cards",
+     "name": "Damage Amount of Pulverize cards",
+     "appliesTo": "Pulverize",
+     "values": [
+      "20%",
+      "25%",
+      "30%",
+      "35%",
+      "40%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 0,
    "image": "partners/asteria.webp"
   },
   {
@@ -339,6 +382,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "18%",
       "21%",
@@ -383,6 +427,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -427,6 +472,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -471,6 +517,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "16%",
       "18%",
@@ -515,6 +562,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -522,9 +570,21 @@
       "14%",
       "16%"
      ]
+    },
+    {
+     "id": "dmg-extra-attacks",
+     "name": "Damage Amount of Extra Attacks",
+     "appliesTo": "Extra Attack",
+     "values": [
+      "10%",
+      "13%",
+      "15%",
+      "18%",
+      "20%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/daisy.webp"
   },
   {
@@ -559,6 +619,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -603,6 +664,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "12%",
       "14%",
@@ -647,6 +709,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -654,9 +717,21 @@
       "14%",
       "16%"
      ]
+    },
+    {
+     "id": "dmg-attack-cards",
+     "name": "Damage Amount of Attack Cards",
+     "appliesTo": "Attack",
+     "values": [
+      "10%",
+      "13%",
+      "15%",
+      "18%",
+      "20%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/eloise.webp"
   },
   {
@@ -691,6 +766,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -735,6 +811,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "16%",
       "18%",
@@ -775,8 +852,21 @@
      ]
     ]
    },
-   "auto": [],
-   "unread": 4,
+   "auto": [
+    {
+     "id": "atk",
+     "name": "Attack",
+     "stat": "ATK%",
+     "values": [
+      "16%",
+      "18%",
+      "20%",
+      "22%",
+      "24%"
+     ]
+    }
+   ],
+   "unread": 3,
    "image": "partners/eunie.webp"
   },
   {
@@ -811,6 +901,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "16%",
       "18%",
@@ -818,9 +909,21 @@
       "22%",
       "24%"
      ]
+    },
+    {
+     "id": "def-dmg-instinct-cards",
+     "name": "Defense-Based Damage Amount of Instinct Cards",
+     "appliesTo": "Defense-Based & Instinct",
+     "values": [
+      "+20%",
+      "+25%",
+      "+30%",
+      "+35%",
+      "+40%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/gaya.webp"
   },
   {
@@ -855,6 +958,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -899,6 +1003,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -943,6 +1048,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -950,9 +1056,22 @@
       "22%",
       "24%"
      ]
+    },
+    {
+     "id": "crit-1-cost-or-lower-attack-cards",
+     "name": "Critical Chance of 1-Cost or lower Attack Cards",
+     "appliesTo": "Attack & 0-cost/1-cost",
+     "type": "Crit Chance",
+     "values": [
+      "+9%",
+      "+12%",
+      "+14%",
+      "+16%",
+      "+18%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/janet.webp"
   },
   {
@@ -987,6 +1106,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1031,6 +1151,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1075,6 +1196,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -1082,9 +1204,21 @@
       "14%",
       "16%"
      ]
+    },
+    {
+     "id": "dmg-1-cost-or-lower-attack-cards",
+     "name": "Damage Amount of 1-Cost or lower Attack Cards",
+     "appliesTo": "Attack & 0-cost/1-cost",
+     "values": [
+      "+10%",
+      "+13%",
+      "+15%",
+      "+18%",
+      "+20%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/lillian.webp"
   },
   {
@@ -1119,6 +1253,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1126,9 +1261,22 @@
       "22%",
       "24%"
      ]
+    },
+    {
+     "id": "ravaged",
+     "name": "Damage Amount to targets in a Ravage state",
+     "appliesTo": "ALL",
+     "condition": "Ravaged only",
+     "values": [
+      "15%",
+      "19%",
+      "23%",
+      "27%",
+      "30%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/marianne.webp"
   },
   {
@@ -1163,6 +1311,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1207,6 +1356,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -1251,6 +1401,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "16%",
       "18%",
@@ -1258,9 +1409,21 @@
       "22%",
       "24%"
      ]
+    },
+    {
+     "id": "dmg-retain-cards",
+     "name": "Damage Amount of Retain cards",
+     "appliesTo": "Retain",
+     "values": [
+      "15%",
+      "19%",
+      "23%",
+      "27%",
+      "30%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/noel.webp"
   },
   {
@@ -1295,6 +1458,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "12%",
       "14%",
@@ -1339,6 +1503,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1346,9 +1511,22 @@
       "22%",
       "24%"
      ]
+    },
+    {
+     "id": "dmg-attack-cards-ravaged",
+     "name": "Damage Amount of Attack Cards against targets in a Ravage state",
+     "appliesTo": "Attack",
+     "condition": "Ravaged only",
+     "values": [
+      "20%",
+      "25%",
+      "30%",
+      "35%",
+      "40%"
+     ]
     }
    ],
-   "unread": 3,
+   "unread": 2,
    "image": "partners/peko.webp"
   },
   {
@@ -1383,6 +1561,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "12%",
       "14%",
@@ -1394,6 +1573,7 @@
     {
      "id": "dmg",
      "name": "Damage Amount",
+     "appliesTo": "ALL",
      "values": [
       "12%",
       "14%",
@@ -1401,9 +1581,22 @@
       "18%",
       "20%"
      ]
+    },
+    {
+     "id": "ravaged",
+     "name": "Damage Amount to targets in a Ravage state",
+     "appliesTo": "ALL",
+     "condition": "Ravaged only",
+     "values": [
+      "+25%",
+      "+32%",
+      "+38%",
+      "+44%",
+      "+50%"
+     ]
     }
    ],
-   "unread": 1,
+   "unread": 0,
    "image": "partners/priscilla.webp"
   },
   {
@@ -1502,6 +1695,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -1509,9 +1703,21 @@
       "14%",
       "16%"
      ]
+    },
+    {
+     "id": "dmg-2-cost-or-higher-attack-cards",
+     "name": "Damage Amount of 2-Cost or higher Attack Cards",
+     "appliesTo": "Attack & 2+ cost",
+     "values": [
+      "+10%",
+      "+13%",
+      "+15%",
+      "+18%",
+      "+20%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/ritochka.webp"
   },
   {
@@ -1546,6 +1752,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -1553,9 +1760,21 @@
       "14%",
       "16%"
      ]
+    },
+    {
+     "id": "dmg-extra-attacks",
+     "name": "Damage Amount of Extra Attacks",
+     "appliesTo": "Extra Attack",
+     "values": [
+      "10%",
+      "13%",
+      "15%",
+      "18%",
+      "20%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/rosaria.webp"
   },
   {
@@ -1590,6 +1809,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1634,6 +1854,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1678,6 +1899,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "12%",
       "14%",
@@ -1685,9 +1907,22 @@
       "18%",
       "20%"
      ]
+    },
+    {
+     "id": "crit-attack-cards",
+     "name": "Critical Chance of Attack Cards",
+     "appliesTo": "Attack",
+     "type": "Crit Chance",
+     "values": [
+      "+8%",
+      "+10%",
+      "+12%",
+      "+14%",
+      "+16%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/serithea.webp"
   },
   {
@@ -1722,6 +1957,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1766,6 +2002,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "12%",
       "14%",
@@ -1773,9 +2010,21 @@
       "18%",
       "20%"
      ]
+    },
+    {
+     "id": "dmg-extra-attacks",
+     "name": "Damage Amount of Extra Attacks",
+     "appliesTo": "Extra Attack",
+     "values": [
+      "+20%",
+      "+25%",
+      "+30%",
+      "+35%",
+      "+40%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 1,
    "image": "partners/solia.webp"
   },
   {
@@ -1810,6 +2059,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1854,6 +2104,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1898,6 +2149,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "16%",
       "18%",
@@ -1942,6 +2194,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -1986,6 +2239,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "16%",
       "18%",
@@ -2030,6 +2284,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "16%",
       "18%",
@@ -2074,6 +2329,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "12%",
       "15%",
@@ -2081,9 +2337,22 @@
       "21%",
       "24%"
      ]
+    },
+    {
+     "id": "def-dmg-attack-cards-vulnerable",
+     "name": "Defense-Based Damage Amount of Attack Cards against targets in a Vulnerable state",
+     "appliesTo": "Defense-Based & Attack",
+     "vsVulnerable": true,
+     "values": [
+      "+10%",
+      "+13%",
+      "+15%",
+      "+18%",
+      "+20%"
+     ]
     }
    ],
-   "unread": 1,
+   "unread": 0,
    "image": "partners/wilhelmina.webp"
   },
   {
@@ -2118,6 +2387,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -2162,6 +2432,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "8%",
       "10%",
@@ -2206,6 +2477,7 @@
     {
      "id": "atk",
      "name": "Attack",
+     "stat": "ATK%",
      "values": [
       "8%",
       "10%",
@@ -2250,6 +2522,7 @@
     {
      "id": "def",
      "name": "Defense",
+     "stat": "DEF%",
      "values": [
       "16%",
       "18%",
@@ -2257,9 +2530,33 @@
       "22%",
       "24%"
      ]
+    },
+    {
+     "id": "def-dmg-instinct-cards",
+     "name": "Defense-Based Damage Amount of Instinct Cards",
+     "appliesTo": "Defense-Based & Instinct",
+     "values": [
+      "15%",
+      "19%",
+      "23%",
+      "27%",
+      "30%"
+     ]
+    },
+    {
+     "id": "def-dmg-celestial-cards",
+     "name": "Defense-Based Damage Amount of Celestial cards",
+     "appliesTo": "Defense-Based & Celestial",
+     "values": [
+      "+25%",
+      "+32%",
+      "+38%",
+      "+44%",
+      "+50%"
+     ]
     }
    ],
-   "unread": 2,
+   "unread": 0,
    "image": "partners/zeta.webp"
   }
  ]

@@ -476,6 +476,14 @@ export const CHECKS: InGameCheck[] = [
     record: ['Attack on the stats screen and in battle, each character', 'Whether each part shows or works on the mismatched character'],
   },
   {
+    id: 'partner-base-cost',
+    question: 'Asteria: "+30% Damage Amount to base 2-Cost or higher Attack Cards". Does "base" mean the cost printed on the card as upgraded (an Ego or Potential that changes the cost counts), as the calculator has it, or the card\'s first cost before any of those?',
+    closes: 'docs/FORMULA.md, Partners; scripts/import_partners.py: TARGETS',
+    setup: 'Asteria on a character with an Attack card whose cost an Ego level or Potential changes across 2 (1 to 2, or 2 to 1).',
+    steps: ['Read that card\'s % on a target with Asteria, at the changed cost.', 'The same with another partner.'],
+    record: ['Both card %s', 'The card\'s cost before and after the change'],
+  },
+  {
     id: 'marianne-ravaged',
     question: "Is Marianne's \"15% increased damage to Ravaged enemies\" multiplicative (no \"+\") or additive?",
     closes: 'src/data/partners/marianne.ts',

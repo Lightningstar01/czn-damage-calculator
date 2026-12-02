@@ -21,9 +21,12 @@ Run them after a game update and review the git diff. Commands are in CLAUDE.md.
 - `scripts/import_partners.py --from <partner data file>` re-imports every released partner (name, class, rarity, the base HP / DEF / ATK
   at max level and ascension, the passive's name and both parts' wording at passive levels 1-5) from the owner's partner data file, kept
   outside the repo -> src/data/partners.json (generated, never edit by hand), and each partner's 120x120 icon from the `partner-icons/`
-  folder next to that file -> public/partners/<slug>.webp (owner, 2026-12-02). A plain stat line, "Increase the assigned Combatant's
-  Attack / Defense / Damage Amount by N%." at all five levels, becomes an effect by itself (`auto`: ids `atk`, `def`, `dmg`; Health, Heal
-  and Shield lines change no damage); every other line is counted in `unread` until it's read by hand. Checks everything before writing
+  folder next to that file -> public/partners/<slug>.webp (owner, 2026-12-02). A line with no condition, read the same way at all five
+  levels, becomes an effect by itself (`auto`, owner 2026-12-02): plain stat lines ("Increase the assigned Combatant's Attack / Defense /
+  Damage Amount by N%.": ids `atk`, `def`, `dmg`; Health, Heal and Shield change no damage) and the sentence patterns in the script's
+  PATTERNS / WHOLE: a buff to a group of the assigned Combatant's cards (TARGETS: Attack Cards, Extra Attacks, Bullet, 1-Cost or lower...),
+  or against Ravaged / Vulnerable targets. Every other line is counted in `unread` until it's read by hand. A new pattern or card group
+  goes in the script, not in a hand file. Checks everything before writing
   (a field that doesn't read, text left unfilled, a missing icon, a name the site had that is gone) and prints CHANGED lines.
 - The original Excel workbook generator was removed (owner, 2026-10-27); it is in git history if ever needed.
 

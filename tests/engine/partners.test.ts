@@ -41,9 +41,33 @@ describe('partners', () => {
     for (const p of both) expect(p.effects.find((e) => e.id === 'dmg')).toMatchObject({ kind: 'Buff', appliesTo: 'ALL', condition: 'Always' })
   })
 
+  it('a line aimed at a group of cards, or at Ravaged / Vulnerable targets, is read too; "+" makes it Additive (owner, 2026-12-02)', () => {
+    const effect = (name: string, id: string) => findPartner(PRESETS, name)!.effects.find((e) => e.id === id)
+    // "Increase Damage Amount of the assigned Combatant's Bullet cards by 10%.": no "+", Multiplicative
+    expect(effect('Akad', 'dmg-bullet-cards')).toMatchObject({ kind: 'Buff', value: '10%', appliesTo: 'Bullet', condition: 'Always', classLimited: true,
+      levels: ['10%', '13%', '15%', '18%', '20%'] })
+    // "+10% Damage Amount to 1-Cost or lower Attack Cards of the assigned Combatant."
+    expect(effect('Lillian', 'dmg-1-cost-or-lower-attack-cards')).toMatchObject({ value: '+10%', appliesTo: 'Attack & 0-cost/1-cost' })
+    expect(effect('Janet', 'crit-1-cost-or-lower-attack-cards')).toMatchObject({ type: 'Crit Chance', value: '+9%' })
+    expect(effect('Peko', 'dmg-attack-cards-ravaged')).toMatchObject({ value: '20%', appliesTo: 'Attack', condition: 'Ravaged only' })
+    expect(effect('Wilhelmina', 'def-dmg-attack-cards-vulnerable')).toMatchObject({ value: '+10%', appliesTo: 'Defense-Based & Attack', vsVulnerable: true })
+    expect(effect('Eunie', 'atk')).toMatchObject({ kind: 'Stat', stat: 'ATK%', value: '16%' }) // "Increase Attack of the assigned Combatant by 16%."
+    // Whose Extra Attacks isn't said: left for reading by hand
+    expect(findPartner(PRESETS, 'Tina')!.effects.map((e) => e.id)).toEqual(['atk'])
+  })
+
+  it('an imported line the site cannot take is refused', () => {
+    const imp = (auto: ImportedPartner['auto']): ImportedPartner => ({ name: 'Test', class: 'Striker', rarity: 'SR', stats: { atk: 1, def: 2, hp: 3 },
+      passive: { name: 'X', parts: [['a'], ['b']] }, auto, unread: 0 })
+    const values = ['1%', '2%', '3%', '4%', '5%']
+    expect(checkPartners([imp([{ id: 'hp', name: 'Health', stat: 'HP%', values }])], {})).toHaveLength(1)
+    expect(checkPartners([imp([{ id: 'x', name: 'X', appliesTo: 'Attack', type: 'Card %', values }])], {})).toHaveLength(1)
+    expect(checkPartners([imp([{ id: 'x', name: 'X', appliesTo: 'Attack', type: 'Crit Chance', values }])], {})).toEqual([])
+  })
+
   it('our reading replaces the plain line with the same id', () => {
     const imp: ImportedPartner = { name: 'Test', class: 'Striker', rarity: 'SR', stats: { atk: 1, def: 2, hp: 3 },
-      passive: { name: 'X', parts: [['a'], ['b']] }, auto: [{ id: 'atk', name: 'Attack', values: ['10%', '11%', '12%', '13%', '14%'] }], unread: 1 }
+      passive: { name: 'X', parts: [['a'], ['b']] }, auto: [{ id: 'atk', name: 'Attack', stat: 'ATK%', values: ['10%', '11%', '12%', '13%', '14%'] }], unread: 1 }
     const add: PartnerAdditions = { effects: [{ kind: 'Stat', id: 'atk', name: 'Mine', category: 'Partner', stat: 'ATK%', value: '10%' }] }
     const [p] = mergePartners([imp], { test: add })
     expect(p.effects.map((e) => e.name)).toEqual(['Mine'])

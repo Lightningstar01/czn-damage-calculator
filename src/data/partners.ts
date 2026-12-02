@@ -1,8 +1,9 @@
 // Partners: the imported ones (scripts/import_partners.py -> partners.json, generated: never edit by hand) merged with our reading of
-// each passive (partners/<slug>.ts, keyed by the partner's name). The importer reads the plain stat lines ("Increase the assigned
-// Combatant's Attack by 16%."); every other line waits for a reading by hand, and until then the partner shows it as not counted.
+// each passive (partners/<slug>.ts, keyed by the partner's name). The importer reads the lines with no condition ("Increase the assigned
+// Combatant's Attack by 16%.", "+10% Damage Amount to 1-Cost or lower Attack Cards of the assigned Combatant."); every other line waits
+// for a reading by hand, and until then the partner shows it as not counted.
 import imported from './partners.json'
-import { CLASSES, PARTNER_LEVELS, type CharClass, type Effect, type PartnerAdditions, type PartnerPreset } from '../engine/types'
+import { CLASSES, PARTNER_LEVELS, type CharClass, type Condition, type Effect,type PartnerAdditions, type PartnerPreset } from '../engine/types'
 
 /** A partner as the import has it (partners.json). */
 export interface ImportedPartner {
@@ -12,8 +13,9 @@ export interface ImportedPartner {
   stats: { atk: number; def: number; hp: number }
   passive: { name: string; parts: string[][] }
   image?: string
-  /** The plain stat lines the importer read, with their value at each passive level: 'atk' (Attack), 'def' (Defense), 'dmg' (Damage Amount). */
-  auto: { id: string; name: string; values: string[] }[]
+  /** The lines the importer read, with their value at each passive level ('+' = Additive): a stat (`stat`), or a buff (`appliesTo`,
+   * with `type`, `condition` and `vsVulnerable` when the line says so). */
+  auto: AutoLine[]
   /** How many lines of the passive the importer didn't read: they need a reading by hand. */
   unread: number
 }
@@ -24,14 +26,31 @@ export const partnerSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-
 
 const NOT_READ = 'the rest of its passive (not read yet)'
 
-/** A plain stat line as an effect. Class-limited, like every partner effect, until the in-game test partner-class-parts says which part is. */
-function autoEffect(a: ImportedPartner['auto'][number]): Effect | undefined {
+export interface AutoLine {
+  id: string
+  name: string
+  values: string[]
+  stat?: string
+  appliesTo?: string
+  type?: string
+  condition?: string
+  vsVulnerable?: boolean
+}
+
+const AUTO_STATS: readonly string[] = ['ATK%', 'DEF%']
+const AUTO_TYPES: readonly string[] = ['Crit Chance']
+const AUTO_CONDITIONS: readonly string[] = ['Always', 'Ravaged only']
+
+/** A line the importer read, as an effect: undefined if it's one the site doesn't take (checkPartners says so). Class-limited, like
+ * every partner effect, until the in-game test partner-class-parts says which part is. */
+function autoEffect(a: AutoLine): Effect | undefined {
   const base = { id: a.id, name: a.name, category: 'Partner', value: a.values[0], levels: a.values, classLimited: true }
-  if (a.id === 'atk') return { kind: 'Stat', ...base, stat: 'ATK%' }
-  if (a.id === 'def') return { kind: 'Stat', ...base, stat: 'DEF%' }
-  // "Increase the assigned Combatant's ... Damage Amount by N%": no '+', so multiplicative (owner's rule), on every hit
-  if (a.id === 'dmg') return { kind: 'Buff', ...base, appliesTo: 'ALL', hitScope: 'All hits', condition: 'Always' }
-  return undefined
+  if (a.stat) return AUTO_STATS.includes(a.stat) && !a.appliesTo ? { kind: 'Stat', ...base, stat: a.stat as 'ATK%' | 'DEF%' } : undefined
+  if (!a.appliesTo || (a.type && !AUTO_TYPES.includes(a.type)) || (a.condition && !AUTO_CONDITIONS.includes(a.condition))) return undefined
+  return {
+    kind: 'Buff', ...base, appliesTo: a.appliesTo, hitScope: 'All hits', condition: (a.condition ?? 'Always') as Condition,
+    ...(a.type ? { type: a.type as 'Crit Chance' } : {}), ...(a.vsVulnerable ? { vsVulnerable: true } : {}),
+  }
 }
 
 export function mergePartners(list: ImportedPartner[], additions: Record<string, PartnerAdditions | undefined>): PartnerPreset[] {

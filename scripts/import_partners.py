@@ -10,10 +10,12 @@ rarity, the Attack, Defense and Health it adds to the stats screen (level 60, ev
 parts, each at the five passive levels, as the game words them. A partner is keyed by its name on the site (saved builds and
 switches use it), so a name the site had that is gone stops the import.
 
-Plain stat lines become effects here (owner, 2026-12-02): a line of a part that reads "Increase the assigned Combatant's <stats>
-by N%." at every level, where each stat is Attack, Defense, Health, Damage Amount, Heal Amount or Shield Gain Amount. Attack,
-Defense and Damage Amount are written to `auto` with their five values (src/data/partners.ts makes the effects); the others change
-no damage. Every other line is counted in `unread`: it needs reading by hand (src/data/partners/<slug>.ts).
+Lines with no condition become effects here (owner, 2026-12-02), when a line reads the same way at all five levels: plain stat
+lines ("Increase the assigned Combatant's <stats> by N%.", each stat Attack, Defense, Health, Damage Amount, Heal Amount or Shield
+Gain Amount; only Attack, Defense and Damage Amount change damage), and the lines in PATTERNS / WHOLE below: a buff to a group of the
+assigned Combatant's cards, or against Ravaged / Vulnerable targets (the site checks those per play). They are written to `auto` with
+their five values (src/data/partners.ts makes the effects). Every other line is counted in `unread`: it needs reading by hand
+(src/data/partners/<slug>.ts).
 
 Each partner's icon is read from the partner-icons folder next to the data file (<slug>.webp, 120x120) and copied into
 public/partners/. Everything is read and checked before anything is written.
@@ -31,10 +33,52 @@ ICONS = ROOT / "public" / "partners"
 CLASSES = ("Striker", "Psionic", "Hunter", "Controller", "Ranger", "Vanguard")
 RARITIES = ("R", "SR", "SSR")
 LEVELS = 5
-PLAIN = re.compile(r"Increase the assigned Combatant's (.+) by (\d+(?:\.\d+)?)%\.?")
-# What a plain line's stat does: an effect id and kind, or None (changes no damage)
-COUNTED = {"Attack": ("atk", "Attack"), "Defense": ("def", "Defense"), "Damage Amount": ("dmg", "Damage Amount")}
+NUM = r"\d+(?:\.\d+)?"
+PLAIN = re.compile(rf"Increase the assigned Combatant's (.+) by ({NUM})%\.?")
+# What a plain line's stat does: the effect, or None (changes no damage). "Damage Amount" has no '+': Multiplicative (owner's rule).
+COUNTED = {"Attack": {"id": "atk", "name": "Attack", "stat": "ATK%"}, "Defense": {"id": "def", "name": "Defense", "stat": "DEF%"},
+           "Damage Amount": {"id": "dmg", "name": "Damage Amount", "appliesTo": "ALL"}}
 NO_DAMAGE = {"Health", "Heal Amount", "Shield Gain Amount"}
+
+# Lines aimed at a group of the assigned Combatant's cards (owner, 2026-12-02: "number 1", the lines with no condition the calculator
+# can't check by itself). t is one of TARGETS (the game's words -> the site's "Applies to"); n the value. A pattern's `plus` says the
+# text has "+", so the buff is Additive, else Multiplicative (owner's rule). Lines naming whose cards they are only by "the assigned
+# Combatant" are read; one that doesn't say (Tina's "Order Attribute Extra Attacks") is left for reading by hand.
+TARGETS = {
+    "Attack Cards": "Attack", "Extra Attacks": "Extra Attack", "Bullet cards": "Bullet", "Pulverize cards": "Pulverize",
+    "Retain cards": "Retain", "Celestial cards": "Celestial", "Instinct Cards": "Instinct",
+    "1-Cost or lower Attack Cards": "Attack & 0-cost/1-cost", "2-Cost or higher Attack Cards": "Attack & 2+ cost",
+    # "base" cost: the site has the card's cost in the build (its Ego / Potential version), never a cost changed in battle
+    "base 2-Cost or higher Attack Cards": "Attack & 2+ cost",
+}
+TGT = "(?P<t>" + "|".join(re.escape(t) for t in sorted(TARGETS, key=len, reverse=True)) + ")"
+N = f"(?P<n>{NUM})"
+OWN = "the assigned Combatant"
+PATTERNS = [
+    # (regex with groups t = target and n = value, id prefix, name prefix, plus, extra fields)
+    (rf"Increase Damage Amount of {OWN}'s {TGT} by {N}%\.", "dmg", "Damage Amount", False, {}),
+    (rf"\+{N}% Damage Amount to {TGT} of {OWN}\.", "dmg", "Damage Amount", True, {}),
+    (rf"\+{N}% Damage Amount to {TGT} dealt by {OWN}\.", "dmg", "Damage Amount", True, {}),
+    (rf"Increase Damage, Shield Gain, and Heal Amounts of {OWN}'s {TGT} by {N}%\.", "dmg", "Damage Amount", False, {}),
+    (rf"Increase Defense-Based Damage Amount of {OWN}'s {TGT} by {N}%\.", "def-dmg", "Defense-Based Damage Amount", False, {"def": True}),
+    (rf"\+{N}% Defense-Based Damage Amount to {OWN}'s {TGT}\.", "def-dmg", "Defense-Based Damage Amount", True, {"def": True}),
+    (rf"\+{N}% Defense-Based Damage and Shield Gain Amounts to {OWN}'s {TGT}\.?", "def-dmg", "Defense-Based Damage Amount", True, {"def": True}),
+    (rf"\+{N}% Defense-Based Damage Amount to {OWN}'s {TGT} against targets in a Vulnerable state\.", "def-dmg",
+     "Defense-Based Damage Amount", True, {"def": True, "vsVulnerable": True}),
+    (rf"Increase Damage Amount of {OWN}'s {TGT} by {N}% when used against targets in a Ravage state\.", "dmg",
+     "Damage Amount", False, {"condition": "Ravaged only"}),
+    (rf"\+{N}% Critical Chance to {TGT} of {OWN}\.", "crit", "Critical Chance", True, {"type": "Crit Chance"}),
+    (rf"\+{N}% Critical Chance to {OWN}'s {TGT}\.", "crit", "Critical Chance", True, {"type": "Crit Chance"}),
+]
+PATTERNS = [(re.compile(rx), *rest) for rx, *rest in PATTERNS]
+# Whole lines with no card group. Marianne's id 'ravaged' was read by hand first: the same id keeps saved switches.
+WHOLE = [
+    (re.compile(rf"Increase Damage Amount dealt by {OWN} to targets in a Ravage state by {N}%\."), False,
+     {"id": "ravaged", "name": "Damage Amount to targets in a Ravage state", "appliesTo": "ALL", "condition": "Ravaged only"}),
+    (re.compile(rf"\+{N}% Damage Amount dealt by {OWN} to targets in a Ravage state\."), True,
+     {"id": "ravaged", "name": "Damage Amount to targets in a Ravage state", "appliesTo": "ALL", "condition": "Ravaged only"}),
+    (re.compile(rf"Increase Attack of {OWN} by {N}%\."), False, {"id": "atk", "name": "Attack", "stat": "ATK%"}),
+]
 
 
 def write_atomic(path, data):
@@ -48,33 +92,50 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-def stats_of(line):
-    """The stats a plain line names ("Attack, Health, and Damage Amount"), or None if it isn't a plain line."""
-    m = PLAIN.fullmatch(line.strip())
-    if not m:
-        return None, None
-    names = [s.strip() for s in re.split(r",\s*(?:and\s+)?|\s+and\s+", m.group(1)) if s.strip()]
-    if not names or any(n not in COUNTED and n not in NO_DAMAGE for n in names):
-        return None, None
-    return names, m.group(2)
+def read_line(line):
+    """What a line gives: (effects without their values, its value), or (None, None) if it needs reading by hand. Effects [] = it
+    changes no damage ("Increase the assigned Combatant's Health by 8%.")."""
+    line = line.strip()
+    m = PLAIN.fullmatch(line)
+    if m:
+        names = [s.strip() for s in re.split(r",\s*(?:and\s+)?|\s+and\s+", m.group(1)) if s.strip()]
+        if not names or any(n not in COUNTED and n not in NO_DAMAGE for n in names):
+            return None, None
+        return [dict(COUNTED[n]) for n in names if n in COUNTED], f"{m.group(2)}%"
+    for rx, plus, effect in WHOLE:
+        m = rx.fullmatch(line)
+        if m:
+            return [dict(effect)], f"{'+' if plus else ''}{m['n']}%"
+    for rx, prefix, name, plus, extra in PATTERNS:
+        m = rx.fullmatch(line)
+        if not m:
+            continue
+        t, extra = m["t"], dict(extra)
+        applies = ("Defense-Based & " if extra.pop("def", False) else "") + TARGETS[t]
+        eid, label = f"{prefix}-{slug(t)}", f"{name} of {t}"
+        if extra.get("condition") == "Ravaged only":
+            eid, label = eid + "-ravaged", label + " against targets in a Ravage state"
+        if extra.get("vsVulnerable"):
+            eid, label = eid + "-vulnerable", label + " against targets in a Vulnerable state"
+        return [{"id": eid, "name": label, "appliesTo": applies, **extra}], f"{'+' if plus else ''}{m['n']}%"
+    return None, None
 
 
 def read_part(texts):
-    """(auto effects, unread line count) of one passive part, given its text at levels 1-5."""
+    """(auto effects, unread line count) of one passive part, given its text at levels 1-5. A line is read only when every level reads
+    the same way (the same effects, the same sign)."""
     lines = [t.split("\n") for t in texts]
     if len({len(x) for x in lines}) != 1:
         return [], max(len(x) for x in lines)
     auto, unread = [], 0
     for i in range(len(lines[0])):
-        read = [stats_of(level[i]) for level in lines]
-        names = read[0][0]
-        if names is None or any(r[0] != names for r in read):
+        read = [read_line(level[i]) for level in lines]
+        effects = read[0][0]
+        if effects is None or any(r[0] != effects or r[1].startswith("+") != read[0][1].startswith("+") for r in read):
             unread += 1
             continue
-        for n in names:
-            if n in COUNTED:
-                eid, label = COUNTED[n]
-                auto.append({"id": eid, "name": label, "values": [f"{r[1]}%" for r in read]})
+        for e in effects:
+            auto.append({**e, "values": [r[1] for r in read]})
     return auto, unread
 
 
@@ -184,7 +245,7 @@ def build(source):
     written = write_icons(files)
     write_atomic(OUT, (json.dumps({"partners": partners}, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
     read = sum(1 for p in partners if p["unread"] == 0)
-    print(f"{len(partners)} partners ({read} read in full by the plain-line rule), {written} icons written")
+    print(f"{len(partners)} partners ({read} read in full automatically), {written} icons written")
 
 
 if __name__ == "__main__":

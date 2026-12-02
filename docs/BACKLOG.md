@@ -55,6 +55,8 @@ Open mechanics questions for the owner to test in-game are in [in-game-tests.md]
   "for 1 turn"; how long it lasts is open). Not counted either way: Dice of Discord's Fixed Damage is 60% (was 40%), Incomplete Carapace
   needs 3 or more cards in hand (was 5), Unconfirmed Recovery Ampule also gives 80% Fixed Shield.
 - Cards tab "Other": neutral and seasonal cards later.
-- Partners (2026-12-02): 52 imported. Plain Attack / Defense / Damage Amount lines are counted by themselves; every other passive line (all
-  52 partners have some) is waiting to be read with the owner, in batches, into `src/data/partners/<slug>.ts`. Only Marianne's are read.
+- Partners (2026-12-02): 52 imported. Lines with no condition (plain stats, a group of cards, Ravaged / Vulnerable targets) are counted
+  by themselves: Asteria, Priscilla, Wilhelmina and Zeta in full, Marianne with her hand reading. The other lines (86, with conditions,
+  stacks or triggers) wait for reading into `src/data/partners/<slug>.ts`; the owner hasn't decided how (proposed: Claude drafts them
+  all, the owner checks one table and answers the open questions).
   Open: which passive part is class-limited (in-game test `partner-class-parts`). Unreleased partners are left out (owner).

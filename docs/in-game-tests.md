@@ -2,7 +2,7 @@
 
 Made from `tests/ingame/checks.ts`; change it there, not here, then run `npx vitest run -u tests/ingame`.
 
-77 to run, 6 measured. Send the numbers under **Send** with the game version; they then become tests here and close the question.
+78 to run, 6 measured. Send the numbers under **Send** with the game version; they then become tests here and close the question.
 Use non-crit hits unless the test is about crits, and note anything else that was on.
 
 ## To run
@@ -461,6 +461,20 @@ Closes: docs/FORMULA.md, Weakness, Vulnerable, Ravaged; src/engine/calc.ts: comp
 **Send:** Attack on the stats screen and in battle, each character; Whether each part shows or works on the mismatched character.
 
 Closes: docs/FORMULA.md, Partners; src/data/partners.ts: autoEffect
+
+### partner-base-cost
+
+**Question:** Asteria: "+30% Damage Amount to base 2-Cost or higher Attack Cards". Does "base" mean the cost printed on the card as upgraded (an Ego or Potential that changes the cost counts), as the calculator has it, or the card's first cost before any of those?
+
+**Setup:** Asteria on a character with an Attack card whose cost an Ego level or Potential changes across 2 (1 to 2, or 2 to 1).
+
+**Steps:**
+1. Read that card's % on a target with Asteria, at the changed cost.
+2. The same with another partner.
+
+**Send:** Both card %s; The card's cost before and after the change.
+
+Closes: docs/FORMULA.md, Partners; scripts/import_partners.py: TARGETS
 
 ### marianne-ravaged
 
