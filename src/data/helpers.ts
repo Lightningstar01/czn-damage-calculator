@@ -1,5 +1,16 @@
 // Shorthands for writing character additions (src/data/characters/<slug>.ts).
-import type { BuffEffect, CardPreset, Element, Trigger } from '../engine/types'
+import type { BuffEffect, CardPreset, Element, ImportedCharacter, Trigger } from '../engine/types'
+
+const KITS = import.meta.glob<ImportedCharacter>(['./kits/*.json', '!./kits/_meta.json'], { eager: true, import: 'default' })
+
+/** A copy of an imported card that another card creates with other numbers or tags (Oni Hunt IV's Exhaust Moonslash), for extraCards:
+ * in game it's the same card, but the site needs one of its own so it can join the deck with the card that creates it (`creates`).
+ * Its id is the card's plus '-created'. */
+export function createdCopy(slug: string, id: string, fields: Partial<CardPreset> = {}): CardPreset {
+  const card = KITS[`./kits/${slug}.json`]?.cards.find((c) => c.id === id)
+  if (!card) throw new Error(`kits/${slug}.json has no card ${id}`)
+  return { ...card, id: `${id}-created`, category: 'Generated Card', ...fields }
+}
 
 /** E3 / E5's wording in game (the +3 itself is read from the import: potentialEgo in merge.ts). */
 export const EGO_POTENTIALS_PLUS_3 = 'Increase the level of [Basic Card Upgrade], [Signature Card Upgrade], and [Common Card Upgrade] in Potentials by 3.'

@@ -4,11 +4,11 @@ What the owner confirmed about this character's cards. The general rules are in 
 
 - **Lucas** (owner's screenshots, 2026-11-01; Ego 6, Basic and Unique cards x1.12 (level 0, E3 and E5 +6: badges 6/16); 3-1, 5-1 and 7 locked,
   so they're off on Setup > Potentials until unlocked): Machine Gun 112%, Launcher Bullets 157%, Flame Thrower 202%, Flashbang 134%, Full Burst 300%.
-  - Prydwen corrections:
-    - R.P.G-7 is "50% Fixed Damage" in game at E1 (Prydwen: "40 Fixed Damage"): 40% + E1's 10%, unraised.
-    - Flame Thrower IV is "Increase base Damage Amount by 50% for each Exhausted card" (Prydwen: "Increase Damage Amount").
-    - 5-1 and 7 are "160% / 240% or higher" (Prydwen: "greater than"). S.S.S IV is "+120% Damage Amount" (Prydwen: "+120% Damage").
-    - E6 is "Decrease Cost of the first Launcher Bullet card activated each turn by 1". E3 and E5 name the Signature Card Upgrade (Prydwen: Unique).
+  - Corrections from the game:
+    - R.P.G-7 is "50% Fixed Damage" in game at E1: 40% + E1's 10%, unraised.
+    - Flame Thrower IV is "Increase base Damage Amount by 50% for each Exhausted card".
+    - 5-1 and 7 are "160% / 240% or higher". S.S.S IV is "+120% Damage Amount".
+    - E6 is "Decrease Cost of the first Launcher Bullet card activated each turn by 1". E3 and E5 name the Signature Card Upgrade.
   - R.P.G-7 "When Bullet cards are Exhausted" (User, 2026-11-01): a hit by itself per Bullet card with Exhaust played, teammates' too (Renoa's Dirge Bullet), one per Bullet Flame Thrower IV exhausts (Bullets Exhausted on
     that play) and one per Bullet Ephemeral exhausts at the end of the turn (Bullets exhausted by Ephemeral, on any play). Machine Gun with 3-1 has Bullet but not Exhaust, so it
     doesn't set it off. S.S.S V likewise reaches any Bullet card. **Unconfirmed:** that Ephemeral's exhaust counts in game (in-game test lucas-readings).

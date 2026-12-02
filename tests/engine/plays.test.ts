@@ -20,7 +20,7 @@ describe('per-play stacks', () => {
   const adds = (r: BuildResult) => r.plays.map((p) => p.hits.map((h) => Math.round(h.additive.value * 100) / 100))
 
   it('Spirit of the Aromata: the stacks set on each play, capped at 20', () => {
-    const { a, lib: [strike, aromata, spire] } = setup('card-338', 'card-358', 'card-346')
+    const { a, lib: [strike, aromata, spire] } = setup('start1', 'unique3', 'unique1')
     a.rotation = [{ cardId: strike.id }, { cardId: aromata.id }, { cardId: strike.id, stacks: { 'Spirit of the Aromata': 2 } },
       { cardId: spire.id, stacks: { 'Spirit of the Aromata': 25 } }]
     const r = computeBuild(PRESETS, 'Mei Lin', a, settings)
@@ -31,14 +31,14 @@ describe('per-play stacks', () => {
   })
 
   it('Aromata V only boosts Basic cards', () => {
-    const { a, lib: [strike, aromata, spire] } = setup('card-338', 'card-363', 'card-346')
+    const { a, lib: [strike, aromata, spire] } = setup('start1', 'unique3-ep5', 'unique1')
     const n = { 'Spirit of the Aromata V': 3 }
     a.rotation = [{ cardId: aromata.id }, { cardId: spire.id, stacks: n }, { cardId: strike.id, stacks: n }]
     expect(adds(computeBuild(PRESETS, 'Mei Lin', a, settings))).toEqual([[], [0], [1.5]])
   })
 
   it('Ember: +30% per stack on every hit vs a Ravaged target, up to 5; nothing otherwise', () => {
-    const { cs, a, lib: [strike] } = setup('card-338')
+    const { cs, a, lib: [strike] } = setup('start1')
     const ravaged = { ...strike, id: 'rs', targetRavaged: true }
     addCards(cs, ravaged)
     a.rotation = [{ cardId: ravaged.id, hits: 2, stacks: { Ember: 3 } }, { cardId: strike.id, stacks: { Ember: 5 } },

@@ -4,10 +4,10 @@ What the owner confirmed about this character's cards. The general rules are in 
 
 - **Tressa** (owner's screenshots, 2026-11-01; Ego 6, Basic x1.22 (level 5, E3 and E5 +6: badge 11/16), Unique x1.12 (level 0, E3 and E5 +6: badge 6/16); 3-1 on, 5-1 and 7 locked,
   so they're off on Setup > Potentials until unlocked): Dagger Throw 122%, Shadow Dagger 90%, Advanced Shadow Dagger 56%, Vital Attack 90% × 3. Stats: Attack 608, Void 7.5%, Extra 6.7%, Damage over Time 3.2%.
-  - Prydwen corrections:
-    - Wave of Darkness also has "4 Agony × 2" in game at E6 (Prydwen: only "Create 2 Shadow Dagger"). E4's "increases Agony by 2" gives 2 × 2 below E4 (read from E6; **Unconfirmed**, in-game test tressa-readings).
-    - Shadow Reload II heals 168% = 150% x 1.12 (Prydwen: 10%).
-    - 5-1 and 7 are "15% / 30% or higher" (Prydwen: "greater than"). E3 and E5 name the Signature Card Upgrade (Prydwen: Unique).
+  - Corrections from the game:
+    - Wave of Darkness also has "4 Agony × 2" in game at E6. E4's "increases Agony by 2" gives 2 × 2 below E4 (read from E6; **Unconfirmed**, in-game test tressa-readings).
+    - Shadow Reload II heals 168% = 150% x 1.12.
+    - 5-1 and 7 are "15% / 30% or higher". E3 and E5 name the Signature Card Upgrade.
     - Wording throughout, such as "Damage Amount" and "when an Attack Card is activated, 1 Agony to the target" (Curse).
   - Agony's tick (measured by the owner, 2026-11-01, in-game test agony-tick): each stack is its own hit, each can crit (53 × 7 and 66 at 8 Agony), and halving rounds down (9 to 4, 1 to 0). One hit = 50% x Final ATK x 0.35 x (1 + Void) x (1 + DoT) x Enemy DEF.
     Measured: Attack (731 to 747, 53 to 54; 559, 47), Enemy DEF (53 to 61) and the DoT stat (727 Attack, 18.3%: 69) raise it; Vulnerable doesn't.

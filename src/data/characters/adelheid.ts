@@ -1,4 +1,4 @@
-// Adelheid: our additions to the Prydwen import (src/data/prydwen/adelheid.json). Card keys are the import's ids.
+// Adelheid: our additions to the card import (src/data/kits/adelheid.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Truth Behind A Story / I "+100% Damage Amount taken by the target for 1 turn": a debuff for the cards played after it, not its
 // own hit (owner, 2026-10-28). Truth Behind A Story III's "Doggie and Teddy" reaches every Doggie card: Doggie, Doggie (Pack),
@@ -8,7 +8,7 @@
 import type { CharacterAdditions } from '../../engine/types'
 import { cardBuff, EGO_POTENTIALS_PLUS_3 } from '../helpers'
 
-const doggie = 'card-1154', teddy = 'card-1155', pack = 'card-1156', doggieMorphed = 'card-1157', teddyMorphed = 'card-1158'
+const doggie = 'created1', teddy = 'created2', pack = 'created3', doggieMorphed = 'created4', teddyMorphed = 'created5'
 
 /** Truth Behind A Story / I: "+100% Damage Amount taken by the target for 1 turn", on the plays after it. */
 const truthDebuff = () => [cardBuff('taken', 'Damage Amount taken by the target', '+100%', 'ALL',
@@ -41,7 +41,7 @@ export default {
     // added on top (owner, 2026-11-08)
     // E2 Awakening Memory (in game): "Gains the Bliss of Dreams effect for each Blessing Adelheid applies or creates. At the start
     // of battle, gain the Bliss of Dreams effect for each Blessing card in Deck. Bliss of Dreams: Increase Damage Amount of allies
-    // by 3% (max 10 stacks)". Prydwen: "start of the turn ... in possession"
+    // by 3% (max 10 stacks)".
     { kind: 'Buff', id: 'e2-bliss', name: 'E2 Bliss of Dreams', category: 'Ego Manifestation', target: 'allies', value: '3%',
       appliesTo: 'ALL', hitScope: 'All hits', condition: 'Always', egoLevel: 2, egoBelow: 6, counter: 'Bliss of Dreams', maxStacks: 10 },
     // E6 Liberated Memory: "For Bliss of Dreams, decrease max stacks by 5 and change the increased Damage Amount effect to 8%"
@@ -51,67 +51,53 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-10-28), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: Shield and Heal only. E3 "+200% Shield Gain Amount": 500% in game (owner, 2026-10-28)
-    'card-1126': { text: '{E3:500%|300%} Shield\nFixed Heal equal to Shield in possession\n(cannot exceed {E3:50%|30%} of max HP)' },
-    'card-1127': { nodeTags: { '3-1': 'Blessing' }, text: '{P3-1:[Blessing]}\n{100%} Defense-Based Damage' },
-    'card-1128': { nodeTags: { '3-1': 'Blessing' }, text: '{P3-1:[Blessing]}\n{100%} Shield' },
+    'ego-skill': { text: '{E3:500%|300%} Shield\nFixed Heal equal to Shield in possession\n(cannot exceed {E3:50%|30%} of max HP)' },
+    'start1': { nodeTags: { '3-1': 'Blessing' } },
+    'start2': { nodeTags: { '3-1': 'Blessing' } },
 
     // Once Upon A Time, I–V
-    'card-1129': { text: '[Exhaust 2]\nApply Blessing to 2 random card(s) in Draw Pile, then Draw 1 of those cards' },
-    'card-1130': { text: '[Exhaust 2]\nApply Blessing to 3 random card(s) in Draw Pile, then Draw 1 of those cards' },
-    'card-1131': { text: '[Initiation / Exhaust 2]\nSelect and Draw 1 from Draw Pile, then apply Blessing to those cards' },
-    'card-1132': { text: '[Exhaust 2]\nDiscard 1\nApply Blessing to 3 random card(s) of the Combatant who owns the Discarded card' },
-    'card-1133': { text: '[Retain / Exhaust 2]\nDraw equal to X, then apply Blessing to those cards' },
-    'card-1134': { text: '[Unique]\nWhen a card is created, apply Blessing (5 times per turn)' },
 
     // Protect Us, I–V
-    'card-1135': { text: '[Blessing]\nFor the next 2 Blessing cards activated, Draw 1 Blessing card' },
-    'card-1136': { text: '[Blessing]\nFor the next 3 Blessing cards activated, Draw 1 Blessing card' },
-    'card-1137': { text: '[Blessing]\nThe next 2 times 0 cards are in hand, Draw 1 Blessing card' },
-    'card-1138': { text: '[Blessing]\nDraw 3\nChange Cost of those cards to 0-2 for 1 turn' },
-    'card-1139': { text: '[Blessing]\nDraw 1\nIf that card is a Blessing card, add 1 Draw' },
-    'card-1140': {
-      text: 'Draw 2 Blessing card(s) of this unit\nIncrease Damage and Shield Gain Amount of those cards by 60% for 1 turn',
+    'unique1-ep5': {
+      
       effects: [cardBuff('drawn', 'Drawn Blessing cards: Damage Amount', '60%', 'Blessing', { counter: 'Protect Us V', maxStacks: 1 })],
     },
 
     // Friends from Fairy Tales, I–V
-    'card-1141': { creates: [doggie, teddy], text: '[Unique]\nSelect and create 1 of either Doggie or Teddy' },
-    'card-1142': {
-      creates: [doggie], text: '[Unique]\nCreate 1 Doggie\n+20% Damage Amount to Doggie for each Blessing card in All Piles (max 15 cards)',
+    'unique2': { creates: [doggie, teddy] },
+    'unique2-ep1': {
+      creates: [doggie], 
       effects: [cardBuff('doggie', 'Damage Amount to Doggie for each Blessing card in All Piles', '+20%', 'Doggie',
         { counter: 'Blessing cards in All Piles', maxStacks: 15 })],
     },
-    'card-1143': { creates: [teddy], text: '[Unique]\nCreate 1 Teddy\nWhen Damage is taken, move Teddy to hand (1 time per turn)' },
-    'card-1144': { creates: [pack], text: '[Unique]\nCreate 4 Doggie (Pack) in Draw Pile' },
-    'card-1145': {
-      creates: [teddy], text: '[Unique]\nCreate 1 Teddy\nWhen Teddy is activated, 1 Counterattack, and for 1 turn, Retain Counterattack',
+    'unique2-ep2': { creates: [teddy] },
+    'unique2-ep3': { creates: [pack] },
+    'unique2-ep4': {
+      creates: [teddy], 
     },
-    'card-1146': { creates: [doggieMorphed, teddyMorphed], text: '[Unique]\nCreate 1 Doggie (Morphed)' },
+    'unique2-ep5': { creates: [doggieMorphed, teddyMorphed] },
 
     // Truth Behind A Story, I–V
-    'card-1147': { text: '[Haste]\n{200%} Defense-Based Damage\n+100% Damage Amount taken by the target for 1 turn', effects: truthDebuff() },
-    'card-1148': {
-      text: '[Haste]\n{300%} Defense-Based Damage\n2 Weaken\n+100% Damage Amount taken by the target for 1 turn', effects: truthDebuff(),
+    'unique3': { effects: truthDebuff() },
+    'unique3-ep1': {
+       effects: truthDebuff(),
     },
-    'card-1149': { text: '[Haste]\n{200%} Defense-Based Damage\nMove 2 Blessing card(s) from Discard Pile to hand' },
-    'card-1150': {
-      text: '[Haste]\n{200%} Defense-Based Damage\nIncrease Damage and Shield Gain Amounts of Doggie and Teddy by 100% for 1 turn',
+    'unique3-ep3': {
+      
       effects: [cardBuff('doggie', 'Damage Amount of Doggie for 1 turn', '100%', 'Doggie/Doggie (Pack)/Doggie (Morphed)',
         { counter: 'Truth Behind A Story III', maxStacks: 1 })],
     },
-    'card-1151': {
-      text: '[Quietus]\n{400%} Defense-Based Damage\nIncrease Damage Amount by 30% for each Blessing card in hand',
+    'unique3-ep4': {
+      
       effects: [cardBuff('blessing', 'Damage Amount for each Blessing card in hand', '30%', 'Truth Behind A Story IV',
         { counter: 'Blessing cards in hand' })],
     },
-    'card-1152': { text: '[Haste]\n{300%} Defense-Based Damage\nIncrease Action Count by 4' },
 
-    'card-1153': { text: '[Unique]\n{200%} Shield\n25% Shield Retention' },
+    'unique4': { text: '[Unique]\n{200%} Shield\n25% Shield Retention' },
 
     // Doggie and Teddy cards
     [doggie]: { text: '[Haste / Blessing]\n{60%} Defense-Based Damage × 4' },
     [teddy]: { text: '[Haste / Blessing]\n{200%} Shield\n2 Damage Reduction' },
-    // Prydwen: "for each Doggie Linked before activation"
     [pack]: {
       text: '[Blessing / Linked / Quietus]\n{200%} Defense-Based Damage\nIncrease Damage Amount by 50% for each Doggie in hand before activation',
       effects: [cardBuff('doggies', 'Damage Amount for each Doggie in hand', '50%', 'Doggie (Pack)', { counter: 'Doggies in hand' })],

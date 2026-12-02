@@ -16,7 +16,7 @@ Open mechanics questions for the owner to test in-game are in [in-game-tests.md]
   - Switching tabs keeps the scroll position, so a tab can open halfway down: open each tab at the top, or where it was left?
   - Removing a play, stat boost or buff is one tap with no way back: an Undo bar for a few seconds, or a confirm?
   - Tap targets (steppers, drag handles, "?") are 18-34px; Android suggests 48px: make them 44px on touch screens (rows get a little taller)?
-  - A new character with no cznmetadecks page yet: the import stops with nothing written (as it always did). Continue with Prydwen's smaller art and a warning instead? (Recommended: continue.)
+  - Card art: the import uses the pictures already in public/cards/ and no longer copies new ones. Blazebell (29 cards) and 5 of Tiphera's cards have none yet: where should a new character's art come from?
   - docs/FORMULA.md's log cites an in-game "1121" for Final ATK: did the owner measure it? If not, cite the 2026-10-25 measurement instead.
   - Should the Chained setting go, now that Summed is measured?
   - May a backup of the owner's go in the public repo as an old-save test fixture? It holds their builds, numbers and any names they typed.
@@ -45,5 +45,5 @@ Open mechanics questions for the owner to test in-game are in [in-game-tests.md]
 - Idea for later (owner, 2026-10-27): animated card art. cznmetadecks has the game's animated unique cards as video
   (`https://cdn.czndecksmeta.com/card/cards_animated/<artId>.mp4`, 900x770, ~1 MB each, ~200 MB in all): skipped for size.
 - `creates` links: add each character's during their review (until then their created cards can't be added).
-- Cards tab "Other": neutral and seasonal cards later (Prydwen has 31 Neutral cards).
+- Cards tab "Other": neutral and seasonal cards later.
 - Partners: only Marianne so far, entered by the owner.

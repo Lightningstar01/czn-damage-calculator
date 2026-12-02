@@ -1,7 +1,7 @@
-// Olga: our additions to the Prydwen import (src/data/prydwen/olga.json). Card keys are the import's ids.
+// Olga: our additions to the card import (src/data/kits/olga.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Reviewed from the in-game preview (owner, 2026-11-09): the owner doesn't have Olga yet, so every node is 0 / locked and she's E0;
-// no stats screen. Prydwen's card numbers all match at level 0.
+// no stats screen. The imported card numbers all match at level 0.
 // Fracture (keyword): one hit of 40% x the stacks, normal ATK damage, as Arabella's; Agony: a Fixed DoT, one hit per stack, as Tressa's
 // (docs/FORMULA.md, Crit and Fixed). Each activation is a tick play with the stacks typed in; the owner adds and halves the count (owner, 2026-11-09).
 // Rapacity ("Also treat Damage dealt by this card as DoT"): End of the Line and Reckoning are Attack cards and DoT, so the DoT stat and DoT buffs
@@ -13,7 +13,7 @@ import { cardBuff, effectHits, EGO_POTENTIALS_PLUS_3 } from '../helpers'
 
 const FRACTURE = 'fracture'
 const AGONY = 'agony'
-const RECKONING = 'card-1351'
+const RECKONING = 'unique4-plus1'
 const FRACTURE_COUNT = 'Fracture on target'
 const AGONY_COUNT = 'Agony on target'
 const RAPACITY = 'Rapacity'
@@ -64,12 +64,6 @@ export default {
       appliesTo: 'Reaping Slash', hitScope: 'All hits', condition: 'Always', thresholdStat: 'Damage over Time',
       thresholdBonus: { above: 0.06, value: '+5%', orEqual: true } },
     // 7 (in game): "+7% Instinct Attribute Damage Amount ...": on the stats screen (Instinct Damage), as every character's node 7, so nothing is added
-    // E1 Sleeping Memory: "For Reckoning, +200% Damage Amount": part of the card's %, by the owner's rule for Ego "+X%" (Chizuru's E1; Unconfirmed here)
-    { kind: 'Buff', id: 'e1-reckoning', name: 'E1 Sleeping Memory', category: 'Ego Manifestation', type: 'Card +', value: '+200%', appliesTo: 'Reckoning',
-      hitScope: 'All hits', condition: 'Always', egoLevel: 1 },
-    // E3 Vivid Memory: "+200% Damage Amount to Maelstrom of Oblivion": added to the Ego skill's 400% (Base %), as Chizuru's E3
-    { kind: 'Buff', id: 'e3-ego-skill', name: 'E3 Vivid Memory', category: 'Ego Manifestation', type: 'Base %', value: '+200%', appliesTo: MAELSTROM,
-      hitScope: 'All hits', condition: 'Always', egoLevel: 3 },
     // E4 / E6 Shard Erosion: "Increase Damage Amount of Olga's DoT effects by 6% (max 5 stacks)", 10% from E6: multiplicative per stack, on her
     // Fracture and Agony ticks and the Rapacity cards (owner, 2026-11-09; the Agony part Unconfirmed, in-game test olga-readings)
     { kind: 'Buff', id: 'e4-shard', name: 'Shard Erosion', category: 'Ego Manifestation', value: '6%', appliesTo: 'DoT', hitScope: 'All hits',
@@ -83,59 +77,32 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-09), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: Fracture and Agony come with it, so their tick plays are always in the deck
-    'card-1323': {
-      creates: [FRACTURE, AGONY],
-      text: '{E3:600%|400%} Damage to all enemies\nFor each Fracture, Agony, and Scorched activated this turn, +50%, +20%, and +30% base Damage Amount, respectively (max {E3:450|300}%)',
+    'ego-skill': {
+      creates: [FRACTURE, AGONY], 
       effects: [...activated('Fracture', '+50%', 9), ...activated('Agony', '+20%', 22), ...activated('Scorched', '+30%', 15)],
       notes: 'Set the Fracture, Agony and Scorched activated this turn; together they stop at +300% (+450% from E3)',
     },
-    'card-1324': { text: '{100%} Damage{P3-1:\n1 Fracture, 1 Agony|}' },
-    'card-1325': { text: 'Heal {100%}' },
+    'start1': { text: '{100%} Damage{P3-1:\n1 Fracture, 1 Agony|}' },
 
     // Rift of Severance, I–V
-    'card-1326': { text: '{80%} Damage and 2 Fracture, then activate Fracture inflicted by this unit' },
-    'card-1327': { text: '{140%} Damage and 3 Fracture, then activate Fracture inflicted by this unit' },
-    'card-1328': { text: '{80%} Damage and 2 Fracture, then activate Fracture inflicted by allies' },
-    'card-1329': { text: '{80%} Damage and 2 Fracture, then activate Fracture inflicted by this unit 2 times' },
-    'card-1330': { text: '{100%} Damage and 1 Fracture\n1 Fracture for each type of harmful effect the target has (max 3)\nActivate Fracture inflicted by this unit' },
-    'card-1331': { text: '{100%} Damage and 2 Fracture, then activate Fracture inflicted by this unit\nAt the end of the turn, 1 additional Fracture (max 3)' },
 
     // Dispersed Desire, I–V
-    'card-1332': { text: '{80%} Damage and 4 Agony, then activate Agony inflicted by this unit' },
-    'card-1333': { text: '{140%} Damage and 6 Agony, then activate Agony inflicted by this unit' },
-    'card-1334': { text: '{80%} Damage and 5 Agony, then activate Agony inflicted by allies' },
-    'card-1335': { text: '{80%} Damage and 5 Agony, then activate Agony inflicted by this unit 2 times' },
-    'card-1336': { text: '{80%} Damage, 4 Agony, and 3 Scorched, then activate Agony inflicted by this unit and activate Scorched inflicted by allies' },
-    'card-1337': { text: '{100%} Damage and 4 Agony, then activate Agony inflicted by this unit\nAt the end of the turn, 1 additional Agony (max 4)' },
 
     // Break Apart & Renew, I–V
-    'card-1338': { text: '1 Brand of Agony\n4 Agony to the enemy with the highest HP' },
-    'card-1339': { text: '1 Brand of Agony\n4 Agony to the enemy with the highest HP' },
-    'card-1340': { text: '1 Brand of Fracture\n2 Fracture to the enemy with the highest HP' },
-    'card-1341': { text: '[Exhaust]\n2 Brand of Fracture\n2 Brand of Agony\n3 Fracture and 6 Agony to the enemy with the highest HP' },
-    'card-1342': { text: '[Unique]\nMove 1 Rift of Severance to hand and apply Retrieve' },
-    'card-1343': { text: '[Unique / Initiation / Lead]\n2 Brand of Fracture\n2 Brand of Agony\nAt the start of the turn, 1 Brand of Fracture or 1 Brand of Agony' },
 
     // Insatiable Cravings, I–V
-    'card-1344': { text: '[Unique]\nWhen Fracture or Agony is activated through a Targeting Card, 2 Fracture and 3 Agony to the target (3 time(s) per turn)' },
-    'card-1345': { text: '[Unique / Initiation]\nWhen Fracture or Agony is activated through a Targeting Card, 2 Fracture and 3 Agony to the target (3 time(s) per turn)' },
-    'card-1346': { text: '[Unique]\nWhen Fracture or Agony is activated through a Targeting Card, 2 Fracture and 3 Agony to the target (4 time(s) per turn)' },
-    'card-1347': { text: '[Unique]\nWhen Fracture or Agony is applied through a Targeting Card, 1 Fracture and 2 Agony to the target (7 time(s) per turn)' },
-    'card-1348': { text: '[Unique]\nAt the start of the turn, 3 Scorched to all enemies\nAt the end of the turn, remove Scorched from all enemies, then apply Fracture for each Scorched removed to the enemy with the highest HP (max 7)' },
     // "increase Damage Amount by 1% for 1 turn (max 30%)": multiplicative, all her damage but Agony (owner, 2026-11-09)
-    'card-1349': {
-      text: '[Unique]\nWhen a harmful effect is applied through an ability, increase Damage Amount by 1% for 1 turn (max 30%)',
+    'unique3-ep5': {
+      
       effects: [cardBuff('harmful', 'Damage Amount for each harmful effect applied this turn', '1%', 'ALL', { counter: HARMFUL, maxStacks: 30 })],
     },
 
     // Rapacity cards: Attack and DoT (owner, 2026-11-09). End of the Line changes into Reckoning and back
-    'card-1350': {
-      kind: 'DoT', creates: [RECKONING],
-      text: '[Unique / Rapacity]\n2 Shattering, {200%} Damage, 2 Fracture, and 4 Agony\nWhen this card is activated, change into Reckoning',
+    'unique4': {
+      kind: 'DoT', creates: [RECKONING], 
     },
-    'card-1351': {
-      kind: 'DoT',
-      text: '[Unique / Rapacity]\n{400%} Damage\n+{E1:30|20}% base Damage Amount for each Rapacity\nActivate Agony and Fracture inflicted by this unit\nWhen this card is activated, change into End of the Line',
+    'unique4-plus1': {
+      kind: 'DoT', 
       effects: [
         cardBuff('per-rapacity', 'base Damage Amount for each Rapacity', '+20%', 'Reckoning', { type: 'Base %', counter: RAPACITY, maxStacks: 30, egoBelow: 1 }),
         cardBuff('per-rapacity-e1', 'base Damage Amount for each Rapacity', '+30%', 'Reckoning', { type: 'Base %', counter: RAPACITY, maxStacks: 30, egoLevel: 1 }),

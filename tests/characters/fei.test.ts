@@ -26,23 +26,23 @@ describe('Fei', () => {
       const buffs = activeBuffs(PRESETS, 'Fei', a, settings)
       return renderCardText(p.text, { egoLevel: a.egoLevel, nodeOn: () => nodeOn, pct: (base, fixed) => shownPct(base, c, a, fei, buffs, settings, fixed) })
     }
-    expect(text('card-1199')).toBe('8 Descent\nFor 2 turn(s), at the start of the turn, 8 Descent\nIncrease Damage Amount of the next Heavensfall by 100%')
-    expect(text('card-1200')).toBe('100% Damage')
-    expect(text('card-1200', true)).toBe('100% Damage\n1 Flame Arts')
-    expect(text('card-1202')).toBe('[Initiation / Unique]\nOn Draw through an ability, 1 Descent\nCreate 8 Inferno Rhapsody in Draw Pile')
-    expect(text('card-1207')).toBe('[Initiation / Unique]\nOn Draw through an ability, 1 Descent\nCreate 6 Inferno Rhapsody: Heaven in Draw Pile')
-    expect(text('card-1222')).toBe('[Unique]\n100% Damage × X+1\nProc Inferno Rhapsody in Graveyard on the target for each Hit Count')
-    expect(text('card-1223')).toContain('150% Damage × X+1')
-    expect(text('card-1226')).toBe('[Exhaust / Unique]\nMove Inferno Rhapsody to hand for each Descent gained this turn')
-    expect(text('card-1227')).toBe('[Ephemeral / Exhaust]\n100% Damage × 3')
-    expect(text('card-1228')).toBe('70% Damage\n1 Flame Arts\nWhen Flame Arts is activated through this card, Draw 1')
-    expect(text('card-1229')).toBe('110% Damage\n1 Flame Arts\nWhen Flame Arts is activated through this card, 3 Descent')
-    expect(preset('card-1225').cost).toBe(2)
+    expect(text('ego-skill')).toBe('8 Descent\nFor 2 turn(s), at the start of the turn, 8 Descent\nIncrease Damage Amount of the next Heavensfall by 100%')
+    expect(text('start1')).toBe('100% Damage')
+    expect(text('start1', true)).toBe('100% Damage\n1 Flame Arts')
+    expect(text('start4')).toBe('[Initiation / Unique]\nOn Draw through an ability, 1 Descent\nCreate 8 Inferno Rhapsody in Draw Pile')
+    expect(text('start4-ep5')).toBe('[Initiation / Unique]\nOn Draw through an ability, 1 Descent\nCreate 6 Inferno Rhapsody: Heaven in Draw Pile')
+    expect(text('unique3-ep2')).toBe('[Unique]\n100% Damage × X+1\nProc Inferno Rhapsody in Graveyard on the target for each Hit Count')
+    expect(text('unique3-ep3')).toContain('150% Damage × X+1')
+    expect(text('unique4')).toBe('[Exhaust / Unique]\nMove Inferno Rhapsody to hand for each Descent gained this turn')
+    expect(text('created1')).toBe('[Ephemeral / Exhaust]\n100% Damage × 3')
+    expect(text('created2')).toBe('70% Damage\n1 Flame Arts\nWhen Flame Arts is activated through this card, Draw 1')
+    expect(text('created3')).toBe('110% Damage\n1 Flame Arts\nWhen Flame Arts is activated through this card, 3 Descent')
+    expect(preset('unique3-ep5').cost).toBe(2)
   })
 
   it("Flame Arts: a 120% Extra Attack play; Soulfire Dance V adds a hit, Exorcist's Formation IV adds 100%, E6 +120%", () => {
     const { a } = archiveBuild()
-    a.deck.push({ id: 'ef4', preset: 'card-1206' }, { id: 'sd5', preset: 'card-1225' })
+    a.deck.push({ id: 'ef4', preset: 'start4-ep4' }, { id: 'sd5', preset: 'unique3-ep5' })
     a.rotation = [{ cardId: 'auto:flame-arts' }, { cardId: 'auto:flame-arts', stacks: { 'Soulfire Dance V': 1 } }]
     let r = computeBuild(PRESETS, 'Fei', a, settings)
     expect(r.plays[0].hits).toHaveLength(1)
@@ -58,10 +58,10 @@ describe('Fei', () => {
   it('Heavensfall: Heavenscleaver 100% and Soulfire Dance III 50% per hit multiply, E4 +80%, E3 +2 and Judgment +3 hits', () => {
     const { a } = archiveBuild()
     a.egoLevel = 4
-    a.deck.push({ id: 'ef', preset: 'card-1202' }, { id: 'sd3', preset: 'card-1223' })
+    a.deck.push({ id: 'ef', preset: 'start4' }, { id: 'sd3', preset: 'unique3-ep3' })
     a.rotation = [
-      { cardId: 'auto:card-1227' },
-      { cardId: 'auto:card-1227', stacks: { Heavenscleaver: 1, 'Soulfire Dance III hits': 4, 'Heavenscleaver E3 (+2 Hits)': 1, 'Judgment Upon the Wicked': 1 } },
+      { cardId: 'auto:created1' },
+      { cardId: 'auto:created1', stacks: { Heavenscleaver: 1, 'Soulfire Dance III hits': 4, 'Heavenscleaver E3 (+2 Hits)': 1, 'Judgment Upon the Wicked': 1 } },
     ]
     const r = computeBuild(PRESETS, 'Fei', a, settings)
     expect(r.plays[0].hits).toHaveLength(3)
@@ -74,8 +74,8 @@ describe('Fei', () => {
   it("Inferno Rhapsody: Exorcist's Formation I +50%, E1 Blazing War Dance 100% when moved to hand", () => {
     const { a } = archiveBuild()
     a.egoLevel = 1
-    a.deck.push({ id: 'ef1', preset: 'card-1203' }, { id: 'bwd', preset: 'card-1226' })
-    a.rotation = [{ cardId: 'auto:card-1228' }, { cardId: 'auto:card-1228', stacks: { 'Moved by Blazing War Dance': 1 } }]
+    a.deck.push({ id: 'ef1', preset: 'start4-ep1' }, { id: 'bwd', preset: 'unique4' })
+    a.rotation = [{ cardId: 'auto:created2' }, { cardId: 'auto:created2', stacks: { 'Moved by Blazing War Dance': 1 } }]
     const r = computeBuild(PRESETS, 'Fei', a, settings)
     expect(r.plays[0].nonCrit).toBeCloseTo((0.7 + 0.5) * 35)
     expect(r.plays[1].nonCrit).toBeCloseTo((0.7 * 2 + 0.5) * 35)

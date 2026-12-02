@@ -1,4 +1,4 @@
-// Fei: our additions to the Prydwen import (src/data/prydwen/fei.json). Card keys are the import's ids.
+// Fei: our additions to the card import (src/data/kits/fei.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // The owner doesn't have Fei yet: the screenshots (2026-11-09) are the Combatant Archive preview (Lv 1, no Potential, no Ego level).
 // Flame Arts (in game): "When Flame Arts reaches 3 stacks, 120% Extra Damage to the enemy that was attacked last. On effect activation,
@@ -11,9 +11,9 @@ import { cardBuff, effectHits, EGO_POTENTIALS_PLUS_3 } from '../helpers'
 /** A hit from an effect, not a card: Fei's Extra Attack, unraised by card upgrades. */
 const effectHit = effectHits({ element: 'Void', kind: 'Extra Attack' })
 
-const HEAVENSFALL = 'card-1227'
-const INFERNO = 'card-1228'
-const INFERNO_HEAVEN = 'card-1229'
+const HEAVENSFALL = 'created1'
+const INFERNO = 'created2'
+const INFERNO_HEAVEN = 'created3'
 const FLAME_ARTS = 'flame-arts'
 const E3_HITS = 'Heavenscleaver E3 (+2 Hits)'
 const JUDGMENT = 'Judgment Upon the Wicked'
@@ -64,65 +64,58 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-09), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: E3 "Increase Heavenscleaver's Descent by 2 and add: Add 2 Hits to the next Heavensfall"
-    'card-1199': {
+    'ego-skill': {
       creates: [HEAVENSFALL],
       text: '8 Descent\nFor 2 turn(s), at the start of the turn, 8 Descent\nIncrease Damage Amount of the next Heavensfall by 100%'
         + '{E3:\nDescent +2, add 2 Hits to the next Heavensfall}',
       effects: [cardBuff('next-heavensfall', 'Damage Amount of the next Heavensfall', '100%', 'Heavensfall',
         { counter: 'Heavenscleaver', maxStacks: 1 })],
     },
-    'card-1200': { text: '{100%} Damage{P3-1:\n1 Flame Arts}' },
-    'card-1201': { text: '{100%} Shield', notes: 'Shield only, no damage' },
+    'start3': { notes: 'Shield only, no damage' },
 
     // Exorcist's Formation, I–V (the base card is Initiation / Unique in game too)
-    'card-1202': { tags: 'Initiation, Unique', creates: formationCreates, text: formation(8) },
-    'card-1203': {
+    'start4': { tags: 'Initiation, Unique', creates: formationCreates, text: formation(8) },
+    'start4-ep1': {
       creates: formationCreates, text: formation(8, 'Inferno Rhapsody', '\n+50% Damage Amount to those cards'),
       effects: [cardBuff('inferno-50', 'Damage Amount to those cards', '+50%', 'Inferno Rhapsody')],
     },
-    'card-1204': { creates: formationCreates, text: formation(8, 'Inferno Rhapsody', '\nAt the start of the turn, Draw 1 Inferno Rhapsody') },
-    'card-1205': { creates: formationCreates, text: formation(8, 'Inferno Rhapsody', '\nDraw 2') },
-    'card-1206': {
+    'start4-ep2': { creates: formationCreates, text: formation(8, 'Inferno Rhapsody', '\nAt the start of the turn, Draw 1 Inferno Rhapsody') },
+    'start4-ep3': { creates: formationCreates, text: formation(8, 'Inferno Rhapsody', '\nDraw 2') },
+    'start4-ep4': {
       creates: [...formationCreates, 'exorcist-iv'],
       text: formation(7, 'Inferno Rhapsody', '\nWhen Flame Arts is activated, 100% Extra Attack on the target'),
       triggers: [{ card: 'exorcist-iv', on: 'Flame Arts' }],
     },
-    'card-1207': { creates: [INFERNO_HEAVEN, HEAVENSFALL, FLAME_ARTS], text: formation(6, 'Inferno Rhapsody: Heaven') },
+    'start4-ep5': { creates: [INFERNO_HEAVEN, HEAVENSFALL, FLAME_ARTS], text: formation(6, 'Inferno Rhapsody: Heaven') },
 
     // Soliloquy, I–V
-    'card-1208': { text: 'Draw 2\nOf those Drawn cards, Discard all 1-Cost or higher cards' },
-    'card-1209': { text: 'Draw 3\nOf those Drawn cards, Discard all 1-Cost or higher cards' },
-    'card-1210': { text: 'Draw 2 0-Cost card(s) of this unit' },
-    'card-1211': { text: 'Proc 3 Inferno Rhapsody in Draw Pile on the target\n2 Descent for each procced', notes: 'Add one Inferno Rhapsody play per proc' },
-    'card-1212': { text: 'Draw 1\nWhen a 2-Cost or lower card of this unit is Drawn, proc that card and Draw 2', notes: 'Add one play per proc' },
-    'card-1213': { text: 'Draw 1 X-Cost cards\nApply the X of that card as X+1 until activated' },
+    'unique1-ep3': { notes: 'Add one Inferno Rhapsody play per proc' },
+    'unique1-ep4': { notes: 'Add one play per proc' },
 
     // Night Rain, I–V
-    'card-1214': { creates: [FLAME_ARTS], text: '1 Flame Arts\nStreak: Draw 1 Inferno Rhapsody' },
-    'card-1215': { creates: [FLAME_ARTS], text: '1 Flame Arts\nStreak: Draw 2 Inferno Rhapsody' },
-    'card-1216': { creates: [FLAME_ARTS], text: '2 Flame Arts\nStreak: The next 2 times Flame Arts is activated, 2 Flame Arts' },
-    'card-1217': { creates: [FLAME_ARTS], text: '1 Flame Arts for each Inferno Rhapsody in Graveyard' },
-    'card-1218': { creates: [FLAME_ARTS], text: '2 Flame Arts\nAt the start of the turn, move to hand' },
-    'card-1219': { creates: [FLAME_ARTS], text: '1 Flame Arts\nStreak: Apply the next X as X+2' },
+    'unique2': { creates: [FLAME_ARTS] },
+    'unique2-ep1': { creates: [FLAME_ARTS] },
+    'unique2-ep2': { creates: [FLAME_ARTS] },
+    'unique2-ep3': { creates: [FLAME_ARTS] },
+    'unique2-ep4': { creates: [FLAME_ARTS] },
+    'unique2-ep5': { creates: [FLAME_ARTS] },
 
     // Soulfire Dance, I–V (X-cost: hits X+1, set on each play)
-    'card-1220': { text: '{100%} Damage × X+1\nDraw X' },
-    'card-1221': { text: '{150%} Damage × X+1\nDraw X' },
-    'card-1222': {
-      text: '[Unique]\n{100%} Damage × X+1\nProc Inferno Rhapsody in Graveyard on the target for each Hit Count',
+    'unique3-ep2': {
+      
       notes: 'Add one Inferno Rhapsody play per hit',
     },
-    'card-1223': {
-      text: '{150%} Damage × X+1\nIncrease Damage Amount of the next Heavensfall by 50% for each Hit Count (max 500%)',
+    'unique3-ep3': {
+      
       effects: [cardBuff('heavensfall-per-hit', 'Damage Amount of the next Heavensfall for each Hit Count', '50%', 'Heavensfall',
         { counter: 'Soulfire Dance III hits', maxStacks: 10 })],
     },
-    'card-1224': { creates: [FLAME_ARTS], text: 'Draw X\nX Flame Arts × 2\nX Descent' },
-    // Prydwen has no Cost: 2 in game
-    'card-1225': { cost: 2, creates: [FLAME_ARTS], text: '[Unique]\nAdd 1 Hit(s) to Flame Arts' },
+    'unique3-ep4': { creates: [FLAME_ARTS] },
+    // Cost 2 in game
+    'unique3-ep5': { cost: 2, creates: [FLAME_ARTS] },
 
     // Blazing War Dance (Mythic, no epiphanies); E1 adds the 100% to the Inferno Rhapsody it moves
-    'card-1226': {
+    'unique4': {
       text: '[Exhaust / Unique]\nMove Inferno Rhapsody to hand for each Descent gained this turn'
         + '{E1:\nIncrease Damage Amount of Inferno Rhapsody moved to hand by 100% until activated}',
       effects: [cardBuff('e1-moved', 'Damage Amount of Inferno Rhapsody moved to hand', '100%', 'Inferno Rhapsody/Inferno Rhapsody: Heaven',

@@ -1,4 +1,4 @@
-// Maribell: our additions to the Prydwen import (src/data/prydwen/maribell.json). Card keys are the import's ids.
+// Maribell: our additions to the card import (src/data/kits/maribell.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Shield isn't computed: each play sets the Shield owned, read in game (owner, 2026-11-01). Shelter Strike and Oh... I see. IV deal Fixed
 // Damage = % x that number. Resolute Blitz IV and E6 add damage equal to a % of it under the multipliers, as they don't say Fixed (owner, 2026-11-01; Unconfirmed).
@@ -60,60 +60,53 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-01), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: 450% at E4 (350% + 100%)
-    'card-308': { text: '{E4:450%|{350%}} Shield' },
-    'card-309': { text: '{100%} Defense-Based Damage' },
-    'card-310': { text: '{100%} Shield\n{P3-1:1 Counterattack}', creates: [COUNTERATTACK] },
-    'card-311': { text: '{220%} Shield\n{P3-1:1 Counterattack}', creates: [COUNTERATTACK] },
+    'start2': { creates: [COUNTERATTACK] },
+    'start3': { creates: [COUNTERATTACK] },
 
     // Resolute Blitz, I-V
-    'card-312': { text: '[Pulverize]\n{140%} Defense-Based Damage\n20% DMG-Based Shield\n1 Counterattack', creates: [COUNTERATTACK] },
-    'card-313': { text: '[Pulverize]\n{210%} Defense-Based Damage\n20% DMG-Based Shield\n1 Counterattack\nWhen Damage is inflicted, add 1 Counterattack', creates: [COUNTERATTACK] },
-    'card-314': { text: '[Pulverize]\n{140%} Defense-Based Damage\n20% DMG-Based Shield\n2 Counterattack', creates: [COUNTERATTACK] },
-    'card-315': { text: '[Pulverize]\n{210%} Defense-Based Damage to all enemies\n20% DMG-Based Shield\nGain Counterattack for each target Damaged', creates: [COUNTERATTACK] },
-    'card-316': {
-      text: '[Pulverize]\n{210%} Defense-Based Damage\n20% DMG-Based Shield\nIncreases Damage Amount equal to 30% of Shield owned',
+    'start4': { creates: [COUNTERATTACK] },
+    'start4-ep1': { creates: [COUNTERATTACK] },
+    'start4-ep2': { creates: [COUNTERATTACK] },
+    'start4-ep3': { creates: [COUNTERATTACK] },
+    'start4-ep4': {
+      
       effects: [cardBuff('shield', 'Damage Amount equal to 30% of Shield owned', '30%', 'Resolute Blitz IV', { type: 'Flat', counter: 'Shield owned' })],
     },
     // In game 210% at Signature level 6, where the others are raised: no upgrade, like Mei Lin's Jewel V
-    'card-317': { text: 'At the end of the turn, 1 Counterattack\n{210%} Defense-Based Damage to random enemies', upgrade: null, notes: 'One play per turn', creates: [COUNTERATTACK] },
+    'start4-ep5': { text: 'At the end of the turn, 1 Counterattack\n{210%} Defense-Based Damage to random enemies', upgrade: null, notes: 'One play per turn', creates: [COUNTERATTACK] },
 
     // Maribell Shelter MK.II, I-V
-    'card-318': { text: '[Pulverize]\n{120%} Defense-Based Damage\n100% DMG-Based Shield' },
-    'card-319': { text: '[Pulverize]\n{120%} Defense-Based Damage to all enemies\n100% DMG-Based Shield' },
-    'card-320': { text: '[Pulverize]\n{160%} Defense-Based Damage\n100% DMG-Based Shield' },
-    'card-321': { text: '[Pulverize]\n{280%} Defense-Based Damage\n100% DMG-Based Shield' },
-    'card-322': {
-      text: '[Pulverize]\n{160%} Defense-Based Damage\n+50% Damage Amount for each Counterattack of this unit',
+    'unique1-ep4': {
+      
       effects: [cardBuff('counterattack', 'Damage Amount for each Counterattack of this unit', '+50%', 'Maribell Shelter MK.II IV', { counter: 'Counterattack owned', maxStacks: 10 })],
     },
-    'card-323': { text: '[Pulverize]\n{120%} Defense-Based Damage\n100% DMG-Based Shield' },
 
     // Wolves' Dome, I-V
-    'card-324': { text: '2 Counterattack\nAt the start of the turn,\n1 Counterattack\n2 Crystallization', creates: [COUNTERATTACK] },
-    'card-325': { text: '[Initiation]\n2 Counterattack\nAt the start of the turn,\n1 Counterattack\n2 Crystallization', creates: [COUNTERATTACK] },
-    'card-326': { text: '2 Counterattack\nAt the start of the turn,\n1 Counterattack and 80% Fixed Shield', creates: [COUNTERATTACK] },
-    'card-327': { text: '2 Counterattack\nAt the start of the turn,\n2 Counterattack\n2 Crystallization', creates: [COUNTERATTACK] },
-    'card-328': { text: '2 Counterattack\nFor 1 turn, 2 Resolve', creates: [COUNTERATTACK] },
-    'card-329': {
-      text: '[Lead]\nAt the start of the turn,\n2 Counterattack\n+20% Damage Amount to Counterattacks of this unit',
+    'unique2': { creates: [COUNTERATTACK] },
+    'unique2-ep1': { creates: [COUNTERATTACK] },
+    'unique2-ep2': { creates: [COUNTERATTACK] },
+    'unique2-ep3': { creates: [COUNTERATTACK] },
+    'unique2-ep4': { creates: [COUNTERATTACK] },
+    'unique2-ep5': {
+      
       creates: [COUNTERATTACK],
       effects: [cardBuff('counterattacks', 'Damage Amount to Counterattacks of this unit', '+20%', 'Counterattack')],
     },
 
     // Oh... I see., I-V
-    'card-330': { text: '{100%} Shield\n1 Counterattack\n1 Weaken to all enemies', creates: [COUNTERATTACK] },
-    'card-331': { text: '{150%} Shield\n1 Counterattack\n2 Weaken to all enemies', creates: [COUNTERATTACK] },
-    'card-332': { text: '{150%} Shield\n2 Counterattack', creates: [COUNTERATTACK] },
-    'card-333': { text: '2 Counterattack\n2 Weaken to all enemies', creates: [COUNTERATTACK] },
-    'card-334': {
+    'unique3': { creates: [COUNTERATTACK] },
+    'unique3-ep1': { creates: [COUNTERATTACK] },
+    'unique3-ep2': { creates: [COUNTERATTACK] },
+    'unique3-ep3': { creates: [COUNTERATTACK] },
+    'unique3-ep4': {
       text: 'At the end of the turn, Fixed Damage equal to {F50%} of Shield owned to the enemy with the lowest HP',
       scaling: 'Fixed', pct: 0.5, hits: 1, fixedOf: 'Shield owned', notes: 'One play per turn',
     },
-    'card-335': { text: '[Unique]\nAt the start of the turn, 25% Fixed Shield equal to number of the own Counterattack' },
 
-    'card-336': {
+    'unique4': {
       text: '[Pulverize]\nFixed Damage equal to {E1:{F100%+50%}|{F100%}} of Shield owned',
-      scaling: 'Fixed', pct: 1, hits: 1, fixedOf: 'Shield owned',
+      // E1's +50% is added after the upgrade (e1-strike), so the card's own % stays 100%
+      egoCard: {}, fixedOf: 'Shield owned',
     },
   },
   extraCards: [

@@ -40,7 +40,7 @@ export type Switch = boolean | number
  * A teammate's effects only count for the main character when they are 'allies' or 'enemy'. */
 export type EffectTarget = 'self' | 'allies' | 'enemy'
 
-// ---------------------------------------------------------------- presets (src/data: imported from Prydwen + our additions)
+// ---------------------------------------------------------------- presets (src/data: imported + our additions)
 
 export interface StatEffect {
   kind: 'Stat'
@@ -175,7 +175,7 @@ export interface Trigger {
 
 export interface CharacterPreset {
   name: string
-  /** Prydwen's slug, also the file name in src/data/prydwen and src/data/characters. */
+  /** The character's slug, also the file name in src/data/kits and src/data/characters. */
   slug?: string
   element: Element
   class: CharClass
@@ -193,7 +193,7 @@ export interface CharacterPreset {
   potentialEgo?: { level: number; levels: number }[]
   /** Damage the character's keywords set off on any team member's play (Selena's Mark). */
   triggers?: Trigger[]
-  /** When the character was last compared with the owner's in-game screenshots; missing = not reviewed yet (Prydwen's data only). */
+  /** When the character was last compared with the owner's in-game screenshots; missing = not reviewed yet (the imported cards only). */
   verified?: Verified
   /** Per-play counters a new play of this character starts with (Rin's Dark Mist Stance: on); after that they're the play's own. */
   playStacks?: Record<string, number>
@@ -205,7 +205,7 @@ export interface Verified {
   gameVersion: string
 }
 
-/** A Potential node ('3-1') or a Manifest Ego level (dupes, 1-6), as Prydwen lists them. Reference text. */
+/** A Potential node ('3-1') or a Manifest Ego level (dupes, 1-6), as the game lists them. Reference text. */
 export interface KitEntry {
   name: string
   text: string
@@ -217,7 +217,7 @@ export const MAX_EGO_LEVEL = 6
 export const MAX_POTENTIAL_LEVEL = 10
 
 /** Potential that raises a card's damage: Basic Card Upgrade (Basic cards) or Signature Card Upgrade
- * (Prydwen: 'Unique Card Upgrade'; the character's other cards, generated ones included; not Ego skills). */
+ * (the character's other cards, generated ones included; not Ego skills). */
 export type PotentialUpgrade = 'Basic' | 'Signature'
 
 export const CARD_CATEGORIES = ['Starting Card', 'Unique Card', 'Epiphany Card', 'Ego Skill', 'Generated Card'] as const
@@ -234,7 +234,7 @@ export interface CardPreset {
   cost?: number | null
   /** Defaults to the character's element. */
   element?: Element
-  /** Prydwen's card category (Starting Card, Unique Card, Epiphany Card, Ego Skill, Generated Card). */
+  /** The card's category (Starting Card, Unique Card, Epiphany Card, Ego Skill, Generated Card). */
   category?: string
   rarity?: string
   /** Comma-separated (element and cost are their own fields). */
@@ -248,7 +248,7 @@ export interface CardPreset {
   targetRavaged?: boolean
   /** Card text as shown in-game; may hold tokens for the build's numbers (src/engine/cardText.ts). */
   text: string
-  /** Card art (art only, 420x632 from cznmetadecks or 200x300 from Prydwen): 'cards/<slug>/<file>', copied into public/ by the import. */
+  /** Card art (art only, 420x632): 'cards/<slug>/<file>', copied into public/ by the import. */
   image?: string
   /** See Card.perCost. */
   perCost?: boolean
@@ -276,6 +276,8 @@ export interface CardPreset {
   nodeTags?: Record<string, string>
   /** Base % and hits a Potential node changes the card to while it's on: { '3-1': { pct: 0.7, hits: 2 } } (Chizuru's Moonslash). */
   nodeCard?: Record<string, { pct?: number; hits?: number }>
+  /** Base % and hits from a Manifest Ego level on: { 3: { pct: 7 } } (Chizuru's Ego skill at E3); the highest level reached wins. */
+  egoCard?: Record<number, { pct?: number; hits?: number }>
   notes?: string
   /** Stat boosts / buffs the card gives while it's in the deck (switch per build, default on). */
   effects?: Effect[]
@@ -356,7 +358,7 @@ export interface Presets {
   equipFlat?: Record<EquipSlot, Record<EquipRarity, number>>
 }
 
-/** A character as imported from Prydwen (src/data/prydwen/<slug>.json, generated: never edit by hand). */
+/** A character as imported (src/data/kits/<slug>.json, generated: never edit by hand). */
 export interface ImportedCharacter {
   name: string
   slug: string

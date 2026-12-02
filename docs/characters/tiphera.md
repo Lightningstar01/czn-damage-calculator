@@ -2,9 +2,9 @@
 
 What the owner confirmed about this character's cards. The general rules are in [FORMULA.md](../FORMULA.md).
 
-- **Tiphera** (owner's screenshots, 2026-10-28; Basic 1, Signature 6): every in-game % = Prydwen's base x upgrade
-  (Creation and Destruction 120% -> 134%). Prydwen's Ego skill has the E3 numbers ("3 times"); in-game base is 2.
-  - Archetype cards show Heal / Shield 67%, Prydwen 50%: (50% + Potential 5-1's +5% +5% at Defense 250 or higher) x 1.12
+- **Tiphera** (owner's screenshots, 2026-10-28; Basic 1, Signature 6): every in-game % = the base x upgrade
+  (Creation and Destruction 120% -> 134%). The Ego skill's in-game base is 2 times (E3: 3).
+  - Archetype cards show Heal / Shield 67%: (50% + Potential 5-1's +5% +5% at Defense 250 or higher) x 1.12
     matches, so the card text shows it that way. Heal and shield only, no damage.
   - **Archetype: △ / Event Horizon** (User, 2026-10-28): "Increase Damage Amount of the first Hit of next Attack Card
     by 30% / 40%" reaches the next Attack card of **any ally** (`allies`), first hit only, multiplicative (no "+").

@@ -76,7 +76,7 @@ function BuildSection() {
       </div>
       <p className="muted">{verified
         ? `${name}'s cards reviewed against the game on ${verified.date} (game version ${verified.gameVersion}).`
-        : `${name} is not reviewed yet: Prydwen's cards only, with no character buffs.`}</p>
+        : `${name} is not reviewed yet: the imported cards only, with no character buffs.`}</p>
     </Section>
   )
 }
@@ -134,7 +134,7 @@ function PotentialSection() {
     )
   }
   return (
-    <Section title="Potentials" help="Card upgrade levels from the Potential screen: each level raises the card's base damage by 2%. Basic Card Upgrade: Basic cards. Signature Card Upgrade (Prydwen: Unique Card Upgrade): the character's other cards, generated ones too; not Ego skills. Stat potentials are in the stats screen. Below: the nodes that change cards or damage; switch off the ones you haven't unlocked.">
+    <Section title="Potentials" help="Card upgrade levels from the Potential screen: each level raises the card's base damage by 2%. Basic Card Upgrade: Basic cards. Signature Card Upgrade: the character's other cards, generated ones too; not Ego skills. Stat potentials are in the stats screen. Below: the nodes that change cards or damage; switch off the ones you haven't unlocked.">
       <div className="grid2">
         {field('Basic Card Upgrade', 'basicLevel')}
         {field('Signature Card Upgrade', 'signatureLevel')}

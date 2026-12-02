@@ -26,41 +26,41 @@ describe('Heidemarie', () => {
   const run = (b: ReturnType<typeof ownerBuild>) => computeBuild(PRESETS, 'Heidemarie', b.a, settings)
 
   it("card text matches the owner's in-game screenshots", () => {
-    expect(text('card-1064')).toBe('400% Damage\n+80% Damage Amount for each card Discarded this battle (max 20 cards)')
-    expect(text('card-1065')).toBe('102% Damage\n+30% Damage Amount to Effulgent Blade for 1 turn')
-    expect(text('card-1066')).toBe('102% Shield')
-    expect(text('card-1067')).toBe('[Linked]\n93% Damage × 2\nAttunement: Create 1 Effulgent Blade')
-    expect(text('card-1069')).toContain('209% Damage\nAdd 1 Hit for each Effulgent Blade in hand before activation')
-    expect(text('card-1072')).toContain('580% Damage to all enemies')
-    expect(text('card-1079')).toBe('[Linked]\n139% Damage\n+120% Damage Amount for each Linked card in hand before activation')
-    expect(text('card-1080')).toContain('209% Damage\n+180% Damage Amount')
-    expect(text('card-1081')).toContain('348% Damage')
-    expect(text('card-1082')).toContain('116% Damage')
-    expect(text('card-1084')).toBe('[Linked / Unique]\nWhen used, 406% Damage × 2\nWhen this card is Discarded, 348% Damage to all enemies')
-    expect(text('card-1092')).toBe('[Linked]\n139% Damage\nWhen this card is Discarded, 139% Extra Attack to a random enemy\n'
+    expect(text('ego-skill')).toBe('400% Damage\n+80% Damage Amount for each card Discarded this battle (max 20 cards)')
+    expect(text('start1')).toBe('102% Damage\n+30% Damage Amount to Effulgent Blade for 1 turn')
+    expect(text('start3')).toBe('102% Shield')
+    expect(text('start4')).toBe('[Linked]\n93% Damage × 2\nAttunement: Create 1 Effulgent Blade')
+    expect(text('start4-ep2')).toContain('209% Damage\nAdd 1 Hit for each Effulgent Blade in hand before activation')
+    expect(text('start4-ep5')).toContain('580% Damage to all enemies')
+    expect(text('unique2')).toBe('[Linked]\n139% Damage\n+120% Damage Amount for each Linked card in hand before activation')
+    expect(text('unique2-ep1')).toContain('209% Damage\n+180% Damage Amount')
+    expect(text('unique2-ep2')).toContain('348% Damage')
+    expect(text('unique2-ep3')).toContain('116% Damage')
+    expect(text('unique2-ep5')).toBe('[Linked / Unique]\nWhen used, 406% Damage × 2\nWhen this card is Discarded, 348% Damage to all enemies')
+    expect(text('created1')).toBe('[Linked]\n139% Damage\nWhen this card is Discarded, 139% Extra Attack to a random enemy\n'
       + 'This card does not move to Draw Pile on Shuffle')
-    expect(text('card-1093')).toBe('[Unique]\n812% Damage\nExhaust all Effulgent Blade in Graveyard, then +120% base Damage Amount for each '
+    expect(text('unique4-plus1')).toBe('[Unique]\n812% Damage\nExhaust all Effulgent Blade in Graveyard, then +120% base Damage Amount for each '
       + 'Exhausted\nAt the end of the turn, change this card into Effulgent Compression')
   })
 
   it('Ego levels and nodes change the text', () => {
-    expect(text('card-1064', ownerBuild(3))).toBe('600% Damage\n+100% Damage Amount for each card Discarded this battle (max 30 cards)')
-    expect(text('card-1093', ownerBuild(0))).toContain('580% Damage\nExhaust all Effulgent Blade in Graveyard, then +100% base')
+    expect(text('ego-skill', ownerBuild(3))).toBe('600% Damage\n+100% Damage Amount for each card Discarded this battle (max 30 cards)')
+    expect(text('unique4-plus1', ownerBuild(0))).toContain('580% Damage\nExhaust all Effulgent Blade in Graveyard, then +100% base')
     const b = ownerBuild()
     b.a.potentialNodes = { '3-1': false, '5-1': false }
-    expect(text('card-1065', b)).toBe('102% Damage')
+    expect(text('start1', b)).toBe('102% Damage')
     b.a.potentialNodes = {}
     b.a.stats.attack = 500
-    expect(text('card-1065', b)).toBe('112% Damage\n+30% Damage Amount to Effulgent Blade for 1 turn')
+    expect(text('start1', b)).toBe('112% Damage\n+30% Damage Amount to Effulgent Blade for 1 turn')
   })
 
   it('Effulgent Blades discarded on a play add their Extra Attacks, raised by the Blade buffs', () => {
     const b = ownerBuild()
-    b.a.deck.push({ id: 'rain', preset: 'card-1067' }, { id: 'exp', preset: 'card-1085' }, { id: 'flash', preset: 'card-1065' })
+    b.a.deck.push({ id: 'rain', preset: 'start4' }, { id: 'exp', preset: 'unique3' }, { id: 'flash', preset: 'start1' })
     b.a.rotation = [
       { cardId: 'rain', stacks: { 'Effulgent Blades discarded': 2 } },
       { cardId: 'rain', stacks: { 'Effulgent Blades discarded': 1, 'Effulgent Expansion this turn': 1, 'Sword Flash this turn': 1 } },
-      { cardId: 'auto:card-1092', stacks: { 'Effulgent Expansion this turn': 1 } },
+      { cardId: 'auto:created1', stacks: { 'Effulgent Expansion this turn': 1 } },
     ]
     const r = run(b)
     const blade = 1.2 * 1.16
@@ -74,7 +74,7 @@ describe('Heidemarie', () => {
 
   it("Sword Rain III procs 5 Blades; E2's Crimson Blade adds unraised 120% Extra Attacks", () => {
     const b = ownerBuild()
-    b.a.deck.push({ id: 'r3', preset: 'card-1070' }, { id: 'thread', preset: 'card-1079' })
+    b.a.deck.push({ id: 'r3', preset: 'start4-ep3' }, { id: 'thread', preset: 'unique2' })
     b.a.rotation = [
       { cardId: 'r3', stacks: { 'Effulgent Expansion this turn': 0 } },
       { cardId: 'thread', stacks: { 'Crimson Blade activations': 3, 'Linked cards in hand': 2 } },
@@ -90,12 +90,12 @@ describe('Heidemarie', () => {
 
   it('Thread of Light II triples the hit; V discarded is a play of its own; Release and the Ego skill count per play', () => {
     const b = ownerBuild()
-    b.a.deck.push({ id: 't2', preset: 'card-1081' }, { id: 't5', preset: 'card-1084' }, { id: 'comp', preset: 'card-1091' })
+    b.a.deck.push({ id: 't2', preset: 'unique2-ep2' }, { id: 't5', preset: 'unique2-ep5' }, { id: 'comp', preset: 'unique4' })
     b.a.rotation = [
       { cardId: 't2', stacks: { 'Thread of Light II: 3+ Linked cards in hand': 1 } },
       { cardId: 'auto:tl5-discard' },
-      { cardId: 'auto:card-1093', stacks: { 'Effulgent Blades exhausted': 4 } },
-      { cardId: 'auto:card-1064', stacks: { 'Cards discarded this battle': 25 } },
+      { cardId: 'auto:unique4-plus1', stacks: { 'Effulgent Blades exhausted': 4 } },
+      { cardId: 'auto:ego-skill', stacks: { 'Cards discarded this battle': 25 } },
     ]
     const r = run(b)
     expect(r.plays[0].nonCrit).toBeCloseTo(3 * 1.16 * 35 * 3)

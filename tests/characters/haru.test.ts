@@ -30,34 +30,34 @@ describe('Haru', () => {
 
   it("card text matches the owner's in-game screenshots", () => {
     const text = textAt(0)
-    expect(text('card-637')).toBe('600% Damage\n+60% Damage Amount for each beneficial effect in possession (max +600%)')
-    expect(text('card-638')).toBe('122% Damage\n+10% Damage Amount to Anchor Shot')
-    expect(text('card-639')).toBe('245% Damage\n+10% Damage Amount to Anchor Shot')
-    expect(text('card-640')).toBe('102% Shield')
-    expect(text('card-641')).toBe('[Pulverize]\n365% Damage\n+100% Damage Amount for each activation of this card (max 10)')
-    expect(text('card-642')).toBe('[Pulverize]\n479% Damage\n+150% Damage Amount for each activation of this card (max 10)')
-    expect(text('card-643')).toBe('[Pulverize]\n422% Damage\nStreak: Add 1 Hit')
-    expect(text('card-644')).toContain('[Retain / Pulverize]\n422% Damage')
-    expect(text('card-645')).toContain('456% Damage')
-    expect(text('card-646')).toContain('422% Damage')
-    expect(text('card-653')).toBe('274% Damage to all enemies\nIf there is only one target, +100% Damage Amount')
-    expect(text('card-654')).toBe('365% Damage to all enemies\nIf there is only one target, +150% Damage Amount')
-    expect(text('card-655')).toBe('[Weakness Attack]\n365% Damage to all enemies')
-    expect(text('card-656')).toContain('308% Damage')
-    expect(text('card-657')).toContain('308% Damage')
-    expect(text('card-658')).toContain('365% Damage')
-    expect(text('card-659')).toBe('[Retain]\nIncrease Damage Amount of Attack Cards of this unit by 50% for 1 turn')
-    expect(text('card-665')).toBe('[Retain]\nIncrease Damage Amount of Anchor Shot in hand by 80% for 1 turn until activated')
-    expect(preset('card-659').cost).toBe(0)
-    expect(preset('card-662').cost).toBe(1)
+    expect(text('ego-skill')).toBe('600% Damage\n+60% Damage Amount for each beneficial effect in possession (max +600%)')
+    expect(text('start1')).toBe('122% Damage\n+10% Damage Amount to Anchor Shot')
+    expect(text('start2')).toBe('245% Damage\n+10% Damage Amount to Anchor Shot')
+    expect(text('start3')).toBe('102% Shield')
+    expect(text('start4')).toBe('[Pulverize]\n365% Damage\n+100% Damage Amount for each activation of this card (max 10)')
+    expect(text('start4-ep1')).toBe('[Pulverize]\n479% Damage\n+150% Damage Amount for each activation of this card (max 10)')
+    expect(text('start4-ep2')).toBe('[Pulverize]\n422% Damage\nStreak: Add 1 Hit')
+    expect(text('start4-ep3')).toContain('[Retain / Pulverize]\n422% Damage')
+    expect(text('start4-ep4')).toContain('456% Damage')
+    expect(text('start4-ep5')).toContain('422% Damage')
+    expect(text('unique2')).toBe('274% Damage to all enemies\nIf there is only one target, +100% Damage Amount')
+    expect(text('unique2-ep1')).toBe('365% Damage to all enemies\nIf there is only one target, +150% Damage Amount')
+    expect(text('unique2-ep2')).toBe('[Weakness Attack]\n365% Damage to all enemies')
+    expect(text('unique2-ep3')).toContain('308% Damage')
+    expect(text('unique2-ep4')).toContain('308% Damage')
+    expect(text('unique2-ep5')).toContain('365% Damage')
+    expect(text('unique3')).toBe('[Retain]\nIncrease Damage Amount of Attack Cards of this unit by 50% for 1 turn')
+    expect(text('unique4')).toBe('[Retain]\nIncrease Damage Amount of Anchor Shot in hand by 80% for 1 turn until activated')
+    expect(preset('unique3').cost).toBe(0)
+    expect(preset('unique3-ep3').cost).toBe(1)
   })
 
   it('E3 Power Strike is 800%, +80% each, max +800%; E1 Lift Anchor is 120%', () => {
     const text = textAt(3)
-    expect(text('card-637')).toBe('800% Damage\n+80% Damage Amount for each beneficial effect in possession (max +800%)')
-    expect(text('card-665')).toContain('by 120% for 1 turn')
+    expect(text('ego-skill')).toBe('800% Damage\n+80% Damage Amount for each beneficial effect in possession (max +800%)')
+    expect(text('unique4')).toContain('by 120% for 1 turn')
     const { a } = ownerBuild(3)
-    a.rotation = [{ cardId: 'auto:card-637', stacks: { 'Beneficial effects': 12 } }]
+    a.rotation = [{ cardId: 'auto:ego-skill', stacks: { 'Beneficial effects': 12 } }]
     expect(computeBuild(PRESETS, 'Haru', a, settings).plays[0].nonCrit).toBeCloseTo((6 + 2 + 10 * 0.8) * 775 * 0.35)
     a.egoLevel = 0
     expect(computeBuild(PRESETS, 'Haru', a, settings).plays[0].nonCrit).toBeCloseTo((6 + 10 * 0.6) * 775 * 0.35)
@@ -65,7 +65,7 @@ describe('Haru', () => {
 
   it('Potential 7 needs Attack 600 for its second +10%', () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 'as', preset: 'card-641' })
+    a.deck.push({ id: 'as', preset: 'start4' })
     a.rotation = [{ cardId: 'as' }]
     expect(computeBuild(PRESETS, 'Haru', a, settings).plays[0].nonCrit).toBeCloseTo(3.2 * 1.14 * 775 * 0.35)
     a.stats.attack = 599
@@ -74,7 +74,7 @@ describe('Haru', () => {
 
   it('Anchor Shot: activations, Anchors played, Pulverize and Lift Anchor; every epiphany gets them', () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 'as', preset: 'card-645' }, { id: 'la', preset: 'card-665' })
+    a.deck.push({ id: 'as', preset: 'start4-ep4' }, { id: 'la', preset: 'unique4' })
     a.rotation = [{ cardId: 'as', stacks: { 'Anchor Shot activations': 3, 'Anchors played': 2, 'Target holding Shield': 1, 'Lift Anchor': 1 } }]
     const r = computeBuild(PRESETS, 'Haru', a, settings)
     // (380% + 20%) x 1.14 x (1 + 20% + 80%) + 3 x 100% + 2 x 10%
@@ -83,7 +83,7 @@ describe('Haru', () => {
 
   it('Charge Energy V is always on; single target is a switch; III and Power Supply read the play', () => {
     const { a } = ownerBuild(4)
-    a.deck.push({ id: 'pc', preset: 'card-653' }, { id: 'ce', preset: 'card-664' }, { id: 'ce3', preset: 'card-662' })
+    a.deck.push({ id: 'pc', preset: 'unique2' }, { id: 'ce', preset: 'unique3-ep5' }, { id: 'ce3', preset: 'unique3-ep3' })
     a.rotation = [{ cardId: 'pc', stacks: { 'Cards of this unit in hand': 2, 'Power Supply': 5 } }]
     // 240% x 1.14 x (1 + 40%) + single target 100% + 2 x 70% + 3 x 30%
     const pct = 2.4 * 1.14 * 1.4 + 1 + 1.4 + 0.9
@@ -94,7 +94,7 @@ describe('Haru', () => {
 
   it('E2 / E6 lower Anchor Shot per AP short; E6 adds 30% on the start-of-turn card', () => {
     const { a } = ownerBuild(2)
-    a.deck.push({ id: 'as', preset: 'card-641' })
+    a.deck.push({ id: 'as', preset: 'start4' })
     a.rotation = [{ cardId: 'as', stacks: { 'AP short of Cost': 2, 'Start-of-turn Anchor Shot': 1 } }]
     expect(computeBuild(PRESETS, 'Haru', a, settings).plays[0].nonCrit).toBeCloseTo(3.2 * 1.14 * (1 - 0.6) * 775 * 0.35)
     // E6 has E5's +3 levels on the upgrade: Unique 10

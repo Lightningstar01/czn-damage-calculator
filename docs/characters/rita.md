@@ -3,8 +3,8 @@
 What the owner confirmed about this character's cards. The general rules are in [FORMULA.md](../FORMULA.md).
 
 - **Rita** (owner's screenshots, 2026-11-08; level 60, Attack 881, Defense 221, Health 574, Critical Chance 49.7%, Critical Damage 152.4%, Justice Damage 16%, Extra Damage 11.3%, Damage over Time 6.4%, E1; Basic upgrade 10/10, Common 1/10, Unique 8/10; nodes 3-1, 5-1 and 7 unlocked, 5-2 locked):
-  every in-game % is Prydwen's base x 1.20 (Basic) or x 1.16 (Unique), except where listed below. `gameVersion` 841 is taken from the other reviews the same day: the screenshots don't show it.
-  - Prydwen corrections (wording only, no numbers): the game says "activated" / "proc" where Prydwen says "used" / "activate"; Future Decreed III procs a 3-Cost card, not an Attack Card, from the Draw Pile; Future Decreed V has no "manually"; Hour of Glory counts "each Cost of cards activated this battle"; E5 raises the Signature Card Upgrade (Prydwen: Unique).
+  every in-game % is the base x 1.20 (Basic) or x 1.16 (Unique), except where listed below. `gameVersion` 841 is taken from the other reviews the same day: the screenshots don't show it.
+  - Corrections from the game (wording only, no numbers): the game says "activated" / "proc"; Future Decreed III procs a 3-Cost card, not an Attack Card, from the Draw Pile; Future Decreed V has no "manually"; Hour of Glory counts "each Cost of cards activated this battle"; E5 raises the Signature Card Upgrade.
   - **Time Acceleration** 492% = (350% + 3-1's +50% + 5-1's +5% + 5% from Attack 500) x 1.20: both nodes raise the card's % (`Card +`), as for the other characters' 5-1.
   - **Chrono Archon II** and **Future Decreed V** show 100% and 300% at Unique 8, so their damage isn't raised by the upgrade. Each play of the Upgrade card stands for one end of turn (Chrono Archon II, with the Chronal Ascension count) or one card whose Cost was increased, used (Future Decreed V).
   - **Chrono Archon II** hits once per Chronal Ascension, each 100%. **Unconfirmed** (the owner isn't sure, 2026-11-08); in-game test `rita-readings`.

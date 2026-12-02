@@ -19,7 +19,7 @@ What the owner confirmed about this character's cards. The general rules are in 
     Enhanced Ballista's +30% is Critical Chance on itself.
   - E6's Mark is the Mark keyword, Veronica's 100% Extra Attack on each Attack Card played with Mark above 0, unraised (as Renoa's).
   - Every Ballista joins the deck with Rapid Fire (3-1 creates a random one); each Firing Preparation version brings its own.
-  - Prydwen corrections: the Ballistas other than Piercing read 0% (no Extra Attack phrase); set to their %, hits and Extra Attack kind.
+  - Corrections from the game: the Ballistas other than Piercing read 0% (no Extra Attack phrase); set to their %, hits and Extra Attack kind.
     Wording updated from the game (Pendant of Resolution's "Skill Card of a different Combatant", Sir Kowalski IV's Exhaust, node 7's
     "700 or higher"). Pendant of Resolution IV reads "50%% chance" in game (a typo there), written 50%.
   - Not counted: Shields, draws, Reload gains (set the stacks), card creation, Giant Ballista's other targets (one target).

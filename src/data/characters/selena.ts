@@ -1,10 +1,10 @@
-// Selena: our additions to the Prydwen import (src/data/prydwen/selena.json). Card keys are the import's ids.
+// Selena: our additions to the card import (src/data/kits/selena.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Mark (in game): "When an Attack Card is activated, inflict 100% Extra Attack, inflict Tenacity Damage equal to 0 Cost, and decrease
 // Mark by 1": a trigger on every Attack Card play by anyone while the play's Mark is above 0, Selena's own Extra Attack (owner,
 // 2026-10-28). Coordinated Attacks are Selena's Extra Attacks too (owner, 2026-10-28). Mark Damage buffs (Sniper's Domain, E2,
 // High-Power Scope III) boost only Mark hits, not E6's chance Extra Attack, which counts at 30% (expected value; owner, 2026-10-28).
-// Target Spotted I's Attunement 300% (Prydwen 200%) is its own unraised play (owner, 2026-10-28).
+// Target Spotted I's Attunement 300% is its own unraised play (owner, 2026-10-28).
 // Effect hits (Mark, Coordinated, Attunement) get no Attack / Skill card buffs; Passion Weakness makes Coordinated Attacks Weakness
 // Attacks too; Target Spotted V hits a Ravaged target (owner, 2026-10-28).
 import type { CharacterAdditions } from '../../engine/types'
@@ -54,9 +54,6 @@ export default {
     // E2 Awakening Memory (in game): "Selena's Mark damage is increased by +20%"
     { kind: 'Buff', id: 'e2-mark', name: "Selena's Mark damage", category: 'Ego Manifestation', value: '+20%', appliesTo: 'Mark',
       hitScope: 'All hits', condition: 'Always', egoLevel: 2 },
-    // E4 Inner Memory (in game): "+50% Damage Amount to Final Shot, and increase Mark by 1" (350% on the card)
-    { kind: 'Buff', id: 'e4-final-shot', name: 'Damage Amount to Final Shot', category: 'Ego Manifestation', type: 'Base %', value: '+50%',
-      appliesTo: 'Final Shot', hitScope: 'All hits', condition: 'Always', egoLevel: 4 },
   ],
   // Mark on the target: Selena's 100% Extra Attack on every Attack Card play. E6 Liberated Memory (in game): "When Selena's Mark is
   // activated, she has a 30% chance to inflict 100% Extra Attack on the target"
@@ -67,62 +64,45 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-10-28), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: 350% at E4 (300% + E4's +50%), Mark 3 -> 4
-    'card-394': { text: '{E4:350%|{300%}} Damage\n{E4:4|3} Mark' },
-    // 3-1 (Prydwen): "Engagement Fire card is changed to deal Piercing Damage" (not unlocked by the owner)
-    'card-395': { text: '{100%} Damage' },
-    'card-396': { text: '{100%} Shield' },
+    // 3-1: "Engagement Fire card is changed to deal Piercing Damage" (not unlocked by the owner)
+    'start1': { text: '{100%} Damage' },
 
     // High-Power Scope, I–V
-    'card-397': { text: '2 Mark' },
-    'card-398': { text: '2 Mark\nIf the Anticipated Action of the target is in an Attack state, add 2 Mark' },
-    'card-399': { text: 'When an Attack Card of this unit is activated, 1 Mark to the target' },
-    'card-400': {
-      text: '2 Mark\n+50% Mark Damage for 1 turn',
+    'start4-ep3': {
+      
       effects: [cardBuff('mark-dmg', 'Mark Damage for 1 turn', '+50%', 'Mark', { counter: 'High-Power Scope III', maxStacks: 1 })],
     },
-    'card-401': {
-      text: 'For 1 turn, when an Attack Card of another Combatant is activated, 100% Coordinated Attack to the target',
+    'start4-ep4': {
+      
       triggers: [{ card: 'coordinated', on: 'Attack', others: true, counter: 'High-Power Scope IV', maxStacks: 1 }],
     },
-    'card-402': { text: 'At the start of the turn, 1 Mark to all enemies' },
 
     // Target Spotted, I–V
-    'card-403': { text: '{150%} Damage\nAttunement: 1 Mark to a random enemy' },
-    'card-404': { text: '{100%} Damage\nAttunement: 300% Damage to a random enemy', creates: ['ts-attunement'] },
-    'card-405': { text: '{150%} Damage\n2 Mark\nIf the target is in a Mark state, add 2 Mark' },
-    'card-406': { text: '{150%} Shield\n2 Mark to all enemies' },
-    'card-407': { text: '{150%} Shield\nAttunement: Draw 1' },
-    'card-408': { text: 'On Ravage, 200% Coordinated Attack to the target', creates: ['ts-ravage'] },
+    'unique1-ep1': { creates: ['ts-attunement'] },
+    'unique1-ep5': { creates: ['ts-ravage'] },
 
     // Drone Bombing, I–V
-    'card-409': { text: '{120%} Damage to all enemies, 1 Passion Weakness', effects: [passionWeakness] },
-    'card-410': { text: '{120%} Damage to all enemies, 2 Passion Weakness', effects: [passionWeakness] },
-    'card-411': { text: '{120%} Damage to all enemies\nStreak: 2 Mark to all enemies' },
-    'card-412': {
-      text: '{120%} Damage to all enemies\n+40% base Damage Amount for each Passion Attack Card activated this turn',
+    'unique2': { effects: [passionWeakness] },
+    'unique2-ep1': { effects: [passionWeakness] },
+    'unique2-ep3': {
+      
       effects: [cardBuff('passion-cards', 'base Damage Amount for each Passion Attack Card activated this turn', '+40%', 'Drone Bombing III',
         { type: 'Base %', counter: 'Passion Attack Cards this turn' })],
     },
-    'card-413': {
-      text: 'For 1 turn, when performing a Attack Weakness, 100% chance to trigger Coordinated Attack on the target',
+    'unique2-ep4': {
+      
       triggers: [{ card: 'coordinated', on: 'ALL', weakness: true, counter: 'Drone Bombing IV', maxStacks: 1 }],
     },
-    'card-414': {
-      text: 'When a Passion Attack Card is activated, 50% Coordinated Attack to the target',
+    'unique2-ep5': {
+      
       triggers: [{ card: 'coordinated-50', on: 'Passion & Attack' }],
     },
 
     // Tactical Maneuver, I–V
-    'card-415': { text: '{150%} Shield\n2 Tenacity Damage' },
-    'card-416': { text: '{225%} Shield\n3 Tenacity Damage' },
-    'card-417': { text: '{150%} Damage\nIncrease Tenacity Damage of this card by 150%' },
-    'card-418': { text: '{225%} Shield\n2 Tenacity Damage\n2 Mark to enemies in a Ravage state' },
-    'card-419': { text: '[Retain]\nIf the target is in a Ravage state, recharge Tenacity' },
-    'card-420': { text: '1 Tenacity Damage to all enemies and 1 Mark' },
 
     // E1 Sleeping Memory: Initiation
-    'card-421': {
-      text: '[Unique{E1: / Initiation}]\n+80% Mark Damage',
+    'unique4': {
+      
       effects: [cardBuff('mark-dmg', 'Mark Damage', '+80%', 'Mark')],
     },
   },

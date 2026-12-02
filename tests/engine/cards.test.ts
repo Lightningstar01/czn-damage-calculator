@@ -19,7 +19,7 @@ describe('card presets', () => {
     expect(checkAdditions(IMPORTED, ADDITIONS)).toEqual([])
     const verified = { date: '2026-10-30', gameVersion: '841' }
     expect(checkAdditions(IMPORTED, { nobody: {}, 'mei-lin': { verified, cards: { 'card-0': {} } } })).toHaveLength(2)
-    expect(checkAdditions(IMPORTED, { 'mei-lin': { verified, cards: { 'card-338': { creates: ['card-0'] } } } })).toHaveLength(1)
+    expect(checkAdditions(IMPORTED, { 'mei-lin': { verified, cards: { 'start1': { creates: ['card-0'] } } } })).toHaveLength(1)
     const badEgo = { ...PRESETS.characters[0].effects[0], kind: 'Buff', id: 'x', egoLevel: 7 } as never
     expect(checkAdditions(IMPORTED, { 'mei-lin': { verified, effects: [badEgo] } })).toHaveLength(1)
     expect(checkAdditions(IMPORTED, { 'mei-lin': {} })).toEqual(["characters/mei-lin.ts: no verified date and game version"])
@@ -31,36 +31,36 @@ describe('card presets', () => {
     expect(check({ ego: { 7: { text: 'x' } } })).toHaveLength(1)
     expect(check({ potentials: { '9-9': { text: 'x' } } })).toHaveLength(1)
     expect(check({ effects: [{ ...PRESETS.characters[0].effects[0], id: 'x', node: '9-9' }] })).toHaveLength(1)
-    expect(check({ cards: { 'card-338': { nodeTags: { '9-9': 'X' } } } })).toHaveLength(1)
-    expect(check({ cards: { 'card-338': { nodeCard: { '9-9': { hits: 2 } } } } })).toHaveLength(1)
-    expect(check({ cards: { 'card-338': { text: '{P9-9:x} {100%@card-0}' } } })).toHaveLength(2)
+    expect(check({ cards: { 'start1': { nodeTags: { '9-9': 'X' } } } })).toHaveLength(1)
+    expect(check({ cards: { 'start1': { nodeCard: { '9-9': { hits: 2 } } } } })).toHaveLength(1)
+    expect(check({ cards: { 'start1': { text: '{P9-9:x} {100%@card-0}' } } })).toHaveLength(2)
     // Per-play counters named only once: a misspelling would do nothing, or split one switch in two
     expect(check({ playStacks: { Stance: 1 } })).toHaveLength(1)
-    expect(check({ cards: { 'card-338': { counterHits: { counter: 'Stance', hits: 1 } } } })).toHaveLength(1)
+    expect(check({ cards: { 'start1': { counterHits: { counter: 'Stance', hits: 1 } } } })).toHaveLength(1)
     // ...and the two are one letter apart
-    expect(check({ playStacks: { Stance: 1 }, cards: { 'card-338': { counterHits: { counter: 'Stanse', hits: 1 } } } })).toHaveLength(3)
-    expect(check({ playStacks: { Stance: 1 }, cards: { 'card-338': { counterHits: { counter: 'Stance', hits: 1 } } } })).toEqual([])
+    expect(check({ playStacks: { Stance: 1 }, cards: { 'start1': { counterHits: { counter: 'Stanse', hits: 1 } } } })).toHaveLength(3)
+    expect(check({ playStacks: { Stance: 1 }, cards: { 'start1': { counterHits: { counter: 'Stance', hits: 1 } } } })).toEqual([])
     const fixedOf = (name: string) => ({ scaling: 'Fixed', fixedOf: name })
-    expect(check({ cards: { 'card-338': fixedOf('Shield') } })).toHaveLength(1)
-    expect(check({ playStacks: { Shield: 0 }, cards: { 'card-338': fixedOf('Shield') } })).toEqual([])
-    expect(check({ playStacks: { Shield: 0 }, cards: { 'card-338': { ...fixedOf('Shield'), scaling: 'ATK' } } })).toHaveLength(1)
-    expect(check({ cards: { 'card-338': { text: '{E7:x} {E30:6|4} {E1:x}' } } })).toHaveLength(2)
-    expect(check({ cards: { 'card-338': { triggers: [{ card: 'card-338', on: 'Attack', egoLevel: 7 }] } } })).toHaveLength(1)
+    expect(check({ cards: { 'start1': fixedOf('Shield') } })).toHaveLength(1)
+    expect(check({ playStacks: { Shield: 0 }, cards: { 'start1': fixedOf('Shield') } })).toEqual([])
+    expect(check({ playStacks: { Shield: 0 }, cards: { 'start1': { ...fixedOf('Shield'), scaling: 'ATK' } } })).toHaveLength(1)
+    expect(check({ cards: { 'start1': { text: '{E7:x} {E30:6|4} {E1:x}' } } })).toHaveLength(2)
+    expect(check({ cards: { 'start1': { triggers: [{ card: 'start1', on: 'Attack', egoLevel: 7 }] } } })).toHaveLength(1)
   })
 
   it('the additions checks catch fields that would quietly count wrong', () => {
     const verified = { date: '2026-10-30', gameVersion: '841' }
     const check = (add: object) => checkAdditions(IMPORTED, { 'mei-lin': { verified, ...add } })
     const buff = { kind: 'Buff', id: 'x', name: 'X', category: 'Character', value: '+5%', appliesTo: 'ALL', hitScope: 'All hits', condition: 'Always' } as const
-    const trigger = (t: object) => ({ cards: { 'card-338': { triggers: [{ card: 'card-338', on: 'Attack', ...t }] } } })
+    const trigger = (t: object) => ({ cards: { 'start1': { triggers: [{ card: 'start1', on: 'Attack', ...t }] } } })
     // tokens that don't read show as braces
-    expect(check({ cards: { 'card-338': { text: '{100 %} Damage' } } })).toHaveLength(1)
-    expect(check({ cards: { 'card-338': { text: '{E3 :6|4} Ember' } } })).toHaveLength(1)
-    expect(check({ cards: { 'card-338': { text: '{P3-1:{100%}|{80%}} Damage' } } })).toEqual([])
+    expect(check({ cards: { 'start1': { text: '{100 %} Damage' } } })).toHaveLength(1)
+    expect(check({ cards: { 'start1': { text: '{E3 :6|4} Ember' } } })).toHaveLength(1)
+    expect(check({ cards: { 'start1': { text: '{P3-1:{100%}|{80%}} Damage' } } })).toEqual([])
     // an override that drops an imported tag; a tag kept without its number is fine
-    expect(check({ cards: { 'card-338': { tags: 'Basic Attack' } } })).toHaveLength(1)
-    expect(check({ cards: { 'card-338': { tags: 'Basic, Basic Attack, Ember' } } })).toEqual([])
-    expect(checkAdditions(IMPORTED, ADDITIONS).some((p) => p.includes('card-820'))).toBe(false)   // Chizuru: 'Bind 1' as 'Bind'
+    expect(check({ cards: { 'start1': { tags: 'Basic Attack' } } })).toHaveLength(1)
+    expect(check({ cards: { 'start1': { tags: 'Basic, Basic Attack, Ember' } } })).toEqual([])
+    expect(checkAdditions(IMPORTED, ADDITIONS).some((p) => p.includes('unique4'))).toBe(false)   // Chizuru: 'Bind 1' as 'Bind'
     // trigger chance is a fraction; onCrit takes the crit chance; perStack needs a counter
     expect(check(trigger({ chance: 30 }))).toHaveLength(1)
     expect(check(trigger({ chance: 0.3 }))).toEqual([])
@@ -76,10 +76,10 @@ describe('card presets', () => {
     expect(check({ effects: [{ ...buff, thresholdStat: 'Critical Damage', thresholdMin: 160 }] })).toHaveLength(1)
     expect(check({ effects: [{ ...buff, thresholdStat: 'Critical Damage', thresholdMin: 1.6 }] })).toEqual([])
     expect(check({ effects: [{ ...buff, thresholdBonus: { above: 0.5, value: '+5%' } }] })).toHaveLength(1)
-    expect(check({ cards: { 'card-338': { followUp: { appliesTo: 'ALL', share: 0.5, ego: { level: 7, share: 1 } } } } })).toHaveLength(1)
+    expect(check({ cards: { 'start1': { followUp: { appliesTo: 'ALL', share: 0.5, ego: { level: 7, share: 1 } } } } })).toHaveLength(1)
     // same-name cards with the same effect id share one switch
-    expect(check({ cards: { 'card-338': { effects: [buff] }, 'card-339': { name: 'Strike', effects: [buff] } } })).toHaveLength(1)
-    expect(check({ cards: { 'card-338': { effects: [buff] }, 'card-339': { effects: [buff] } } })).toEqual([])
+    expect(check({ cards: { 'start1': { effects: [buff] }, 'start3': { name: 'Strike', effects: [buff] } } })).toHaveLength(1)
+    expect(check({ cards: { 'start1': { effects: [buff] }, 'start3': { effects: [buff] } } })).toEqual([])
     // counters one letter apart; epiphanies of one card aren't
     expect(check({ playStacks: { Ember: 0, Embers: 0 }, effects: [{ ...buff, counter: 'Ember' }, { ...buff, id: 'y', counter: 'Embers' }] })).toHaveLength(1)
     expect(check({ playStacks: { 'Oni Hunt I': 0, 'Oni Hunt II': 0 }, effects: [{ ...buff, counter: 'Oni Hunt I' }, { ...buff, id: 'y', counter: 'Oni Hunt II' }] })).toEqual([])
@@ -163,7 +163,7 @@ describe('card presets', () => {
     const [a] = cs.builds
     a.stats.attack = 1000
     noStrikeNode(a)
-    const strike = cardFromPreset(preset('card-338'), 'Passion')
+    const strike = cardFromPreset(preset('start1'), 'Passion')
     addCards(cs, strike)
     setPlays(cs, plays(strike.id))
     const mult = () => computeBuild(PRESETS, 'Mei Lin', a, settings).plays[0].hits[0].cardMult
@@ -178,9 +178,9 @@ describe('card presets', () => {
 
   it('additions merge into the imported cards', () => {
     expect(mei).toMatchObject({ element: 'Passion', class: 'Striker' })
-    expect(preset('card-345')).toMatchObject({ name: "Flame Dragon's Jewel V", targetRavaged: true, cardType: 'Upgrade' })
-    expect(preset('card-344').effects?.[0]).toMatchObject({ kind: 'Stat', stat: 'Crit Rate', value: '30%' })
-    expect(preset('card-364').notes).toContain('Mythic')
+    expect(preset('start4-ep5')).toMatchObject({ name: "Flame Dragon's Jewel V", targetRavaged: true, cardType: 'Upgrade' })
+    expect(preset('start4-ep4').effects?.[0]).toMatchObject({ kind: 'Stat', stat: 'Crit Rate', value: '30%' })
+    expect(preset('unique4').notes).toContain('Mythic')
   })
 
   it('ids are unique per character, effect ids per card', () => {
@@ -196,9 +196,9 @@ describe('card presets', () => {
     const [a] = cs.builds
     a.stats.attack = 1000
     noStrikeNode(a)
-    const strike = cardFromPreset(preset('card-338'), 'Passion'), jewel = cardFromPreset(preset('card-341'), 'Passion')
-    expect(strike).toMatchObject({ name: 'Strike', element: 'Passion', cost: 1, tags: 'Basic, Basic Attack', pct: 1, hits: 1, preset: 'card-338' })
-    expect(cardFromPreset(preset('card-337'), 'Passion').cost).toBeNull()
+    const strike = cardFromPreset(preset('start1'), 'Passion'), jewel = cardFromPreset(preset('start4-ep1'), 'Passion')
+    expect(strike).toMatchObject({ name: 'Strike', element: 'Passion', cost: 1, tags: 'Basic, Basic Attack', pct: 1, hits: 1, preset: 'start1' })
+    expect(cardFromPreset(preset('ego-skill'), 'Passion').cost).toBeNull()
     addCards(cs, strike)
     setPlays(cs, plays(strike.id))
     const before = computeBuild(PRESETS, 'Mei Lin', a, settings)
@@ -227,10 +227,10 @@ describe('potentials', () => {
   })
 
   it('preset cards: Basic cards Basic, Ego skills none, the rest (generated too) Signature', () => {
-    expect(cardFromPreset(preset('card-338'), 'Passion').upgrade).toBe('Basic')
-    expect(cardFromPreset(preset('card-339'), 'Passion').upgrade).toBe('Basic')
-    expect(cardFromPreset(preset('card-337'), 'Passion').upgrade).toBeUndefined()
-    for (const id of ['card-340', 'card-346', 'card-364']) expect(cardFromPreset(preset(id), 'Passion').upgrade).toBe('Signature')
+    expect(cardFromPreset(preset('start1'), 'Passion').upgrade).toBe('Basic')
+    expect(cardFromPreset(preset('start3'), 'Passion').upgrade).toBe('Basic')
+    expect(cardFromPreset(preset('ego-skill'), 'Passion').upgrade).toBeUndefined()
+    for (const id of ['start4', 'unique1', 'unique4']) expect(cardFromPreset(preset(id), 'Passion').upgrade).toBe('Signature')
     expect(newCard('Passion').upgrade).toBeUndefined()
   })
 
@@ -238,7 +238,7 @@ describe('potentials', () => {
     const cs = newCharacterSave()
     const [a] = cs.builds
     a.stats.attack = 1000
-    const strike = cardFromPreset(preset('card-338'), 'Passion'), spire = cardFromPreset(preset('card-346'), 'Passion')
+    const strike = cardFromPreset(preset('start1'), 'Passion'), spire = cardFromPreset(preset('unique1'), 'Passion')
     const own = { ...newCard('Passion'), pct: 1.5 }
     addCards(cs, strike, spire, own)
     setPlays(cs, plays(strike.id, spire.id, own.id))
@@ -274,18 +274,18 @@ describe('potentials', () => {
         egoLevel: a.egoLevel, nodeOn: (n) => a.potentialNodes?.[n] !== false, pct: (base) => shownPct(base, c, a, mei, buffs, settings),
       })
     }
-    expect(text('card-338')).toBe('132% Damage\n1 Ember')
-    expect(text('card-339')).toBe('120% Shield')
-    expect(text('card-346')).toBe('112% Damage\n2 Ember\nStreak: Add 1 Hit(s)')
-    expect(text('card-364')).toContain('336% Damage\nIf the target is in a Ravage state, guaranteed Critical\n')
+    expect(text('start1')).toBe('132% Damage\n1 Ember')
+    expect(text('start3')).toBe('120% Shield')
+    expect(text('unique1')).toBe('112% Damage\n2 Ember\nStreak: Add 1 Hit(s)')
+    expect(text('unique4')).toContain('336% Damage\nIf the target is in a Ravage state, guaranteed Critical\n')
     // Jewel V: no potential upgrade (in-game 300%)
-    expect(text('card-345')).toBe('[Initiation]\nOn Ravage, 300% Damage to the target')
-    expect(text('card-337')).toContain('next 6 Basic')
+    expect(text('start4-ep5')).toBe('[Initiation]\nOn Ravage, 300% Damage to the target')
+    expect(text('ego-skill')).toContain('next 6 Basic')
     a.potentialNodes = { '3-1': false }
     a.egoLevel = 0
-    expect(text('card-338')).not.toContain('Ember')
-    expect(text('card-364')).not.toContain('guaranteed')
-    expect(text('card-337')).toContain('next 4 Basic')
+    expect(text('start1')).not.toContain('Ember')
+    expect(text('unique4')).not.toContain('guaranteed')
+    expect(text('ego-skill')).toContain('next 4 Basic')
   })
 
   it('Fixed damage: % x Final ATK x its constant; the upgrade only with the setting on', () => {
@@ -309,31 +309,31 @@ describe('deck', () => {
   it('the Ego skill comes with every deck; a picked card brings the cards it creates, once each', () => {
     const b = newBuild('A')
     expect(names(b)).toEqual(['Flickering White Night <Auto>'])
-    b.deck = [{ id: 'f', preset: 'card-1384' }, { id: 'r', preset: 'card-1389' }, { id: 'f2', preset: 'card-1384' }]
+    b.deck = [{ id: 'f', preset: 'start4-ep1' }, { id: 'r', preset: 'unique1' }, { id: 'f2', preset: 'start4-ep1' }]
     expect(names(b)).toEqual(['Flickering White Night <Auto>', 'Flicker Blade (Amped)', 'Shard:Light (Amped) <Flicker Blade (Amped)>',
       'Sword Tassel <Shard:Light (Amped)>', 'Shard:Dark (Amped) <Flicker Blade (Amped)>', 'Sword Resonance', 'Flicker Blade (Amped)'])
-    expect(buildDeck(ross, b).find((i) => i.card.name === 'Sword Tassel')!.card.id).toBe(AUTO + 'card-1408')
+    expect(buildDeck(ross, b).find((i) => i.card.name === 'Sword Tassel')!.card.id).toBe(AUTO + 'created1')
   })
 
   it('removing the last card that creates one drops it and its plays', () => {
     const b = newBuild('A')
-    b.deck = [{ id: 'f', preset: 'card-1383' }]
-    b.rotation = [{ cardId: 'f' }, { cardId: AUTO + 'shard-light' }, { cardId: AUTO + 'card-1380' }]
+    b.deck = [{ id: 'f', preset: 'start4' }]
+    b.rotation = [{ cardId: 'f' }, { cardId: AUTO + 'shard-light' }, { cardId: AUTO + 'ego-skill' }]
     b.deck = []
     prunePlays(ross, b)
-    expect(b.rotation).toEqual([{ cardId: AUTO + 'card-1380' }])
+    expect(b.rotation).toEqual([{ cardId: AUTO + 'ego-skill' }])
   })
 
   it('changing the epiphany keeps the plays, and moves the shard plays to the new shards', () => {
     const b = newBuild('A')
-    b.deck = [{ id: 'f', preset: 'card-1384' }]
-    b.rotation = [{ cardId: 'f', stacks: { 'Sword Tassel': 2 } }, { cardId: AUTO + 'card-1414' }, { cardId: AUTO + 'card-1408' }]
-    changeEpiphany(ross, b, 'f', 'card-1385')
-    expect(b.deck).toEqual([{ id: 'f', preset: 'card-1385' }])
-    expect(b.rotation).toEqual([{ cardId: 'f', stacks: { 'Sword Tassel': 2 } }, { cardId: AUTO + 'card-1415' }, { cardId: AUTO + 'card-1408' }])
+    b.deck = [{ id: 'f', preset: 'start4-ep1' }]
+    b.rotation = [{ cardId: 'f', stacks: { 'Sword Tassel': 2 } }, { cardId: AUTO + 'start4-ep1-plus2' }, { cardId: AUTO + 'created1' }]
+    changeEpiphany(ross, b, 'f', 'start4-ep2')
+    expect(b.deck).toEqual([{ id: 'f', preset: 'start4-ep2' }])
+    expect(b.rotation).toEqual([{ cardId: 'f', stacks: { 'Sword Tassel': 2 } }, { cardId: AUTO + 'start4-ep2-plus2' }, { cardId: AUTO + 'created1' }])
     // Sword Resonance has no shards: their plays go
-    changeEpiphany(ross, b, 'f', 'card-1389')
-    expect(b.rotation.map((p) => p.cardId)).toEqual(['f', AUTO + 'card-1408'])
+    changeEpiphany(ross, b, 'f', 'unique1')
+    expect(b.rotation.map((p) => p.cardId)).toEqual(['f', AUTO + 'created1'])
   })
 
 })

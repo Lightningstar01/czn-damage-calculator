@@ -27,23 +27,23 @@ describe('Tiphera', () => {
       const buffs = activeBuffs(PRESETS, 'Tiphera', a, settings)
       return renderCardText(p.text, { egoLevel: a.egoLevel, nodeOn: () => true, pct: (base) => shownPct(base, c, a, tip, buffs, settings) })
     }
-    expect(text('card-958')).toBe('102% Defense-Based Damage')
-    expect(text('card-959')).toBe('Heal 71%\n71% Shield')
-    expect(text('card-960')).toContain('Heal 112%')
-    expect(text('card-972')).toBe('134% Defense-Based Damage\n90% Shield\nHeal 90%\nHarmonization: Double all effects')
-    expect(text('card-973')).toContain('202% Defense-Based Damage\n112% Shield\nHeal 112%')
-    expect(text('card-974')).toContain('616% Defense-Based Damage')
-    expect(text('card-975')).toContain('179% Defense-Based Damage\n45% Shield\nHeal 45%')
-    expect(text('card-977')).toContain('168% Defense-Based Damage for each Cost')
-    expect(text('card-985')).toBe('[Exhaust]\nHeal 67%\n1 AP')
-    expect(text('card-986')).toContain('67% Shield\nIncrease Damage Amount of the first Hit of next Attack Card by 30%\n(max 300%)')
-    expect(text('card-957')).toContain('The next 2 times')
-    expect(text('card-984')).toContain('[Unique / Form Upgrade (0/3)]')
+    expect(text('start1')).toBe('102% Defense-Based Damage')
+    expect(text('start2')).toBe('Heal 71%\n71% Shield')
+    expect(text('start4')).toContain('Heal 112%')
+    expect(text('unique2')).toBe('134% Defense-Based Damage\n90% Shield\nHeal 90%\nHarmonization: Double all effects')
+    expect(text('unique2-ep1')).toContain('202% Defense-Based Damage\n112% Shield\nHeal 112%')
+    expect(text('unique2-ep2')).toContain('616% Defense-Based Damage')
+    expect(text('unique2-ep3')).toContain('179% Defense-Based Damage\n45% Shield\nHeal 45%')
+    expect(text('unique2-ep5')).toContain('168% Defense-Based Damage for each Cost')
+    expect(text('created1')).toBe('[Exhaust]\nHeal 67%\n1 AP')
+    expect(text('created2')).toContain('67% Shield\nIncrease Damage Amount of the first Hit of next Attack Card by 30%\n(max 300%)')
+    expect(text('ego-skill')).toContain('The next 2 times')
+    expect(text('unique4')).toContain('[Unique / Form Upgrade (0/3)]')
   })
 
   it('Harmonization doubles the card %, △ stacks raise the first hit of any ally\'s Attack card', () => {
     const { cs, a } = ownerBuild()
-    const [cd, seed] = ['card-972', 'card-960'].map((id) => cardFromPreset(preset(id), 'Order'))
+    const [cd, seed] = ['unique2', 'start4'].map((id) => cardFromPreset(preset(id), 'Order'))
     addCards(cs, cd, seed)
     a.rotation = [{ cardId: cd.id }, { cardId: cd.id, stacks: { Harmonization: 1, 'Archetype △': 2 } }]
     const r = computeBuild(PRESETS, 'Tiphera', a, settings)
@@ -51,13 +51,13 @@ describe('Tiphera', () => {
     const unit = 660 * 0.35
     expect(r.plays[0].nonCrit).toBeCloseTo(1.2 * 1.12 * unit)
     expect(r.plays[1].nonCrit).toBeCloseTo(1.2 * 1.12 * 2 * 1.6 * unit)
-    const triangle = tip.cards!.find((p) => p.id === 'card-986')!.effects![0]
+    const triangle = tip.cards!.find((p) => p.id === 'created2')!.effects![0]
     expect(triangle.target).toBe('allies')
   })
 
   it('Creation and Destruction V: 168% x the play\'s Cost (the card\'s 5 unless set)', () => {
     const { cs, a } = ownerBuild()
-    const v = cardFromPreset(preset('card-977'), 'Order')
+    const v = cardFromPreset(preset('unique2-ep5'), 'Order')
     addCards(cs, v)
     a.rotation = [{ cardId: v.id, cost: 3 }, { cardId: v.id }]
     const r = computeBuild(PRESETS, 'Tiphera', a, settings)
@@ -68,7 +68,7 @@ describe('Tiphera', () => {
   })
 
   it('Defense-Based matches DEF cards only', () => {
-    expect(buffMatches({ appliesTo: 'Defense-Based', condition: 'Always' }, cardFromPreset(preset('card-958'), 'Order'))).toBe(true)
+    expect(buffMatches({ appliesTo: 'Defense-Based', condition: 'Always' }, cardFromPreset(preset('start1'), 'Order'))).toBe(true)
     expect(buffMatches({ appliesTo: 'Defense-Based', condition: 'Always' }, card('Strike', 'Attack', 1))).toBe(false)
   })
 })

@@ -1,4 +1,4 @@
-// Hugo: our additions to the Prydwen import (src/data/prydwen/hugo.json). Card keys are the import's ids.
+// Hugo: our additions to the card import (src/data/kits/hugo.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Commence the Hunt (in game): "When a Targeting Attack Card is activated, 50% Extra Attack on the target, then decrease Commence the
 // Hunt by 1. +30% base Damage Amount to Extra Attacks for each Commence the Hunt (max 5 stacks)": a trigger on any combatant's
@@ -63,58 +63,41 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-08), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill
-    'card-484': {
+    'ego-skill': {
       text: '{250%} Damage to all enemies\nIncrease Damage of Commence the Hunt by 30%',
       effects: [cardBuff('cth-30', 'Increase Damage of Commence the Hunt', '30%', 'Commence the Hunt', { counter: 'Last Resort used', maxStacks: 1 })],
     },
-    // Prydwen: Throw Dagger. 3-1 adds the Commence the Hunt chance
-    'card-485': { name: 'Knife Toss', text: '{100%} Damage{P3-1:\n50% Chance for 1 Commence the Hunt}' },
-    'card-486': { text: '{100%} Shield' },
+    // 3-1 adds the Commence the Hunt chance
+    'start1': { name: 'Knife Toss' },
 
     // Hunting Instincts, I–V
-    'card-487': { text: `[Initiation]\n${instincts}` },
-    'card-488': { text: `[Initiation]\n${instincts}` },
-    'card-489': { text: `[Initiation]\n${instincts}\n50% chance of an additional 1 Commence the Hunt` },
-    'card-490': { text: `[Initiation]\n${instincts}\nIf Commence the Hunt is activated, 50% Coordinated Attack to the target` },
-    'card-491': { text: 'Commence the Hunt for each Skill Card in hand' },
-    'card-492': { text: '[Initiation]\nWhen an Upgrade or Skill Card is activated, 1 Commence the Hunt' },
+    'start4': { text: `[Initiation]\n${instincts}` },
+    'start4-ep1': { text: `[Initiation]\n${instincts}` },
+    'start4-ep2': { text: `[Initiation]\n${instincts}\n50% chance of an additional 1 Commence the Hunt` },
+    'start4-ep3': { text: `[Initiation]\n${instincts}\nIf Commence the Hunt is activated, 50% Coordinated Attack to the target` },
 
     // Fan of Daggers, I–V
-    'card-493': { text: '[Haste]\n{60%} × 3 Damage to random enemies\nCommence the Hunt for each target hit' },
-    'card-494': { text: '[Haste]\n{90%} × 3 Damage to random enemies\nCommence the Hunt for each target hit' },
-    'card-495': { text: '[Haste]\n{90%} × 3 Damage\n2 Commence the Hunt' },
-    'card-496': { text: '[Haste]\n{250%} Damage\nWhen Damage is dealt, 100% chance of a random ally performing a Coordinated Attack on the target' },
-    'card-497': {
-      text: '[Haste]\n{90%} Damage × 3 to random enemies\nIf in a Commence the Hunt state, increase Damage Amount by 100%',
+    'unique1-ep4': {
+      
       effects: [cardBuff('cth-state', 'If in a Commence the Hunt state, increase Damage Amount', '100%', 'Fan of Daggers IV', inHunt)],
     },
     // 60% at Signature 5, as the game shows: not raised (owner, 2026-11-08)
-    'card-498': {
+    'unique1-ep5': {
       upgrade: null, notes: 'One play per turn',
       text: '[Unique]\nAt the start of the turn, {60%} Damage × 2 to random enemies\nCommence the Hunt equal to the number of targets hit',
     },
 
     // Quick Fix, I–V
-    'card-499': { text: '[Haste]\n{80%} Damage × 2\nIf in a Commence the Hunt state, Draw 1 Attack Card(s)' },
-    'card-500': { text: '[Haste]\n{120%} Damage × 2\nIf in a Commence the Hunt state, Draw 1 Attack Card(s)' },
-    'card-501': {
-      text: '[Haste]\n{80%} Damage × 2\nIf in a Commence the Hunt state, add 1 Hit(s)',
+    'unique2-ep2': {
+      
       counterHits: { counter: CTH, hits: 1 },
     },
-    'card-502': { text: '[Haste]\n{100%} Damage × 2\nIf in a Commence the Hunt state, Draw 2' },
-    'card-503': { text: '[Haste]\n{100%} Damage × 3\nIf in a Commence the Hunt state, increase Action Count of all enemies by 2' },
-    'card-504': { text: '[Haste]\n{120%} Damage\nAdd 1 Hit(s) for each Commence the Hunt', notes: "Set the play's hits: 1 + Commence the Hunt" },
+    'unique2-ep5': { notes: "Set the play's hits: 1 + Commence the Hunt" },
 
     // Dingo Howling, I–V
-    'card-505': { text: '{100%} Shield\n2 Commence the Hunt' },
-    'card-506': { text: '{150%} Shield\n3 Commence the Hunt' },
-    'card-507': { text: '{150%} Shield\nIf under Commence the Hunt +50% Shield\n2 Commence the Hunt' },
-    'card-508': { text: 'Upon gaining Commence the Hunt, Draw 1 Attack card(s) (1 per turn)' },
-    'card-509': { text: '2 Commence the Hunt\nStreak: Add 2 Commence the Hunt' },
-    'card-510': { text: '2 Commence the Hunt\nDraw 2 attack card(s)' },
 
     // E1 Sleeping Memory: +10% to the 40%
-    'card-511': {
+    'unique4': {
       text: `[Unique]\n${fixersApproach} by {E1:50|40}%`,
       effects: [
         cardBuff('cth-40', fixersApproach, '40%', 'Commence the Hunt', { egoBelow: 1 }),

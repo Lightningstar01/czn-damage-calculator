@@ -111,18 +111,18 @@ describe('Team damage (owner, 2026-10-28)', () => {
     Object.assign(a, { egoLevel: 6 })
     a.stats.attack = 100
     a.presetSwitches['Selena|p5-1-fire'] = false
-    a.deck.push({ id: 'ef', preset: 'card-395' }, { id: 'hps4', preset: 'card-401' })
-    a.team = [{ ...newTeammate(), character: 'Mei Lin', cards: ['card-338'] }]
+    a.deck.push({ id: 'ef', preset: 'start1' }, { id: 'hps4', preset: 'start4-ep4' })
+    a.team = [{ ...newTeammate(), character: 'Mei Lin', cards: ['start1'] }]
     return { cs, a }
   }
 
   it("a linked teammate's play deals their own build's damage; Selena's Mark and High-Power Scope IV follow it", () => {
     const { a } = selenaWithMeiLin()
     const ml = meiLinSave()
-    a.rotation = [{ cardId: 'ef', stacks: { 'High-Power Scope IV': 1 } }, { cardId: 'card-338', by: 0, stacks: { Mark: 1, 'High-Power Scope IV': 1 } }]
+    a.rotation = [{ cardId: 'ef', stacks: { 'High-Power Scope IV': 1 } }, { cardId: 'start1', by: 0, stacks: { Mark: 1, 'High-Power Scope IV': 1 } }]
     const r = computeBuild(PRESETS, 'Selena', a, settings, { 'Mei Lin': ml })
     // Mei Lin's Strike as Mei Lin's own build computes it
-    const alone = produce(ml, (d) => { d.builds[0].deck = [{ id: 's', preset: 'card-338' }]; d.builds[0].rotation = [{ cardId: 's' }] })
+    const alone = produce(ml, (d) => { d.builds[0].deck = [{ id: 's', preset: 'start1' }]; d.builds[0].rotation = [{ cardId: 's' }] })
     const strike = computeBuild(PRESETS, 'Mei Lin', alone.builds[0], settings).plays[0]
     expect(r.plays[1].by).toBe('Mei Lin')
     expect(r.plays[1].hits[0].nonCrit).toBeCloseTo(strike.hits[0].nonCrit)
@@ -141,7 +141,7 @@ describe('Team damage (owner, 2026-10-28)', () => {
   it('an unlinked teammate deals no damage of their own, but their Attack Cards still set off Mark', () => {
     const { a } = selenaWithMeiLin()
     a.team[0].build = NO_BUILD
-    a.rotation = [{ cardId: 'card-338', by: 0, stacks: { Mark: 1 } }]
+    a.rotation = [{ cardId: 'start1', by: 0, stacks: { Mark: 1 } }]
     const r = computeBuild(PRESETS, 'Selena', a, settings, { 'Mei Lin': meiLinSave() })
     expect(r.plays[0].noBuild).toBe(true)
     expect(r.plays[0].hits).toEqual([])
@@ -151,8 +151,8 @@ describe('Team damage (owner, 2026-10-28)', () => {
   it("Selena as the teammate: her Mark hits use her own saved build on the main character's Attack Cards", () => {
     const ml = meiLinSave()
     const [b] = ml.builds
-    b.deck = [{ id: 's', preset: 'card-338' }]
-    b.team = [{ ...newTeammate(), character: 'Selena', cards: ['card-421'] }]
+    b.deck = [{ id: 's', preset: 'start1' }]
+    b.team = [{ ...newTeammate(), character: 'Selena', cards: ['unique4'] }]
     b.rotation = [{ cardId: 's', stacks: { Mark: 1 } }]
     const sel = newCharacterSave()
     Object.assign(sel.builds[0], { egoLevel: 1 })
@@ -165,7 +165,7 @@ describe('Team damage (owner, 2026-10-28)', () => {
 
   it('removing a teammate card drops its plays; emptying the slot drops all of theirs', () => {
     const { a } = selenaWithMeiLin()
-    a.rotation = [{ cardId: 'ef' }, { cardId: 'card-338', by: 0 }]
+    a.rotation = [{ cardId: 'ef' }, { cardId: 'start1', by: 0 }]
     const meiLin = PRESETS.characters.find((c) => c.name === 'Mei Lin')
     pruneTeamPlays(meiLin, a, 0)
     expect(a.rotation).toHaveLength(2)
@@ -176,7 +176,7 @@ describe('Team damage (owner, 2026-10-28)', () => {
 
   it('a play of a teammate slot emptied since says so', () => {
     const { a } = selenaWithMeiLin()
-    a.rotation = [{ cardId: 'card-338', by: 0 }]
+    a.rotation = [{ cardId: 'start1', by: 0 }]
     a.team[0].character = ''
     expect(computeBuild(PRESETS, 'Selena', a, settings).warnings).toContain(
       "Play 1: it's a card of teammate 1, and that slot has no teammate now, so it's left out.")
@@ -185,10 +185,10 @@ describe('Team damage (owner, 2026-10-28)', () => {
   it("changing a teammate card's epiphany moves its plays and its shards' plays, as for the main character", () => {
     const ross = PRESETS.characters.find((c) => c.name === 'Rossweisse')
     const { a } = selenaWithMeiLin()
-    a.team[0] = { ...newTeammate(), character: 'Rossweisse', cards: ['card-1384'] }
-    a.rotation = [{ cardId: 'ef' }, { cardId: 'card-1384', by: 0 }, { cardId: AUTO + 'card-1414', by: 0 }]
-    changeTeammateEpiphany(ross, a, 0, 0, 'card-1385')
-    expect(a.team[0].cards).toEqual(['card-1385'])
-    expect(a.rotation).toEqual([{ cardId: 'ef' }, { cardId: 'card-1385', by: 0 }, { cardId: AUTO + 'card-1415', by: 0 }])
+    a.team[0] = { ...newTeammate(), character: 'Rossweisse', cards: ['start4-ep1'] }
+    a.rotation = [{ cardId: 'ef' }, { cardId: 'start4-ep1', by: 0 }, { cardId: AUTO + 'start4-ep1-plus2', by: 0 }]
+    changeTeammateEpiphany(ross, a, 0, 0, 'start4-ep2')
+    expect(a.team[0].cards).toEqual(['start4-ep2'])
+    expect(a.rotation).toEqual([{ cardId: 'ef' }, { cardId: 'start4-ep2', by: 0 }, { cardId: AUTO + 'start4-ep2-plus2', by: 0 }])
   })
 })

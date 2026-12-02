@@ -5,7 +5,7 @@ What the owner confirmed about this character's cards. The general rules are in 
 - **Hugo** (owner's screenshots, 2026-11-08; game version 841 taken from the same day's reviews; Ego 0, Basic 5/10 and Signature 5/10 (x1.10),
   Common 1/10; 3-1 and 7 unlocked, 5-1 locked, so its switch is off on Setup > Potentials): Knife Toss 110%, Fan of Daggers 66%,
   Quick Fix 88%, Dingo Howling 110% Shield. Detailed Stats: Attack 877, Critical 17.6% / 205%, Order Damage 16%, Extra Damage 42.7%.
-  - Prydwen corrections: the Basic Attack is **Knife Toss** (Prydwen: Throw Dagger); Fan of Daggers V shows 60% at Signature 5,
+  - Corrections from the game: the Basic Attack is **Knife Toss**; Fan of Daggers V shows 60% at Signature 5,
     not raised (User, 2026-11-08: keep it at 60%, `upgrade: null`). Wording follows the game everywhere (Hunting Instincts: "of a
     different Combatant is activated"; Hunting Instincts III: "50% Coordinated Attack to the target"; Dingo Howling IV: "Streak").
   - Commence the Hunt (in game): "When a Targeting Attack Card is activated, 50% Extra Attack on the target, then decrease Commence the

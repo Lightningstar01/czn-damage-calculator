@@ -1,4 +1,4 @@
-// Combines a character imported from Prydwen with our additions (buffs, notes, corrections).
+// Combines an imported character with our additions (buffs, notes, corrections).
 import { buffMatches } from '../engine/buffs'
 import { renderCardText } from '../engine/cardText'
 import { allNodesOn, counterHitsList, presetCard } from '../engine/deck'
@@ -50,7 +50,7 @@ export function checkAdditions(imported: Record<string, ImportedCharacter>, addi
       continue
     }
     for (const id of Object.keys(add.cards ?? {})) {
-      if (!ch.cards.some((c) => c.id === id)) problems.push(`characters/${slug}.ts: no card '${id}' in prydwen/${slug}.json`)
+      if (!ch.cards.some((c) => c.id === id)) problems.push(`characters/${slug}.ts: no card '${id}' in kits/${slug}.json`)
     }
     const extra = add.extraCards ?? []
     for (const c of extra) {
@@ -63,7 +63,7 @@ export function checkAdditions(imported: Record<string, ImportedCharacter>, addi
       if (level !== undefined && !ch.manifestEgo.some((m) => m.level === level)) problems.push(`characters/${slug}.ts: ${where} has Manifest Ego level ${level}, which ${ch.name} doesn't have`)
     }
     const nodeCheck = (node: string, where: string) => {
-      if (!ch.potentials.some((p) => p.node === node)) problems.push(`characters/${slug}.ts: ${where} names Potential node '${node}', not in prydwen/${slug}.json`)
+      if (!ch.potentials.some((p) => p.node === node)) problems.push(`characters/${slug}.ts: ${where} names Potential node '${node}', not in kits/${slug}.json`)
     }
     const dupes = (owner: string, effects: { id: string }[] = []) => {
       const seen = new Set<string>()

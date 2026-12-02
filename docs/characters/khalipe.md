@@ -3,8 +3,8 @@
 What the owner confirmed about this character's cards. The general rules are in [FORMULA.md](../FORMULA.md).
 
 - **Khalipe** (owner's screenshots, 2026-11-01; level 60, Attack 436, Defense 215, Health 490, E0; Basic Card Upgrade 1/10, Common 1/10, Signature 5/10; 3-1 and 7 on, 5-1 locked):
-  every in-game % is Prydwen's base x 1.02 (Basic) or x 1.10 (Signature), except where listed below. Instinct, as on Prydwen: the stats screen's icon matches Nia's, and its Order Damage 3.3% is a stat bonus, not the character's element.
-  - Prydwen corrections: E4's Deploy Veil is +30% (Prydwen +10%). E6's Silver Veil bonus is +150% (Prydwen +100%). E5 names Signature (Prydwen Unique). Rally V has 150% Shield (Prydwen lacks it). Nodes 5-1 and 7 are "or higher" (Prydwen "greater than"). Prydwen's own wording otherwise matches, rephrased.
+  every in-game % is the base x 1.02 (Basic) or x 1.10 (Signature), except where listed below. Instinct: the stats screen's icon matches Nia's, and its Order Damage 3.3% is a stat bonus, not the character's element.
+  - Corrections from the game: E4's Deploy Veil is +30%. E6's Silver Veil bonus is +150%. E5 names Signature. Rally V has 150% Shield. Nodes 5-1 and 7 are "or higher".
   - **Upward Slash** (from the numbers): node 3-1's -40% comes off the base %. 184% at Basic level 1 = (220% - 40%) x 1.02; 220% x 0.6 would show 135%. All-enemy damage counts one target, so with one target the node only lowers damage.
   - **Vulture Ejection** (from the numbers): node 7's +10% is part of the shown % for Damage and Shield. 143% = (120% + 10%) x 1.10, 121% Shield = (100% + 10%) x 1.10, and every epiphany agrees (`Card +`). Epiphany V's 40% Shield isn't raised.
   - The Attack 700 bonus (+20% Damage) is taken the same way. **Unconfirmed**, the owner's Attack is below 700; in-game test `khalipe-readings`. Display limit: from Attack 700 the card's Shield line also shows that +20%, and it never shows the Defense 300 bonus. No damage depends on it, as Shield isn't computed.

@@ -4,8 +4,7 @@ What the owner confirmed about this character's cards. The general rules are in 
 
 - **Selena** (owner's screenshots, 2026-10-28; Ego 6, Basic and Unique cards x1.12 (E3 + E5 +6); 3-1, 5-1 and 7 locked, so
   their switches are on until turned off on the Buffs tab): Engagement Fire 112%, Target Spotted 168%, Drone Bombing 134%.
-  - Prydwen corrections: the Ego skill Final Shot shows 350% Damage and 4 Mark at E4 (Prydwen 300%, 3 Mark; E4 "+50% Damage
-    Amount to Final Shot, and increase Mark by 1"); Target Spotted I's Attunement is 300% (Prydwen 200%), shown unraised.
+  - Corrections from the game: the Ego skill Final Shot shows 350% Damage and 4 Mark at E4; Target Spotted I's Attunement is 300%, shown unraised.
   - Mark (in game): "When an Attack Card is activated, inflict 100% Extra Attack, ... and decrease Mark by 1". Modeled as a
     **trigger**: on every Attack Card play, anyone's, while the play's Mark (set per play) is above 0, Selena's 100% Extra Attack
     is added to the play (User, 2026-10-28: automatic per play). Mark Damage buffs (Sniper's Domain +80%, E2 +20%, High-Power

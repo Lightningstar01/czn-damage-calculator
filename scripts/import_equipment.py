@@ -6,25 +6,27 @@ Writes src/data/prydwen-equipment.json. The file is generated: never edit it by 
 that change damage) are in src/data/equipmentEffects.ts, keyed by the piece ids here (equip-206), so re-importing never overwrites
 them. Run it again after a game update and review the git diff.
 
-Prydwen's equipment page embeds the whole list (Next.js server data, read with import_prydwen's rsc_rows): one page. Effect text
+Prydwen's equipment page embeds the whole list (Next.js server data, read with rsc_rows): one page. Effect text
 keeps Prydwen's wording, including the "+" that marks additive buffs (owner's rule, docs/FORMULA.md). Each piece's icon (40x40, the
 only size Prydwen has; owner, 2026-11-11: small icons in the picker) is copied into public/equipment/<id>.webp and its `image` points
 there. Icons already copied are kept (--refresh-art downloads them again).
 
-It is its own script, not part of import_prydwen.py: that one downloads a page and the card art per character and is run per
-character (--only); equipment is one page with its own checks, and a problem in either must not stop the other. The download,
-page decoding and file writing are import_prydwen's.
 
 The page and the icons are read and checked before anything is written: an empty list, one under half of before, a piece whose
 fields don't read (a page layout change, not a game update) or an icon that can't be downloaded stops the import with nothing written.
 """
 import argparse
 import datetime
+import html
 import json
+import re
 import sys
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
-from import_prydwen import ROOT, download, fetch, plain, rsc_rows, write_atomic
+ROOT = Path(__file__).resolve().parent.parent
 
 OUT = ROOT / "src" / "data" / "prydwen-equipment.json"
 ICONS = ROOT / "public" / "equipment"
@@ -32,6 +34,78 @@ URL = "https://www.prydwen.gg/chaos-zero-nightmare/equipment"
 RARITY = {"3": "Rare", "4": "Legendary", "5": "Mythic"}
 STAT = {"Weapon": "ATK", "Armor": "DEF", "Trinket": "HP"}
 FIELDS = ("name", "slot", "rarity", "stat", "values", "text", "source", "seasonal")
+AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+
+
+def download(url, tries=3):
+    """The page or picture, tried 3 times with a growing pause: a dropped connection shouldn't stop an import. A 404 isn't tried again."""
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": AGENT})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:  # before URLError, which it is a kind of
+            if (e.code < 500 and e.code != 429) or attempt == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == tries - 1:
+                raise
+        time.sleep(2 * 3 ** attempt)
+
+
+def write_atomic(path, data):
+    """Write to a temporary file, then rename it: a stopped import never leaves half a file."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(data)
+    tmp.replace(path)
+
+
+def fetch(slug, cache=None, url=URL, prefix=""):
+    path = Path(cache) / f"{prefix}{slug}.html" if cache else None
+    if path and path.exists():
+        return path.read_text(encoding="utf-8")
+    page = download(url.format(slug=slug)).decode("utf-8")
+    if path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_atomic(path, page.encode("utf-8"))
+    return page
+
+
+def rsc_rows(page):
+    """Decode the Next.js flight data: rows of "<id>:<json>\\n" or "<id>:T<hex length>,<text>"."""
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', page)
+    data = "".join(json.loads('"' + c + '"') for c in chunks).encode("utf-8")
+    rows, pos, row_id = {}, 0, re.compile(rb"([0-9a-f]+):")
+    while pos < len(data):
+        m = row_id.match(data, pos)
+        if not m:
+            nl = data.find(b"\n", pos)
+            if nl < 0:
+                break
+            pos = nl + 1
+            continue
+        rid, pos = m.group(1).decode(), m.end()
+        if data[pos:pos + 1] == b"T":
+            comma = data.index(b",", pos)
+            end = comma + 1 + int(data[pos + 1:comma], 16)
+            rows[rid], pos = data[comma + 1:end].decode("utf-8", "replace"), end
+            continue
+        nl = data.find(b"\n", pos)
+        nl = len(data) if nl < 0 else nl
+        try:
+            rows[rid] = json.loads(data[pos:nl].decode("utf-8"))
+        except ValueError:
+            pass
+        pos = nl + 1
+    return rows
+
+
+def plain(text):
+    text = re.sub(r"<br\s*/?>", "\n", text)
+    text = re.sub(r"</p>\s*<p[^>]*>", "\n", text)
+    text = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("​", "").replace("\xa0", " ")
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n")]
+    return "\n".join(line for line in lines if line)
 
 
 def find_equipment(rows):

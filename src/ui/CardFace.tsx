@@ -31,7 +31,7 @@ export function useCardText(teammate?: Pick<Teammate, 'character' | 'build' | 'e
       nodeOn: buildNodeOn(build),
       pct: (base, fixed, of) => {
         const own = (of && ch?.cards?.find((c) => c.id === of)) || p
-        return shownPct(base, presetCard(own, ch?.element ?? ELEMENTS[0], own.id, buildNodeOn(build)), build, ch, buffs, settings, fixed)
+        return shownPct(base, presetCard(own, ch?.element ?? ELEMENTS[0], own.id, buildNodeOn(build), build.egoLevel ?? 0), build, ch, buffs, settings, fixed)
       },
     })
 }

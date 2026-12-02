@@ -10,7 +10,7 @@ What the owner confirmed about this character's cards. The general rules are in 
     on top, like Selena's 7.
   - 5-1: "+5% to Sword Flash, +5% more at Attack 500 or higher", Card + like the other characters' 5-1 (**Unconfirmed** here: locked).
   - E1 (in game): Effulgent Release 812% = (500% + 200%) x 1.16, so E1's +200% is part of the card % (Card +). Its per-Blade bonus is
-    "+120% base Damage Amount" in game (Prydwen: "+100% Damage Amount"): Base %. Below E1 the calculator uses "+100% base"
+    "+120% base Damage Amount" in game: Base %. Below E1 the calculator uses "+100% base"
     (**Unconfirmed**, in-game test `heidemarie-readings`).
   - Buffs "to Effulgent Blade" (3-1's +30%, Effulgent Expansion's +50%, I's +70%, II's +200%, V's +50%) raise all the Blade's damage:
     the Blade played, its "When Discarded, 139% Extra Attack" and Sword Rain III's procs (User, 2026-11-09). Those two hits carry the
@@ -27,8 +27,8 @@ What the owner confirmed about this character's cards. The general rules are in 
     activation counts with "Crimson Blade activations so far" (max 12 = +480%).
   - "+" rule: the Ego skill's per-card bonus, Thread of Light's per-Linked bonus, Sword Rain V's per-Blade bonus and E4's Effulgent Chain
     are additive; E3's +200% to Elysium of Blades is Base % (FORMULA.md, Ego skill bonuses).
-  - Prydwen corrections: Effulgent Compression is unplayable (Prydwen: 0 Cost); Effulgent Expansion I is [Linked / Quietus] and II
-    [Quietus] (Prydwen: none); the Blade's discard hit is an Extra Attack (Prydwen: "Extra Damage"); "before activation" on Sword
-    Rain II and Thread of Light; Sword Rain III's "Proc"; Thread of Light V's "When used" (Prydwen: "When used manually"); 5-1 and 7
+  - Corrections from the game: Effulgent Compression is unplayable; Effulgent Expansion I is [Linked / Quietus] and II
+    [Quietus]; the Blade's discard hit is an Extra Attack; "before activation" on Sword
+    Rain II and Thread of Light; Sword Rain III's "Proc"; Thread of Light V's "When used"; 5-1 and 7
     "or higher"; E5 [Signature Card Upgrade]. Not counted: Shields, draws, E6's All Attribute Blades, Thread of Light IV's procs (add the
     procced cards as plays).

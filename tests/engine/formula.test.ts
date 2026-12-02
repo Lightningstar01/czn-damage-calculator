@@ -134,7 +134,7 @@ describe('card % in hand and on target', () => {
     a.basicLevel = 10
     const mei = PRESETS.characters.find((c) => c.name === 'Mei Lin')!
     Object.assign(a.deck[0].custom!, { pct: 1, upgrade: 'Basic' })
-    addCards(cs, cardFromPreset(mei.cards!.find((p) => p.id === 'card-340')!, 'Passion'))
+    addCards(cs, cardFromPreset(mei.cards!.find((p) => p.id === 'start4')!, 'Passion'))
     const hit = () => computeBuild(PRESETS, 'Mei Lin', a, settings).plays[0].hits[0]
     // 132% x (1 + 20% Scarab + 12% Sword + 20% Jewel) + 30% Emblem + 20% Morale; x 142% Weakness DMG on target
     expect(hit().inHand).toBeCloseTo(2.5064, 4)

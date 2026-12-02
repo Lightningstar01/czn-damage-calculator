@@ -1,4 +1,4 @@
-// Mei Lin: our additions to the Prydwen import (src/data/prydwen/mei-lin.json). Card keys are the import's ids.
+// Mei Lin: our additions to the card import (src/data/kits/mei-lin.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Extra hits (Combo, Spire V, the Ego skill) are set per play in the attack list.
 import type { CharacterAdditions } from '../../engine/types'
@@ -61,84 +61,77 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-10-27), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Strike, Flame Dragon Guardian, Heavenly Flame Dragon (Ego skill)
-    'card-338': { text: '{100%} Damage\n{P3-1:1 Ember}' },
-    'card-339': { text: '{100%} Shield', notes: 'Shield only, no damage' },
-    'card-337': {
-      text: 'Add 1 Hit(s) to the next {E3:6|4} Basic Attack Card(s) of this unit activated',
+    'start3': { notes: 'Shield only, no damage' },
+    'ego-skill': {
+      
       notes: 'Ego skill (6 EP). Add the extra hit on each of the next 4 Strike plays (6 from E3)',
     },
 
     // Flame Dragon's Jewel, I–V
-    'card-340': {
-      text: '[Unique / Initiation]\nIncrease Damage Amount of Attack Cards of this unit by 20%\nWhen an Attack Card is activated, 1 Passion Weakness to the target',
+    'start4': {
+      
       effects: [cardBuff('atk', 'Attack Card Damage Amount', '20%', 'Attack'), passionWeakness] },
-    'card-341': {
-      text: '[Unique / Initiation]\nIncrease Damage Amount of Attack Cards of this unit by 30%\nWhen an Attack Card is activated, 1 Passion Weakness to the target',
+    'start4-ep1': {
+      
       effects: [cardBuff('atk', 'Attack Card Damage Amount', '30%', 'Attack'), passionWeakness] },
-    'card-342': {
-      text: '[Unique / Initiation]\nIncrease Damage Amount of Attack Cards of this unit by 20%\nWhen an Attack Card is activated, 1 Tenacity Damage to the target',
+    'start4-ep2': {
+      
       notes: 'Tenacity Damage is not counted', effects: [cardBuff('atk', 'Attack Card Damage Amount', '20%', 'Attack')] },
-    'card-343': {
-      text: '[Unique / Initiation]\nIncrease Damage Amount of Attack Cards of this unit by 20%\nWhen an Attack Card is activated, 1 Ember and 1 Passion Weakness to the target',
+    'start4-ep3': {
+      
       notes: 'Attack cards apply 1 Ember (count it in the Ember stacks per play)',
       effects: [cardBuff('atk', 'Attack Card Damage Amount', '20%', 'Attack'), passionWeakness],
     },
-    'card-344': {
-      text: '[Unique / Initiation]\nIncrease Critical Chance of this unit by 30%\nOn Critical Hit, 1 Tenacity Damage, 1 Ember',
+    'start4-ep4': {
+      
       notes: 'Tenacity Damage and Embers are not counted',
       effects: [{ kind: 'Stat', id: 'crit', name: 'Crit Chance', category: 'Card Epiphany', stat: 'Crit Rate', value: '30%' }],
     },
     // In-game 300% while Spire and Sovereignty show the Signature upgrade: damage from a condition, not an Attack card
     // (owner, 2026-10-27), so no potential upgrade
-    'card-345': {
+    'start4-ep5': {
       text: '[Initiation]\nOn Ravage, {300%} Damage to the target', upgrade: null, targetRavaged: true, notes: 'The upgrade itself deals no damage: each play in the attack list stands for one Ravage (300%)' },
 
     // Rising Dragon Spire, I–V
-    'card-346': { text: '{100%} Damage\n2 Ember\nStreak: Add 1 Hit(s)', notes: `Streak: set 2 hits on the play. ${ember(2)}` },
-    'card-347': { text: '{100%} Damage\n2 Ember\nStreak: Add 2 Hit(s)', notes: `Streak: set 3 hits on the play. ${ember(2)}` },
-    'card-348': { text: '{150%} Damage\n3 Ember\nStreak: Add 1 Hit(s)', notes: `Streak: set 2 hits on the play. ${ember(3)}` },
-    'card-349': {
-      text: '{200%} Damage\nAdd 1 Hit to the next Passion Card activated', notes: 'Add the extra hit on the next Passion card play',
+    'unique1': { notes: `Streak: set 2 hits on the play. ${ember(2)}` },
+    'unique1-ep1': { notes: `Streak: set 3 hits on the play. ${ember(2)}` },
+    'unique1-ep2': { notes: `Streak: set 2 hits on the play. ${ember(3)}` },
+    'unique1-ep3': {
+       notes: 'Add the extra hit on the next Passion card play',
     },
-    'card-350': {
-      text: '{100%} Damage\nAdd 2 Hits to the next Basic Attack Card of this unit activated', notes: 'Add the 2 extra hits on the next Strike play',
+    'unique1-ep4': {
+       notes: 'Add the 2 extra hits on the next Strike play',
     },
-    'card-351': { text: '{150%} Damage\nAdd 1 Hit for each Passion Card activated this turn', notes: 'Add the extra hits on the play' },
+    'unique1-ep5': { notes: 'Add the extra hits on the play' },
 
     // Unity of Attack and Defense, I–V
-    'card-352': { text: 'Draw 2 Basic Card(s) of this unit, then decrease Cost of those cards by 1 for 1 turn until activated' },
-    'card-353': {
-      text: 'Draw 2 Basic Card(s) of this unit, then decrease Cost of those cards by 1 for 1 turn until activated and increase '
-        + 'Damage and Shield Gain Amounts by 50%',
+    'unique2-ep1': {
+      
       effects: [cardBuff('basic', 'Damage Amount of the drawn cards', '50%', 'Basic', { hint: 'the 2 drawn cards, 1 turn' })],
     },
-    'card-354': { text: 'Move 2 Basic Card(s) of this unit to hand, then decrease Cost of those cards by 1 for 1 turn until activated' },
-    'card-355': {
+    'unique2-ep3': {
       text: 'Draw 2 Basic Card(s) of this unit\nSelect and Exhaust up to 2 card(s) in hand\nFor each Exhausted, 2 Morale and 2 Resolve for 1 turn',
       notes: 'Add the Morale on the Buffs tab (2 per card exhausted)' },
-    'card-356': { text: 'Create 2 Strike card(s)\nDecrease Cost of those cards by 1', notes: 'Add the 2 Strikes as plays' },
-    'card-357': { text: '[Unique]\nIncrease Damage Amount of Basic Cards of this unit by 100%', effects: [cardBuff('basic', 'Basic Card Damage Amount', '100%', 'Basic')] },
+    'unique2-ep4': { notes: 'Add the 2 Strikes as plays' },
+    'unique2-ep5': { effects: [cardBuff('basic', 'Basic Card Damage Amount', '100%', 'Basic')] },
 
     // Spirit of the Aromata, I–V
-    'card-358': { text: aromataText('a card of this unit', '+20% Damage Amount to this unit'), effects: aromata('Spirit of the Aromata', 'Own Damage Amount', '+20%', 'ALL') },
-    'card-359': {
+    'unique3': { text: aromataText('a card of this unit', '+20% Damage Amount to this unit'), effects: aromata('Spirit of the Aromata', 'Own Damage Amount', '+20%', 'ALL') },
+    'unique3-ep1': {
       text: aromataText('a Passion Card', '+20% Damage Amount to this unit'),
       effects: aromata('Spirit of the Aromata I', 'Own Damage Amount', '+20%', 'ALL', "stacks: Passion cards, allies' too"),
     },
-    'card-360': { text: aromataText('a card of this unit', '+30% Damage Amount to this unit'), effects: aromata('Spirit of the Aromata II', 'Own Damage Amount', '+30%', 'ALL') },
-    'card-361': { text: aromataText('a card of this unit', '+20% Damage Amount to this unit', 'Initiation'), effects: aromata('Spirit of the Aromata III', 'Own Damage Amount', '+20%', 'ALL') },
-    'card-362': {
+    'unique3-ep2': { text: aromataText('a card of this unit', '+30% Damage Amount to this unit'), effects: aromata('Spirit of the Aromata II', 'Own Damage Amount', '+30%', 'ALL') },
+    'unique3-ep3': { text: aromataText('a card of this unit', '+20% Damage Amount to this unit', 'Initiation'), effects: aromata('Spirit of the Aromata III', 'Own Damage Amount', '+20%', 'ALL') },
+    'unique3-ep4': {
       text: aromataText('a card of this unit', '1 Ember to a random enemy'),
       notes: 'Each own card used after it applies 1 Ember (on a random enemy; count it in the Ember stacks per play)',
     },
-    'card-363': {
+    'unique3-ep5': {
       text: aromataText('a card of this unit', '+50% Damage Amount to Basic Cards of this unit'),
       effects: aromata('Spirit of the Aromata V', 'Own Basic Card Damage Amount', '+50%', 'Basic'),
     },
 
     // Flame Dragon's Sovereignty: the guaranteed Critical line is E1 (Sleeping Memory)
-    'card-364': {
-      text: '[Weakness Attack]\n{300%} Damage\n{E1:If the target is in a Ravage state, guaranteed Critical}\nDestroy: Retain Ember',
-    },
   },
 } satisfies CharacterAdditions

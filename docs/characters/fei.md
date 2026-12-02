@@ -3,10 +3,9 @@
 What the owner confirmed about this character's cards. The general rules are in [FORMULA.md](../FORMULA.md).
 
 - **Fei** (screenshots 2026-11-09, game version 841): the owner doesn't have Fei yet, so these are the Combatant Archive preview: Lv 1,
-  every Potential node 0 or locked, no Ego level. The card %s match Prydwen's base %s (no upgrade).
-  - Prydwen corrections: Exorcist's Formation (base) is Initiation / Unique in game too (Prydwen has no tags); Soulfire Dance V costs 2
-    (Prydwen none); Inferno Rhapsody's "When Flame Arts is activated through this card", Soliloquy's "Proc" (Prydwen "Activate") and the
-    in-game wording of every card, node and Ego level. E5 names the Signature Card Upgrade (Prydwen "Unique").
+  every Potential node 0 or locked, no Ego level. The card %s match the base %s (no upgrade).
+  - Corrections from the game: Exorcist's Formation (base) is Initiation / Unique in game too; Soulfire Dance V costs 2; Inferno Rhapsody's "When Flame Arts is activated through this card", Soliloquy's "Proc" and the
+    in-game wording of every card, node and Ego level. E5 names the Signature Card Upgrade.
   - **Flame Arts** (in game): "When Flame Arts reaches 3 stacks, 120% Extra Damage to the enemy that was attacked last. On effect activation,
     decrease Flame Arts by 3". A Flame Arts card joins the deck with every card that gives Flame Arts; the owner adds one play each time it fires
     (User, 2026-11-09). It's Fei's Extra Attack: ATK, Void DMG, the Extra Damage stat, crits and Extra Attack buffs raise it, card upgrades don't

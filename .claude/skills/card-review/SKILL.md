@@ -16,7 +16,7 @@ every character with a `src/data/characters/<slug>.ts`. Worked examples: `rosswe
   Chrome or another window (owner, 2026-10-28). Ignore the names: every new .png in the batch is a game screenshot (they're
   renamed on moving anyway). Read them all; delete duplicates, ask about anything that isn't the game.
   `ls -lt ~/Videos/Captures`: take only the new batch (the folder is emptied after each character, so it's usually all of them).
-- Read them, then move each to `card-screenshots/<slug>/` (git-ignored; slug as in `src/data/prydwen/`) under the name for
+- Read them, then move each to `card-screenshots/<slug>/` (git-ignored; slug as in `src/data/kits/`) under the name for
   what it shows (owner, 2026-10-30), using the in-game card name in lowercase with dashes and no apostrophes:
   - `card-<name>.png`: a card's detail page; `epiphany-<name>.png`: its 5 variants; `related-<name>.png`: its Related Cards page.
     A variant of a card adds a suffix (`card-music-start-crescendo`); a page scrolled to show the rest of its text adds `-scrolled` (`node-7-scrolled`).
@@ -31,8 +31,7 @@ every character with a `src/data/characters/<slug>.ts`. Worked examples: `rosswe
 
 ## 1b. Ego Manifestation wording (owner, 2026-10-28)
 
-Prydwen's Manifest Ego texts are outdated (Rei's E6 is "+20% Damage Amount to allies' Attack Cards" in game, Prydwen
-"increased by 20%", and some numbers differ). Before the owner takes a character's screenshots, ask for all six levels (Ego
+The imported Manifest Ego texts can differ from what the game shows. Before the owner takes a character's screenshots, ask for all six levels (Ego
 Manifestation screen, tap a level; the text may scroll, so ask for the rest if it's cut off). Save them as
 `card-screenshots/<slug>/ego-<N>.png`, write them into `ego`, and check every damage number against the character's buffs.
 
@@ -41,7 +40,7 @@ Manifestation screen, tap a level; the text may scroll, so ask for the rest if i
 `card-screenshots/<slug>/` (the owner's PC only, git-ignored) holds screenshots for every character with a
 `src/data/characters/<slug>.ts`; other characters' folders are empty. Read only the files you need.
 - **Levels**: any `node-*.png` shows the whole Potential tree (`potential.png` too, where it exists). Badges are level / max, Ego bonus included; `potentials` in
-  `src/data/prydwen/<slug>.json` says what each node is. A node without a badge is unlocked when dark, locked when bright yellow.
+  `src/data/kits/<slug>.json` says what each node is. A node without a badge is unlocked when dark, locked when bright yellow.
 - **Ego level**: any `ego-<N>.png` shows all six levels: unlocked in color, locked grey with a padlock. Not every character has one; then use section 3.
   The "00" badge on the stats screen isn't the Ego level (Cassius is E6 and shows it too).
 - **Stats**: `stats-detail.png` has the real Attack, Critical, Weakness, Extra and Damage over time numbers to check calculations against.
@@ -53,7 +52,7 @@ Manifestation screen, tap a level; the text may scroll, so ask for the rest if i
 - Every screenshot (Read tool). Usual set: the Cards overview (starting + epiphany cards, Ego skill; read it, then discard it), one detail page per
   card (keyword glossary on the right, Related Cards = the cards it creates), one Epiphany page per card (its 5 variants),
   the Potential screen and nodes 3-1, 5-1 and 7, the Detailed Stats screen, and the Ego Manifestation screen.
-- `src/data/prydwen/<slug>.json` (cards, potentials, Manifest Ego) and `src/data/characters/<slug>.ts` if it exists.
+- `src/data/kits/<slug>.json` (cards, potentials, Manifest Ego) and `src/data/characters/<slug>.ts` if it exists.
 
 ## 3. Work out the owner's levels
 
@@ -61,17 +60,16 @@ Manifestation screen, tap a level; the text may scroll, so ask for the rest if i
   16/16 = 10 + 6, Unique 7/16 = Signature 1 + 6); a node without a badge is unlocked when dark, still locked when lit (bright yellow; Mika's 5-1, Tenebria's 5-2). The
   Ego Manifestation screen shows the unlocked levels. Then check them against the card %s below.
 
-- Basic level: a Basic card's in-game % / Prydwen's base (102% / 100% = level 1, 2% per level).
+- Basic level: a Basic card's in-game % / the imported base (102% / 100% = level 1, 2% per level).
 - Signature level: same with a Unique card (134% / 120% = 1.12 = level 6).
 - Ego level: from E-dependent text (Tiphera's Ego skill says "2 times", so below E3). The E3 / E5 potential +3 levels (some characters have both: Mika) count in
   the upgrade factor. The number badge on the Ego skill icon is its EP cost, not the Ego level.
-- Every in-game % should then be Prydwen x factor. A mismatch is a correction (Rossweisse's Ego skill: 1,200%, Prydwen
-  200%) or a potential at work (Tiphera's Archetype 67% = (50% + 5-1's +10%) x 1.12). Never guess: ask if unexplained.
+- Every in-game % should then be the imported base x factor. A mismatch is a correction or a potential at work (Tiphera's Archetype 67% = (50% + 5-1's +10%) x 1.12). Never guess: ask if unexplained.
 
 ## 4. Compare each card
 
 Name (epiphanies can have their own names), cost, type (Attack / Skill / Upgrade), keywords in `[ ]` (become the first
-text line and the `tags`), every line of text, and the numbers. Note what Prydwen gets wrong or lacks (cards to add as
+text line and the `tags`), every line of text, and the numbers. Note what the import gets wrong or lacks (cards to add as
 `extraCards`, created cards, Ego-level numbers shown as base).
 
 The importer reads only a card's first damage phrase and never sets `kind`. For each card, check:
@@ -131,7 +129,7 @@ Copy the shape of the worked examples. Rules:
 
 - `tests/characters/<slug>.test.ts`: a `describe('<Name>')` with the owner's levels: rendered text of the key cards equals the
   in-game screenshots (numbers included), plus one damage check per new mechanic.
-- `docs/characters/<slug>.md`: levels, Prydwen corrections, each User answer, Unconfirmed points. Add every Unconfirmed point to `tests/ingame/checks.ts` as a test the owner can run.
-- Tell the owner what differed from Prydwen, what was modeled and what wasn't, then ask before committing. If UI code changed, also
+- `docs/characters/<slug>.md`: levels, corrections from the game, each User answer, Unconfirmed points. Add every Unconfirmed point to `tests/ingame/checks.ts` as a test the owner can run.
+- Tell the owner what differed from the import, what was modeled and what wasn't, then ask before committing. If UI code changed, also
   run `npm run test:e2e` and `npm run screenshot` and look at the phone pictures. If the owner agrees: `npm run check`, then commit
   ("<Name>: in-game card text, ...").

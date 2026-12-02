@@ -4,7 +4,7 @@ What the owner confirmed about this character's cards. The general rules are in 
 
 - **Mika** (owner's screenshots, 2026-10-28; E6 = +6 card upgrade levels from E3 and E5, Basic 10 = x1.32, Signature 1 = x1.14;
   the Potential screen confirms it: Basic 16/16, Unique 7/16, 3-1 unlocked, 5-1 locked):
-  every in-game % = Prydwen's base x upgrade (Whirlpool IV 300% -> 342%). A healer: no damage buffs.
+  every in-game % = the base x upgrade (Whirlpool IV 300% -> 342%). A healer: no damage buffs.
   - Water Barrier Heal 172% = (100% + Potential 3-1's +30%) x 1.32: "+30% Healing" is +30% base heal. 5-1 "+5% Heal" is
     read the same way (**Unconfirmed**; not unlocked by the owner, 2026-10-28).
   - Whirlpool's "Heal 50% / 100% for each target hit" isn't raised in-game.

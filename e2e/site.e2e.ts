@@ -11,9 +11,9 @@ const PRESET_BUFF = 'Basic Card Proficiency' // Mei Lin's 5-1: only on her Strik
 const CARD = "Flame Dragon's Jewel"
 const DATA = resolve(import.meta.dirname, '../src/data')
 /** A character without src/data/characters/<slug>.ts, so not reviewed yet (none once every character is). */
-const UNREVIEWED: string | undefined = readdirSync(resolve(DATA, 'prydwen'))
+const UNREVIEWED: string | undefined = readdirSync(resolve(DATA, 'kits'))
   .filter((f) => f.endsWith('.json') && f !== '_meta.json' && !existsSync(resolve(DATA, 'characters', f.replace(/\.json$/, '.ts'))))
-  .map((f) => JSON.parse(readFileSync(resolve(DATA, 'prydwen', f), 'utf8')).name)[0]
+  .map((f) => JSON.parse(readFileSync(resolve(DATA, 'kits', f), 'utf8')).name)[0]
 
 // Every test also fails on a console error or a crash in the page
 const test = base.extend<{ problems: string[] }>({

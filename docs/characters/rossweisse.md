@@ -2,10 +2,10 @@
 
 What the owner confirmed about this character's cards. The general rules are in [FORMULA.md](../FORMULA.md).
 
-- **Rossweisse** (owner's screenshots, 2026-10-27; E1, Basic 1, Signature 10): every in-game % = Prydwen's
+- **Rossweisse** (owner's screenshots, 2026-10-27; E1, Basic 1, Signature 10): every in-game % = the
   base x 1.2. Not raised by the upgrade: the "+X% base Damage Amount" numbers (Sword Tassel +80%, Flicker
-  Blade (Unbound) +120% per X, Radiant Sword Flow IV +50%) and the Ego skill (1,200%; Prydwen has 200%, wrong).
-  Prydwen also lacks the base Shard:Light / Shard:Dark (80% base, 96% in-game), added as extra cards.
+  Blade (Unbound) +120% per X, Radiant Sword Flow IV +50%) and the Ego skill (1,200%).
+  The base Shard:Light / Shard:Dark (80% base, 96% in-game) are added as extra cards.
 - **Kyrken's Aegis below E1** (User, 2026-10-27): Attack Cards 20%, final on Flicker Blade 15% (E1: 30% / 20%).
   An effect with `egoBelow` is off from that Ego level, where another effect replaces it.
 - **Shard activations** (User, 2026-10-27): "activate effect" (the shard's trigger, Sword Resonance I / V,

@@ -3,11 +3,11 @@
 Reviewed 2026-11-09 (game version 841) from the in-game preview: the owner doesn't have Olga yet. Every Potential node shows 0 and is locked, every
 Ego level is locked (E0), and there's no stats screen. Card wording and numbers in `src/data/characters/olga.ts`; tests in `tests/characters/olga.test.ts`.
 
-- Levels: Basic 0, Signature 0, E0. Every in-game % equals Prydwen's base (Reaping Slash 100%, Rift of Severance 80%, Dispersed Desire 80%, End of the
-  Line 200%, Reckoning 400%, Maelstrom of Oblivion 400%). E3 and E5 add +3 to the card upgrades (E3 in Prydwen's text, E5 in game).
-- Prydwen corrections: wording only (Insatiable Cravings "time(s) per turn"; Rift of Severance V "At the end of the turn, 1 additional Fracture", Prydwen
-  "Add 1 Fracture at the end of the turn"; Potential 5-1's wording; E2 "Recover 4% of max Health"). No numbers differ. The Ego skill's text is cut off at "(max" in the
-  screenshot; 300% is Prydwen's, and E3's "from 300% to 450%" agrees.
+- Levels: Basic 0, Signature 0, E0. Every in-game % equals the base (Reaping Slash 100%, Rift of Severance 80%, Dispersed Desire 80%, End of the
+  Line 200%, Reckoning 400%, Maelstrom of Oblivion 400%). E3 and E5 add +3 to the card upgrades (E3 and E5 in the text).
+- Corrections from the game: wording only (Insatiable Cravings "time(s) per turn"; Rift of Severance V "At the end of the turn, 1 additional Fracture";
+  Potential 5-1's wording; E2 "Recover 4% of max Health"). No numbers differ. The Ego skill's text is cut off at "(max" in the
+  screenshot; 300% is the imported number, and E3's "from 300% to 450%" agrees.
 - Fracture: one hit of 40% x the stacks, normal ATK damage, as Arabella's (User, 2026-11-09; **Unconfirmed**, in-game test fracture-tick).
   Agony: a Fixed DoT, one hit of 50% per stack, as Tressa's (measured on hers; docs/FORMULA.md, Crit and Fixed). Both are Instinct.
 - Activations (User, 2026-11-09): Fracture and Agony plays come with the Ego skill, so they're always in the deck. Add one per activation (end of turn,

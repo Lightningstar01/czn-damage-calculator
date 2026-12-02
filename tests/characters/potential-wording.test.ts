@@ -85,7 +85,7 @@ describe('Potential node wording', () => {
     a.stats.attack = 100
     a.stats.extraDmg = 0.2
     a.basicLevel = 0
-    a.deck.push({ id: 'ef', preset: 'card-395' })
+    a.deck.push({ id: 'ef', preset: 'start1' })
     a.rotation = [{ cardId: 'ef' }]
     // Engagement Fire: 100% + 5% + 5%: a Normal card, so Extra Damage only opens the bonus
     expect(computeBuild(PRESETS, 'Selena', a, settings).plays[0].hits[0].cardMult).toBeCloseTo(1.1)
@@ -98,7 +98,7 @@ describe('Potential node wording', () => {
       a.stats.attack = 100
       a.stats.extraDmg = extraDmg
       a.presetSwitches['Selena|p5-1-fire'] = false
-      a.deck.push({ id: 'ef', preset: 'card-395' })
+      a.deck.push({ id: 'ef', preset: 'start1' })
       a.rotation = [{ cardId: 'ef', stacks: { Mark: 1 } }]
       return computeBuild(PRESETS, 'Selena', a, settings).plays[0]
     }

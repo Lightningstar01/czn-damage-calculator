@@ -6,9 +6,8 @@ What the owner confirmed about this character's cards. The general rules are in 
   Basic cards and Rhythm cards x1.20 (Rhythm 60% -> 72%, Arpeggio(5) 90% -> 108%), Unique cards x1.12 (Spotlight 140% -> 157%,
   Call & Response V 700% -> 784%). The "+X% base Damage Amount" on Rhythm cards, Encore II's 100% and Photo Time's
   Performance Buzz 150% aren't raised.
-  - Prydwen corrections: the six Rhythm: Arpeggio cards are named Arpeggio(0)...(5) by Cost in game; Rhythm cards are
-    "Basic Attack" (Fermata "Basic Skill"); Rhythm's text is "+30% base Damage Amount for each Rhythm / Proc 1 Rhythm in hand"
-    (Prydwen: "+30% Damage Amount for each Rhythm activated in hand"); Spotlight V is "Draw 2, of those cards, Discard all
+  - Corrections from the game: the six Rhythm: Arpeggio cards are named Arpeggio(0)...(5) by Cost in game; Rhythm cards are
+    "Basic Attack" (Fermata "Basic Skill"); Rhythm's text is "+30% base Damage Amount for each Rhythm / Proc 1 Rhythm in hand"; Spotlight V is "Draw 2, of those cards, Discard all
     non-Rhythm cards"; "activate" is "proc" in game.
   - Rhythm cards are Basic Attacks: the Basic level raises them, and other characters' Basic / Basic Attack buffs reach them
     (User, 2026-10-28). Call & Response base / I / V ("If in hand, treat as a Rhythm card") get every Rhythm buff (User, 2026-10-28).

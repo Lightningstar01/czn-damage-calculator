@@ -1,4 +1,4 @@
-// Lucas: our additions to the Prydwen import (src/data/prydwen/lucas.json). Card keys are the import's ids.
+// Lucas: our additions to the card import (src/data/kits/lucas.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // R.P.G-7 "When Bullet cards are Exhausted": a hit per Bullet card with Exhaust played, by anyone (S.S.S V likewise on any Bullet card), per Bullet Flame Thrower IV
 // exhausts and per Bullet Ephemeral exhausts at the end of the turn (a count per play). Machine Gun with 3-1 has Bullet but not Exhaust, so it doesn't count (owner, 2026-11-01).
@@ -10,7 +10,7 @@
 import type { CardPreset, CharacterAdditions } from '../../engine/types'
 import { cardBuff, effectHits, EGO_POTENTIALS_PLUS_3, markKeyword } from '../helpers'
 
-const launcherBullets = ['card-303', 'card-304', 'card-305', 'card-306', 'card-307']
+const launcherBullets = ['created1', 'created2', 'created3', 'created4', 'created5']
 // Not the Bullet tag: Machine Gun gets that from 3-1, and it isn't a Launcher Bullet
 const launcherBullet = ['Armor-Piercing Rounds', 'Explosive Shot', 'Dispersing Shot', 'Cold Shot', 'Flame Shot'].join('/')
 
@@ -66,76 +66,68 @@ export default {
     // E2 isn't in the shown %: the Launcher Bullets show 157% = 140% x 1.12 at E6
     { kind: 'Buff', id: 'e2-bullet', name: 'E2 Awakening Memory', category: 'Ego Manifestation', value: '+20%',
       appliesTo: 'Bullet', hitScope: 'All hits', condition: 'Always', egoLevel: 2 },
-    // E4: Full Burst 300% = 250% + 50% (an Ego skill has no upgrade)
-    { kind: 'Buff', id: 'e4-burst', name: 'E4 Inner Memory', category: 'Ego Manifestation', type: 'Base %', value: '+50%',
-      appliesTo: 'Full Burst', hitScope: 'All hits', condition: 'Always', egoLevel: 4 },
   ],
   // Card text: the in-game wording (owner's screenshots, 2026-11-01), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
-    'card-275': { text: 'Draw {E4:3|2}\n{E4:300%|{250%}} Damage to all enemies' },
-    'card-276': { nodeTags: { '3-1': 'Bullet' }, text: '{P3-1:[Bullet]}\n{100%} Damage' },
-    'card-277': { text: '{100%} Shield' },
+    'start1': { nodeTags: { '3-1': 'Bullet' } },
 
     // Extended Magazine, I–V
-    'card-278': { creates: launcherBullets, text: '[Lead]\nAt the start of the turn, create 1 Launcher Bullet' },
-    'card-279': { creates: launcherBullets, text: '[Initiation]\nAt the start of the turn, create 1 Launcher Bullet' },
-    'card-280': { creates: launcherBullets, text: '[Lead]\nAt the start of the turn, create 2 Launcher Bullet' },
-    'card-281': { creates: launcherBullets, text: '[Lead]\nAt the start of the turn, create 1 Launcher Bullet, and with a 50% chance, decrease Cost of those cards by 1 for 1 turn until activated' },
-    'card-282': { creates: launcherBullets, text: '[Lead]\nAt the start of the turn, create 1 Launcher Bullet\n50% chance to Draw 1' },
-    'card-283': { creates: launcherBullets, text: '[Exhaust]\nCreate 5 Launcher Bullet' },
+    'start4': { creates: launcherBullets },
+    'start4-ep1': { creates: launcherBullets },
+    'start4-ep2': { creates: launcherBullets },
+    'start4-ep3': { creates: launcherBullets },
+    'start4-ep4': { creates: launcherBullets },
+    'start4-ep5': { creates: launcherBullets },
 
     // S.S.S, I–V
-    'card-284': { text: '{100%} Damage\nFor 1 turn, +40% Bullet card Damage', effects: [bulletDamage('S.S.S')] },
-    'card-285': { text: '{200%} Damage\nFor 1 turn, +40% Bullet card Damage', effects: [bulletDamage('S.S.S I')] },
-    'card-286': { text: 'For 2 turns, +40% Bullet card Damage', effects: [bulletDamage('S.S.S II')] },
-    'card-287': {
-      text: '{150%} Damage\n+60% Damage per Bullet card in hand',
+    'unique1': { effects: [bulletDamage('S.S.S')] },
+    'unique1-ep1': { effects: [bulletDamage('S.S.S I')] },
+    'unique1-ep2': { effects: [bulletDamage('S.S.S II')] },
+    'unique1-ep3': {
+      
       effects: [cardBuff('per-bullet', 'Damage per Bullet card in hand', '+60%', 'S.S.S III', { counter: 'Bullet cards in hand' })],
     },
-    'card-288': {
-      text: '{150%} Damage\n+120% Damage Amount to the next Bullet card activated',
+    'unique1-ep4': {
+      
       effects: [cardBuff('next-bullet', 'Damage Amount to the next Bullet card', '+120%', 'Bullet', { counter: 'S.S.S IV', maxStacks: 1 })],
     },
-    'card-289': {
+    'unique1-ep5': {
       text: '{100%} Damage\nFor 1 turn(s), when a Bullet card is activated, {F50%} Fixed Damage to a random enemy',
       triggers: [{ card: 'sss-v-hit', on: 'Bullet', counter: 'S.S.S V', maxStacks: 1 }],
     },
 
     // Flame Thrower, I–V
-    'card-290': { text: '{180%} Damage to all enemies\nDraw 1\nDiscard 1' },
-    'card-291': { creates: launcherBullets, text: '{180%} Damage to all enemies\nDraw 1\nDiscard 2\nCreate Launcher Bullet for each Discarded' },
-    'card-292': { text: '{315%} Damage to all enemies\nDraw 1\nDiscard 1' },
-    'card-293': {
-      text: '{270%} Damage to all enemies\nOn Critical Hit, {150%} Damage to all enemies',
+    'unique2-ep1': { creates: launcherBullets },
+    'unique2-ep3': {
+      
       triggers: [{ card: 'flame-crit-hit', on: 'Flame Thrower III', own: true, onCrit: true }],
     },
-    // Prydwen: "Increase Damage Amount by 50%"
-    'card-294': {
-      text: 'Exhaust up to 2 Bullet(s) in hand\n{270%} Damage to all enemies\nIncrease base Damage Amount by 50% for each Exhausted card',
+    'unique2-ep4': {
+      
       effects: [cardBuff('exhausted', 'base Damage Amount for each Exhausted card', '50%', 'Flame Thrower IV', { type: 'Card %', counter: 'Bullets Exhausted', maxStacks: 2 })],
     },
-    'card-295': { creates: launcherBullets, text: '{270%} Damage to all enemies\nCreate Launcher Bullet equal to number of targets hit' },
+    'unique2-ep5': { creates: launcherBullets },
 
     // Flashbang, I–V
-    'card-296': { text: '{120%} Damage to all enemies\n2 Weaken\nIf the target has Shield, +50% Damage', effects: [targetShield('shield', 'If the target has Shield', '+50%', 'Flashbang')] },
-    'card-297': { text: '{180%} Damage to all enemies\n2 Weaken\nIf the target has Shield, +75% Damage', effects: [targetShield('shield', 'If the target has Shield', '+75%', 'Flashbang I')] },
-    'card-298': {
-      text: 'For 1 turn, when hitting a target with Shield, +50% Damage',
+    'unique3': { effects: [targetShield('shield', 'If the target has Shield', '+50%', 'Flashbang')] },
+    'unique3-ep1': { effects: [targetShield('shield', 'If the target has Shield', '+75%', 'Flashbang I')] },
+    'unique3-ep2': {
+      
       effects: [cardBuff('shield-turn', 'When hitting a target with Shield', '+50%', 'ALL', { counter: 'Flashbang II on a Shield target', maxStacks: 1 })],
     },
-    'card-299': { text: '[Retain]\n{180%} Damage to all enemies\n2 Passion Weakness', effects: [passionWeakness] },
-    'card-300': {
-      text: '{180%} Damage to all enemies\n2 Mark\nIf the target has Shield, +50% Damage',
+    'unique3-ep3': { effects: [passionWeakness] },
+    'unique3-ep4': {
+      
       effects: [targetShield('shield', 'If the target has Shield', '+50%', 'Flashbang IV')],
       triggers: [mark.trigger],
     },
-    'card-301': {
-      text: 'When hitting a target that has Shield, increase Damage Amount by 30%',
+    'unique3-ep5': {
+      
       effects: [targetShield('shield-all', 'When hitting a target that has Shield', '30%', 'ALL')],
     },
 
-    // Prydwen: "40 Fixed Damage"; 50% in game at E1
-    'card-302': {
+    // 50% Fixed Damage in game at E1
+    'unique4': {
       text: 'When Bullet cards are Exhausted, {E1:{F40%+10%}|{F40%}} Fixed Damage',
       triggers: [
         { card: 'rpg-hit', on: 'Bullet & Exhaust' },
@@ -145,14 +137,14 @@ export default {
     },
 
     // Launcher Bullets
-    'card-303': {
+    'created1': {
       text: bullet('Exhaust / Ephemeral / Bullet', 'If the target has Shield, +30% Damage Amount'),
       effects: [targetShield('shield', 'If the target has Shield', '+30%', 'Armor-Piercing Rounds')],
     },
-    'card-304': { text: bullet('Exhaust / Ephemeral / Bullet', '1 Weaken to all enemies') },
-    'card-305': { text: bullet('Exhaust / Ephemeral / Bullet', '1 Impair to all enemies') },
-    'card-306': { text: bullet('Exhaust / Ephemeral / Bullet / Haste', 'Increases Action Count of all enemies by 1') },
-    'card-307': { text: bullet('Exhaust / Ephemeral / Bullet', '1 Agony to all enemies') },
+    'created2': { text: bullet('Exhaust / Ephemeral / Bullet', '1 Weaken to all enemies') },
+    'created3': { text: bullet('Exhaust / Ephemeral / Bullet', '1 Impair to all enemies') },
+    'created4': { text: bullet('Exhaust / Ephemeral / Bullet / Haste', 'Increases Action Count of all enemies by 1') },
+    'created5': { text: bullet('Exhaust / Ephemeral / Bullet', '1 Agony to all enemies') },
   },
   extraCards: [
     hit('rpg-hit', 'R.P.G-7 Fixed Damage', 0.4, 'unique_1021_02', 'When Bullet cards are Exhausted, {F40%} Fixed Damage'),

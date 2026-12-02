@@ -141,25 +141,25 @@ describe('migrate', () => {
   it('migrate maps the old hand-entered Mei Lin card ids to the imported ones', () => {
     const cards = ['strike', 'ego', 'jewel', 'jewel-1', 'spire-5', 'unity-1', 'aromata-5', 'sovereignty', 'custom'].map((preset, i) => ({ id: String(i), preset }))
     const old = { version: 5, characters: { 'Mei Lin': { builds: [{ id: 'x' }], cards, rotation: [] } } }
-    // The Ego skill (card-337) leaves the deck in v10: it comes with every deck
+    // The Ego skill (ego-skill) leaves the deck in v10: it comes with every deck
     expect(migrate(old).characters['Mei Lin'].builds[0].deck.map((d) => d.preset ?? d.custom?.preset)).toEqual(
-      ['card-338', 'card-340', 'card-341', 'card-351', 'card-353', 'card-363', 'card-364', 'custom'])
-    for (const id of ['card-338', 'card-351', 'card-353', 'card-363']) expect(preset(id)).toBeDefined()
-    expect([preset('card-351').name, preset('card-353').name, preset('card-363').name]).toEqual(
+      ['start1', 'start4', 'start4-ep1', 'unique1-ep5', 'unique2-ep1', 'unique3-ep5', 'unique4', 'custom'])
+    for (const id of ['start1', 'unique1-ep5', 'unique2-ep1', 'unique3-ep5']) expect(preset(id)).toBeDefined()
+    expect([preset('unique1-ep5').name, preset('unique2-ep1').name, preset('unique3-ep5').name]).toEqual(
       ['Rising Dragon Spire V', 'Unity of Attack and Defense I', 'Spirit of the Aromata V'])
   })
 
   it('migrate: levels 0; preset cards follow their preset (v10), others stay custom without an upgrade', () => {
     const cards = [
-      { id: 's', preset: 'card-338', pct: preset('card-338').pct },
-      { id: 'e', preset: 'card-346', pct: 9.99 },
-      { id: 'g', preset: 'card-337', pct: preset('card-337').pct },
+      { id: 's', preset: 'start1', pct: preset('start1').pct },
+      { id: 'e', preset: 'unique1', pct: 9.99 },
+      { id: 'g', preset: 'ego-skill', pct: preset('ego-skill').pct },
       { id: 'c', pct: 1 },
     ]
     const old = { version: 7, characters: { 'Mei Lin': { builds: [{ id: 'a' }], cards, rotation: [] } } }
     const b = migrate(old).characters['Mei Lin'].builds[0]
     expect(b).toMatchObject({ basicLevel: 0, signatureLevel: 0 })
-    expect(b.deck).toEqual([{ id: 's', preset: 'card-338' }, { id: 'e', preset: 'card-346' }, { id: 'c', custom: expect.objectContaining({ pct: 1 }) }])
+    expect(b.deck).toEqual([{ id: 's', preset: 'start1' }, { id: 'e', preset: 'unique1' }, { id: 'c', custom: expect.objectContaining({ pct: 1 }) }])
     expect(b.deck[2].custom!.upgrade).toBeUndefined()
   })
 
@@ -224,25 +224,25 @@ describe('migrate', () => {
   it('migrate v9: the shared library goes into every build; Ego skill and created cards come with the deck', () => {
     const old = { version: 9, characters: { Rossweisse: {
       builds: [{ id: 'a', rotation: [{ cardId: 'e' }, { cardId: 'f' }, { cardId: 's' }], team: [] }, { id: 'b', rotation: [],
-        team: [{ character: 'Rossweisse', cards: ['card-1380', 'card-1384', 'card-1409'] }] }],
-      cards: [{ id: 'e', preset: 'card-1380' }, { id: 'f', preset: 'card-1384', pct: 9 }, { id: 's', preset: 'card-1409' }, { id: 'c', name: 'Mine', pct: 2 }],
+        team: [{ character: 'Rossweisse', cards: ['ego-skill', 'start4-ep1', 'start4-ep1-plus1'] }] }],
+      cards: [{ id: 'e', preset: 'ego-skill' }, { id: 'f', preset: 'start4-ep1', pct: 9 }, { id: 's', preset: 'start4-ep1-plus1' }, { id: 'c', name: 'Mine', pct: 2 }],
     } } }
     const [a, b] = migrate(old).characters.Rossweisse.builds
-    expect(a.deck).toEqual([{ id: 'f', preset: 'card-1384' }, { id: 'c', custom: expect.objectContaining({ name: 'Mine' }) }])
+    expect(a.deck).toEqual([{ id: 'f', preset: 'start4-ep1' }, { id: 'c', custom: expect.objectContaining({ name: 'Mine' }) }])
     expect(b.deck).toEqual(a.deck)
-    expect(a.rotation).toEqual([{ cardId: AUTO + 'card-1380' }, { cardId: 'f' }, { cardId: AUTO + 'card-1409' }])
-    expect(b.team[0].cards).toEqual(['card-1384'])
+    expect(a.rotation).toEqual([{ cardId: AUTO + 'ego-skill' }, { cardId: 'f' }, { cardId: AUTO + 'start4-ep1-plus1' }])
+    expect(b.team[0].cards).toEqual(['start4-ep1'])
     expect(migrate(old).characters.Rossweisse).not.toHaveProperty('cards')
   })
 
   it('a v10 save with builds missing a deck gets them (stamped v10 by a half-written step)', () => {
     const old = { version: 10, characters: {
       Rossweisse: { builds: [{ id: 'a', rotation: [{ cardId: 'f' }], team: [] }, { id: 'b', deck: [], rotation: [], team: [] }],
-        cards: [{ id: 'f', preset: 'card-1384' }] },
-      'Mei Lin': { builds: [{ id: 'm', deck: [{ id: 'x', preset: 'card-341' }], rotation: [], team: [] }] },
+        cards: [{ id: 'f', preset: 'start4-ep1' }] },
+      'Mei Lin': { builds: [{ id: 'm', deck: [{ id: 'x', preset: 'start4-ep1' }], rotation: [], team: [] }] },
     } }
     const chars = migrate(old).characters
-    expect(chars.Rossweisse.builds.map((b) => b.deck)).toEqual([[{ id: 'f', preset: 'card-1384' }], []])
-    expect(chars['Mei Lin'].builds[0].deck).toEqual([{ id: 'x', preset: 'card-341' }])
+    expect(chars.Rossweisse.builds.map((b) => b.deck)).toEqual([[{ id: 'f', preset: 'start4-ep1' }], []])
+    expect(chars['Mei Lin'].builds[0].deck).toEqual([{ id: 'x', preset: 'start4-ep1' }])
   })
 })

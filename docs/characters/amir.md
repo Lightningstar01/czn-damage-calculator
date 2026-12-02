@@ -3,8 +3,8 @@
 What the owner confirmed about this character's cards. The general rules are in [FORMULA.md](../FORMULA.md).
 
 - **Amir** (owner's screenshots, 2026-11-01; game version 841, taken from the same day's Rin review, not shown in these screenshots; level 20, E6, Basic 0 + 6,
-  Common 0 + 6, Signature 0 + 6, nodes 3-1, 5-1 and 7 locked; Attack 207, Defense 94): every in-game % is Prydwen x 1.12.
-  - **Prydwen corrections**: "Metalize" is Metallization; Full Metal Hurricane V has 3 hits (Prydwen's number: 1); Metal Pierce IV's Cost cut is
+  Common 0 + 6, Signature 0 + 6, nodes 3-1, 5-1 and 7 locked; Attack 207, Defense 94): every in-game % is the base x 1.12.
+  - **Corrections from the game**: "Metalize" is Metallization; Full Metal Hurricane V has 3 hits; Metal Pierce IV's Cost cut is
     "On Recover ... for 1 turn until activated"; "Defense above 250 / 300" is "250 / 300 or higher".
   - **Metallization** (User, 2026-11-01): one play per strike, always in the deck (it comes with the Ego skill). 80% Defense-Based, normal Order damage:
     Attack Card buffs don't reach it and the Extra Damage stat doesn't boost it. Card upgrades don't raise it (it still shows 80% at level 6). The owner counts the strikes,

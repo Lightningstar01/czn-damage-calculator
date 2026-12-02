@@ -1,4 +1,4 @@
-// Renoa: our additions to the Prydwen import (src/data/prydwen/renoa.json). Card keys are the import's ids.
+// Renoa: our additions to the card import (src/data/kits/renoa.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Potentials 3-1 and 7 add to the base % before the upgrade, measured on the cards (Card +): Dirge Bullet 238% = (160% + 40% + 5%) x 1.16,
 // its Extra Attack 168% = (120% + 20% + 5%) x 1.16, Finale 238% = (200% + 5%) x 1.16 and 191% = (160% + 5%) x 1.16.
@@ -17,7 +17,7 @@ const extraAttack = effectHits({ element: 'Void', kind: 'Extra Attack', upgrade:
 /** The Mark keyword (helpers.ts): Renoa's own Extra Attack. */
 const mark = markKeyword('Void', 'Mark (Renoa)')
 
-/** "Discard ... +X% Damage Amount": per Dirge Bullet (or Finale) discarded on this play. Finales exist from E2 (card-666). */
+/** "Discard ... +X% Damage Amount": per Dirge Bullet (or Finale) discarded on this play. Finales exist from E2 (card1). */
 const perDiscard = (value: string, card: string, extra: { egoLevel?: number; idSuffix?: string } = {}) => {
   const { idSuffix = '', ...rest } = extra
   return [
@@ -30,7 +30,7 @@ const perDiscard = (value: string, card: string, extra: { egoLevel?: number; idS
 const inHand = (value: string, card: string) =>
   [cardBuff('in-hand', 'base Damage Amount for each Dirge Bullet in hand', value, card, { type: 'Base %', counter: 'Dirge Bullets in hand' })]
 
-const creates = ['card-29']
+const creates = ['created1']
 
 export default {
   verified: { date: '2026-10-30', gameVersion: '841' },
@@ -55,10 +55,6 @@ export default {
     6: { text: 'Each time the Dirge Bullet card is Drawn, inflict 50% Extra Attack to a random enemy.' },
   },
   effects: [
-    // 3-1 Signature Card Proficiency (in game): "+40% Damage Amount to Dirge Bullet, +20% Damage Amount to Extra Attacks". The +20% shows on
-    // Dirge Bullet's Extra Attack only: Instant Judgment IV's is 290% = 250% x 1.16, Finale's 191% = (160% + 5%) x 1.16
-    { kind: 'Buff', id: 'p3-1-bullet', node: '3-1', name: 'Signature Card Proficiency', category: 'Potential', type: 'Card +', value: '+40%',
-      appliesTo: 'Dirge Bullet', hitScope: 'All hits', condition: 'Always' },
     { kind: 'Buff', id: 'p3-1-extra', node: '3-1', name: 'Signature Card Proficiency: Extra Attack', category: 'Potential', type: 'Card +', value: '+20%',
       appliesTo: 'Dirge Bullet (Discard)', hitScope: 'All hits', condition: 'Always' },
     // 5-1 Basic Card Proficiency (in game): "+5% Damage Amount to Renoa's Annihilation Shot. If Renoa's Critical Chance is 20% or
@@ -71,9 +67,6 @@ export default {
     { kind: 'Buff', id: 'p7-bullet', node: '7', name: 'Unique Stat Upgrade', category: 'Potential', type: 'Card +', value: '+5%',
       appliesTo: 'Dirge Bullet/Dirge Bullet: Finale/Dirge Bullet (Discard)/Dirge Bullet: Finale (Discard)', hitScope: 'All hits',
       condition: 'Always', thresholdStat: 'Critical Chance', thresholdBonus: { above: 0.6, value: '+10%', orEqual: true } },
-    // E3 Vivid Memory (in game): "+200% Damage Amount to Black Thorn"
-    { kind: 'Buff', id: 'e3-black-thorn', name: 'E3 Vivid Memory', category: 'Ego Manifestation', type: 'Base %', value: '+200%', appliesTo: 'Black Thorn',
-      hitScope: 'All hits', condition: 'Always', egoLevel: 3 },
     // E4 Inner Memory (in game): "Each time the Dirge Bullet card is Discarded, gain 1 Rose's Resolve. Rose's Resolve: +10% to Renoa's
     // Damage Amount, and on Shuffle, remove Rose's Resolve (max 4 stacks)"
     { kind: 'Buff', id: 'e4-rose', name: "Rose's Resolve", category: 'Ego Manifestation', value: '+10%', appliesTo: 'ALL',
@@ -88,77 +81,72 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-10-30), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: E3 adds +200%
-    'card-1': { text: 'Move all Dirge Bullet from Draw Pile and Graveyard to hand\n{E3:500%|{300%}} Damage' },
-    'card-2': { text: '{100%} Damage' },
-    'card-3': { text: '{100%} Shield' },
 
     // Echo of Sorrow, I–V
-    'card-4': { creates, text: '{140%} Damage\nCreate 1 Dirge Bullet Card(s)' },
-    'card-5': { creates, text: '{140%} Damage\nCreate 2 Dirge Bullet Card(s)' },
-    'card-6': { creates, text: '{140%} Damage\nCreate 1 Dirge Bullet, and create 2 in Discard Pile' },
-    'card-7': { creates, text: '{140%} Damage\nCreate 1 Dirge Bullet, then Discard 2 Dirge Bullet from Draw Pile' },
-    'card-8': { creates, text: 'Create 3 Dirge Bullet Card(s)' },
-    'card-9': { creates, text: '[Initiation]\nCreate 1 Dirge Bullet Card(s)\nAt the start of the turn, create 1 Dirge Bullet Card(s)' },
+    'start4': { creates },
+    'start4-ep1': { creates },
+    'start4-ep2': { creates },
+    'start4-ep3': { creates },
+    'start4-ep4': { creates },
+    'start4-ep5': { creates },
 
     // Instant Judgment, I–V
-    'card-10': {
-      text: '{220%} Damage\nIf Dirge Bullet is in hand, discard 1 and +100% Damage Amount',
+    'unique1': {
+      
       effects: perDiscard('+100%', 'Instant Judgment'),
     },
-    'card-11': {
-      text: '{330%} Damage\nIf Dirge Bullet is in hand, discard 1 card and +150% Damage Amount',
+    'unique1-ep1': {
+      
       effects: perDiscard('+150%', 'Instant Judgment I'),
     },
-    'card-12': {
-      text: '{270%} Damage\nIf Dirge Bullet is in Draw Pile, Discard 1, then +120% Damage Amount',
+    'unique1-ep2': {
+      
       effects: perDiscard('+120%', 'Instant Judgment II'),
     },
-    'card-13': { text: '{270%} Damage\nIf Dirge Bullet is in Graveyard, Exhaust 1 and add 1 Hit(s)', notes: 'Add 1 hit on the play when it Exhausts a Dirge Bullet' },
-    'card-14': { creates: ['ij4-discard'], text: '{180%} Damage\nWhen moved to Discard Pile, {250%@ij4-discard} Extra Attack to a random enemy' },
+    'unique1-ep3': { notes: 'Add 1 hit on the play when it Exhausts a Dirge Bullet' },
+    'unique1-ep4': { creates: ['ij4-discard'] },
     // 200% in game at Unique 8: the upgrade doesn't raise this one
-    'card-15': { creates: ['ij5-end'], text: 'At the end of the turn, 200% Extra Attack to the enemy with lowest HP' },
+    'unique1-ep5': { creates: ['ij5-end'] },
 
-    // Ballad of Pitch Black, I–V (Prydwen: "+20% Damage Amount"; in game "base")
-    'card-16': { text: '{60%} Damage × 3\n+20% base Damage Amount for each Dirge Bullet in hand', effects: inHand('+20%', 'Ballad of Pitch Black') },
-    'card-17': { text: '{90%} Damage × 3\n+30% base Damage Amount for each Dirge Bullet in hand', effects: inHand('+30%', 'Ballad of Pitch Black I') },
-    'card-18': { text: 'Move up to 3 Dirge Bullet from Draw Pile and Graveyard to hand' },
-    'card-19': {
-      text: '{60%} Damage × 3\n1 Mark to the target for each Dirge Bullet in hand',
+    // Ballad of Pitch Black, I–V (in game "+20% base Damage Amount")
+    'unique2': { effects: inHand('+20%', 'Ballad of Pitch Black') },
+    'unique2-ep1': { effects: inHand('+30%', 'Ballad of Pitch Black I') },
+    'unique2-ep3': {
+      
       triggers: [mark.trigger],
     },
-    'card-20': {
-      text: "{60%} Damage × 3\nIncrease Damage Amount of Dirge Bullet's Extra Attack by 100% for 1 turn",
+    'unique2-ep4': {
+      
       effects: [cardBuff('bullet-extra', "Damage Amount of Dirge Bullet's Extra Attack for 1 turn", '100%',
         'Dirge Bullet (Discard)/Dirge Bullet: Finale (Discard)', { counter: 'Ballad of Pitch Black IV', maxStacks: 1 })],
     },
-    'card-21': {
-      text: '{60%} Damage × 3\nExhaust all Dirge Bullet in the Graveyard, increase Damage Amount by 50% for each',
+    'unique2-ep5': {
+      
       effects: [cardBuff('exhausted', 'Increase Damage Amount for each Dirge Bullet exhausted', '50%', 'Ballad of Pitch Black V',
         { counter: 'Dirge Bullets exhausted' })],
     },
 
-    // Flower of Devoured Fate, I–V (III, Prydwen: "For each Discarded Card with Cost 1, +40% ... of next card")
-    'card-22': { creates, text: 'Discard up to 2 Card(s) from hand\nCreate Dirge Bullet for each' },
-    'card-23': { creates, text: 'Discard up to 3 Card(s) from hand\nCreate Dirge Bullet for each' },
-    'card-24': { creates, text: '[Exhaust]\nDiscard all other Combatant cards from hand\nCreate 2 Dirge Bullet for each' },
-    'card-25': {
-      text: 'Discard up to 2 card(s) in hand\nFor each Cost of the cards Discarded, +40% Damage Amount to the next card activated',
+    // Flower of Devoured Fate, I–V
+    'unique3': { creates },
+    'unique3-ep1': { creates },
+    'unique3-ep2': { creates },
+    'unique3-ep3': {
+      
       // Card types, not ALL: the Extra Attacks on that play (Mark, discarded Dirge Bullets) aren't the card activated
       effects: [cardBuff('next-card', 'Damage Amount to the next card activated for each Cost discarded', '+40%', 'Attack/Skill/Upgrade',
         { counter: 'Flower of Devoured Fate III (Cost discarded)' })],
     },
-    'card-26': { text: 'Draw 2\nIf Dirge Bullet is in hand, Draw 1 additional card(s)' },
-    'card-27': { text: 'Grant Retrieve to all Dirge Bullet in hand' },
 
     // E1 Sleeping Memory (in game): "+20% Damage Amount to the Last-Ditch Assault card's Damage Amount added for each Dirge Bullet Discarded effect"
-    'card-28': {
+    'unique4': {
       text: '[Retain]\n{300%} Damage (+0%)\nDiscard all Dirge Bullet, +{E1:70|50}% Damage Amount for each',
       effects: [...perDiscard('+50%', 'Last-Ditch Assault'), ...perDiscard('+20%', 'Last-Ditch Assault', { egoLevel: 1, idSuffix: '-e1' })],
     },
 
-    'card-29': { text: '[Bullet / Exhaust]\n{160%} Damage\nWhen moved to Discard Pile, {120%@dirge-discard} Extra Attack to a random enemy' },
+    // 3-1's +40% is the card's nodeCard (200%); its discard Extra Attack keeps our token, raised by the 3-1 Extra Attack buff
+    'created1': { text: '[Bullet / Exhaust]\n{P3-1:{200%}|{160%}} Damage\nWhen moved to Discard Pile, {120%@dirge-discard} Extra Attack to a random enemy' },
     // E2 Awakening Memory: for every 4 Dirge Bullet created
-    'card-666': {
+    'card1': {
       egoLevel: 2,
       text: '[Bullet / Exhaust]\n{200%} Damage\nWhen moved to Discard Pile, {160%@finale-discard} Extra Attack × 2 to random enemies',
     },

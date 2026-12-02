@@ -1,4 +1,4 @@
-// Amir: our additions to the Prydwen import (src/data/prydwen/amir.json). Card keys are the import's ids.
+// Amir: our additions to the card import (src/data/kits/amir.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Metallization (in game): "When Shield is gained through an ability, 80% Defense-Based Damage to a random enemy, 80% Shield, and decrease
 // Metallization by 1": a play of its own, one per strike, normal Order damage that isn't a card, unraised by card upgrades (owner, 2026-11-01).
@@ -57,88 +57,65 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-01), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: it comes with every deck, and so does the Metallization it gives. Its Shield % isn't raised by card upgrades
-    'card-456': {
-      creates: [METALLIZATION],
-      text: '{E4:150|120}% Shield for each Metallization\nRemove Metallization\nAt the start of the next turn, {E4:5|3} Metallization',
+    'ego-skill': {
+      creates: [METALLIZATION], 
     },
-    'card-457': { text: '{100%} Defense-Based Damage' },
-    'card-458': { text: '{100%} Shield\n{P3-1:1 Metallization}' },
 
     // Hovering Metal, I–V
-    'card-459': { text: '3 Damage Reduction\n2 Metallization' },
-    'card-460': { text: '3 Damage Reduction\n4 Metallization' },
-    'card-461': { text: '2 Damage Reduction\n2 Metallization\n2 Counterattack' },
-    'card-462': { text: '[Celestial]\n3 Damage Reduction\n3 Metallization' },
-    'card-463': { text: '[Exhaust]\n3 Damage Reduction\n5 Metallization' },
-    'card-464': { text: '2 Metallization\nAt the start of the turn, 1 Metallization' },
 
     // Metal Pierce, I–V
-    'card-465': { text: '{90%} Defense-Based Damage × 2\nIf in Metallization state, decrease Metallization by 1 and inflict 2 Vulnerable' },
-    'card-466': {
-      counterHits: { counter: IN_METALLIZATION, hits: 1 },
-      text: '{110%} Defense-Based Damage × 2\nIf in a Metallization state, decrease Metallization by 1, add 1 Hit, inflict 2 Vulnerable',
+    'unique1-ep1': {
+      counterHits: { counter: IN_METALLIZATION, hits: 1 }, 
     },
-    'card-467': {
-      text: '{200%} Defense-Based Damage\nDecrease Metallization by up to 2\n+150% Damage Amount for each',
+    'unique1-ep2': {
+      
       notes: 'Set the Metallization decreased on each play',
       effects: [cardBuff('per-metallization', 'Damage Amount for each Metallization decreased', '+150%', 'Metal Pierce II',
         { counter: 'Metallization decreased', maxStacks: 2 })],
     },
-    'card-468': { text: '{90%} Defense-Based Damage × 2\n1 Vulnerable\n2 Metallization' },
-    'card-469': { text: '{110%} Defense-Based Damage × 2\n1 Vulnerable\nOn Recover, decrease Cost by 1 for 1 turn until activated' },
-    'card-470': { text: '{110%} Defense-Based Damage × 2\nIf in a Metallization state, decrease Metallization by 1, and inflict 2 Vulnerable, 2 Weaken' },
 
     // Metal Extraction, I–V
-    'card-471': { text: '2 Metallization\nFor 1 turn, 2 Resolve' },
-    'card-472': { text: '2 Metallization\nIncrease Shield Gain Amount of Skill Cards by 30% for 1 turn' },
-    'card-473': { text: '3 Metallization\nFor 1 turn, 3 Resolve' },
-    'card-474': { text: '2 Metallization\nFor 1 turn, when a Skill Card is activated, 1 Metallization (max 2 times)' },
-    'card-475': { text: '[Celestial]\n2 Metallization\nFor 1 turn, 3 Resolve' },
-    'card-476': {
-      text: '3 Metallization\nFor 1 turn, +30% Metallization Damage Amount',
+    'unique2-ep5': {
+      
       notes: 'Switch it on on the Metallization plays of that turn',
       effects: strikeBuff('Metallization Damage Amount for 1 turn', '+30%', 'Metal Extraction V'),
     },
 
     // Full Metal Hurricane, I–V
-    'card-477': {
+    'unique3': {
       text: `{200%} Defense-Based Damage to all enemies\n${allEnemiesText('+20%')}`,
       notes: 'Switch it on on the Metallization plays of that turn',
       effects: strikeBuff('Metallization Damage Amount for 1 turn', '+20%', 'Full Metal Hurricane'),
     },
-    'card-478': {
+    'unique3-ep1': {
       text: `{200%} Defense-Based Damage to all enemies\n${allEnemiesText('+60%')}`,
       notes: 'Switch it on on the Metallization plays of that turn',
       effects: strikeBuff('Metallization Damage Amount for 1 turn', '+60%', 'Full Metal Hurricane I'),
     },
     // The added hit is one more hit of the strike, with the strike's buffs (Owen's Wind Charge III)
-    'card-479': {
-      text: '{200%} Defense-Based Damage to all enemies\nFor 1 turn, add 1 Hit and +50% Damage Amount to Metallization',
+    'unique3-ep2': {
+      
       notes: 'Switch it on on the Metallization plays of that turn',
       effects: strikeBuff('Damage Amount to Metallization for 1 turn', '+50%', 'Full Metal Hurricane II'),
-      triggers: [{ card: 'card-479', on: 'Metallization', repeat: true, counter: 'Full Metal Hurricane II', maxStacks: 1 }],
+      triggers: [{ card: 'unique3-ep2', on: 'Metallization', repeat: true, counter: 'Full Metal Hurricane II', maxStacks: 1 }],
     },
-    'card-480': {
+    'unique3-ep3': {
       creates: [HURRICANE_III_END],
       text: '{200%} Defense-Based Damage to all enemies\nAt the end of the turn, decrease Metallization by up to 2\n120% Defense-Based Damage to all enemies for each',
       notes: 'The end-of-turn damage is its own play',
     },
-    'card-481': {
+    'unique3-ep4': {
       text: `{80%} Defense-Based Damage × 4 to all enemies\n${allEnemiesText('+20%')}`,
       notes: 'Switch it on on the Metallization plays of that turn',
       effects: strikeBuff('Metallization Damage Amount for 1 turn', '+20%', 'Full Metal Hurricane IV'),
     },
-    // Prydwen's hits: 1; in game 3, plus the ones it adds
-    'card-482': {
-      hits: 3,
-      text: '{100%} Defense-Based Damage × 3 to all enemies\nDecrease Metallization by up to 2\nAdd 1 Hit for each',
+    // 3 hits in game, plus the ones it adds
+    'unique3-ep5': {
+      hits: 3, 
       notes: 'Set the Hits on each play: 3 + Metallization decreased (up to 2)',
     },
 
     // Mythic. E1 Sleeping Memory: no Finale, 40%, up to 3
-    'card-483': {
-      text: '[{E1:Exhaust|Exhaust / Finale}]\nDecrease Damage Taken by {E1:40|20}% for 1 turn\nDecrease up to {E1:3|4} Metallization\nAdditionally decrease Damage Taken by 20% for each',
-    },
   },
   extraCards: [
     effectHit(METALLIZATION, 'Metallization', 0.8,

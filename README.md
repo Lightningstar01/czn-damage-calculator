@@ -17,8 +17,8 @@ The site is a set of files that runs entirely in the browser: there is no server
 
 What happens inside, in four steps:
 
-1. **Game data is imported.** Two scripts read characters, cards and equipment from Prydwen and card art from cznmetadecks, and
-   write them into the repo. These generated files are never edited by hand: a re-import would overwrite the changes.
+1. **Game data is imported.** Two scripts write characters, cards and equipment into the repo: one reads the owner's card data
+   file, the other reads equipment from Prydwen. These generated files are never edited by hand: a re-import would overwrite the changes.
 2. **Corrections go on top.** For each character checked against the game there's a hand-written file with the in-game card
    wording, buffs and fixes. Partners, memory fragment sets and equipment effects are written by hand the same way.
 3. **The engine does the math.** It combines a build with those presets and works out each hit of each card in the attack list.
@@ -30,7 +30,7 @@ What happens inside, in four steps:
 | Folder | What's in it | Edited by |
 |---|---|---|
 | `src/engine/` | The math: the damage formula (`calc.ts`), which buffs apply to which card (`buffs.ts`), the shape of all the data (`types.ts`) | Hand |
-| `src/data/prydwen/`, `src/data/prydwen-equipment.json` | Characters, cards and equipment as imported | The import scripts only |
+| `src/data/kits/`, `src/data/prydwen-equipment.json` | Characters, cards and equipment as imported | The import scripts only |
 | `src/data/characters/` | One file per reviewed character: in-game wording, buffs, corrections | Hand, during a card review |
 | `src/data/` (the rest) | Partners, memory fragment sets, equipment effects, formula settings, and the code that merges imports with corrections | Hand |
 | `src/store/` | Saving, loading, backups, and upgrading saves made by older versions of the site | Hand |
@@ -61,5 +61,6 @@ npm run test:e2e   # the built site in a browser (first: npx playwright install 
 
 ## Credits
 
-Not affiliated with the game's developers. Card text and art come from the game, by way of
-[Prydwen](https://www.prydwen.gg/chaos-zero-nightmare) and [cznmetadecks](https://cznmetadecks.com), and belong to their owners.
+Not affiliated with the game's developers. Card text, art and equipment come from the game,
+the art by way of [cznmetadecks](https://cznmetadecks.com) and the equipment by way of
+[Prydwen](https://www.prydwen.gg/chaos-zero-nightmare), and belong to their owners.

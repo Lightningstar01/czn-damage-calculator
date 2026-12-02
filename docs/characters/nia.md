@@ -5,9 +5,9 @@ What the owner confirmed about this character's cards. The general rules are in 
 - **Nia** (owner's screenshots, 2026-10-28; Ego 6, Potential screen Basic, Common and Unique 7/16 (E3 + E5 +6 included), Health
   1/5, Attack 1/5; 3-1 and 7 unlocked, 5-1 locked): Basic and Unique cards x1.14 (Stroke 114%, Amp Therapy Heal 114%, Soul Riff
   Heal 171%, Mute Accent III Heal 171%, Soul Riff I / IV Heal 228%). Rock and Roll shows 5 Decibel (3 + E4).
-  - Prydwen corrections: "Soul Rip" is "Soul Riff" in game; Soul Riff's base Heal is 150% (Prydwen 120%) and it has no Heal on
-    discard; Elasticity is max 5 stacks in game (Prydwen 2). "Activate" is "Proc" in game. Nia's Curiosity costs 0 in game (E1),
-    kept at Prydwen's base 1.
+  - Corrections from the game: "Soul Rip" is "Soul Riff" in game; Soul Riff's base Heal is 150% and it has no Heal on
+    discard; Elasticity is max 5 stacks in game. "Activate" is "Proc" in game. Nia's Curiosity costs 0 in game (E1),
+    kept at the base 1.
   - Extra Attack %s on cards (Mute Accent 150/250/200/150/100%, G Chord III 120%, Soul Riff III 100%) and triggered heals (Soul
     Riff II, Adagio III: 100%) aren't raised by the Unique upgrade in game (`upgrade: null` on the damage cards).
   - Extra Attacks "by the Combatant who owns that card" count as Nia's own Extra Attack plays, added when the card is Nia's

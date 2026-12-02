@@ -708,7 +708,7 @@ describe("weapons read with the owner, batch 1: The Blue Pot and Twin Star's Sha
   it("the check catches a piece trigger that is not one more hit of the wearer's card", () => {
     const [p] = IMPORTED_EQUIPMENT
     expect(checkEquipment([p], { [p.id]: { triggers: [{ card: p.id, on: 'Attack', own: true, repeat: true, chance: 0.05 }] } })).toEqual([])
-    expect(checkEquipment([p], { [p.id]: { triggers: [{ card: 'card-1', on: 'Attack', own: true, repeat: true }] } })).toHaveLength(1)
+    expect(checkEquipment([p], { [p.id]: { triggers: [{ card: 'ego-skill', on: 'Attack', own: true, repeat: true }] } })).toHaveLength(1)
     expect(checkEquipment([p], { [p.id]: { triggers: [{ card: p.id, on: 'Attack', repeat: true, own: true, chance: 5 }] } })).toHaveLength(1)
   })
 })

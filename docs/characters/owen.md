@@ -4,9 +4,9 @@ What the owner confirmed about this character's cards. The general rules are in 
 
 - **Owen** (owner's screenshots, 2026-11-01; Ego 4, Basic and Unique cards x1.06 (level 0, E3 +3: badges 3/13); 3-1, 5-1 and 7 locked,
   so they're off on Setup > Potentials until unlocked): Downward Cut 106%, Wind Slash 297%, Break Armor 148%, Wind Riding 159%.
-  - Prydwen corrections:
+  - Corrections from the game:
     - Wind Charge II reaches "the next Attack Card activated" (any ally's), not "of this unit". V stays Owen's own.
-    - Wind Riding V is "If Wind Charge is activated this turn, gain additional 220% Shield" (Prydwen: activate this card 1 more time).
+    - Wind Riding V is "If Wind Charge is activated this turn, gain additional 220% Shield".
     - Wind Slash III says "max 1 time". Wind Riding II and Wind Slash IV are shown unraised at 120% and 280%.
   - Wind Charge II / V "Decrease Damage Amount": only the next Attack Card, the one that gets the added hits, not the whole turn (User, 2026-11-01).
     Switched on per play; the added hits are that play's hit count. **Unconfirmed:** whether two of them before the same card stack

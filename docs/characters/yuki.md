@@ -5,7 +5,7 @@ What the owner confirmed about this character's cards. The general rules are in 
 - **Yuki** (owner's screenshots, 2026-10-30; E0, Basic 1/10, Unique 6/10, Common 1/10, Attack 830; 3-1 and 7 unlocked, 5-1 and 5-2
   locked): Basic cards x1.02 (Longsword Slash 102%), Unique cards x1.12 (Trickery Strike 202%). Freezing Blade's and Trickery Strike III's
   hits aren't raised.
-  - Prydwen corrections: Ego skill 450%, +100% base per card moved (300%, +50%); Flash Slash has a single-target line (none), IV 400%
+  - Corrections from the game: Ego skill 450%, +100% base per card moved (300%, +50%); Flash Slash has a single-target line (none), IV 400%
     and +150% per card Drawn (350%, +100%); Iceberg Cleave has no "decrease by 20%"; Potential 7 every 20 Attack (every 80); E1 adds
     Iceberg Cleave's single-target 50% (removes the 20%); E2 lasts 3 turns (2 turns; text only); E3 also +150% and +150% per card (+80% only); E4 max 3 stacks, no duration
     (max 2, 1 turn); E6 also Swiftblade Flurry.

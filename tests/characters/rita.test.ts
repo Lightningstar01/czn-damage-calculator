@@ -39,61 +39,61 @@ describe('Rita', () => {
   }
 
   it("card text matches the owner's in-game screenshots", () => {
-    expect(text('card-990')).toBe('6 Chronal Ascension\nIncrease Damage Amount of the next Attack Card of this unit activated by 10% for each Cost of cards activated this battle (max 200%)')
-    expect(text('card-990', (a) => { a.egoLevel = 3 })).toContain('by 20% for each Cost of cards activated this battle (max 300%)')
-    expect(text('card-991')).toBe('492% Damage')
-    expect(text('card-992')).toBe('Heal 120%')
-    expect(text('card-995')).toContain('At the end of the turn, 100% Damage to a random enemy for each Chronal Ascension')
-    expect(text('card-999')).toBe('348% Damage\nIncrease Damage Amount by 20% for each Cost of cards in hand\n(max 200%)')
-    expect(text('card-1000')).toContain('522% Damage')
-    expect(text('card-1001')).toBe('348% Damage\nIncrease Damage Amount by 30% for each 1-Cost or lower card in hand')
-    expect(text('card-1003')).toBe('[Retain]\n464% Damage\n2 Vulnerable\nWhen Chronal Ascension is gained, proc this card if in hand')
-    expect(text('card-1004')).toBe('290% Damage\nChange Cost of all Fate Imprint in hand to 4')
-    expect(text('card-1010')).toBe('[Unique]\nWhen a card whose Cost is increased is used, 300% Damage to a random enemy')
-    expect(text('card-1017')).toBe('[Unique]\nDecrease all Chronicle\nChronal Ascension for each decreased. If decreased by 6, 8 Chronal Ascension')
-    expect(text('card-1017', (a) => { a.egoLevel = 0 })).toBe('[Unique]\nDecrease all Chronicle\nChronal Ascension for each decreased')
-    expect(text('card-1018')).toBe('[Retain / Exhaust]\n139% Damage for each Cost of this card\nIncrease Cost of all Fate Imprint in hand by 1\nWhen this card leaves the hand, change Cost to 2')
+    expect(text('ego-skill')).toBe('6 Chronal Ascension\nIncrease Damage Amount of the next Attack Card of this unit activated by 10% for each Cost of cards activated this battle (max 200%)')
+    expect(text('ego-skill', (a) => { a.egoLevel = 3 })).toContain('by 20% for each Cost of cards activated this battle (max 300%)')
+    expect(text('start1')).toBe('492% Damage')
+    expect(text('start3')).toBe('Heal 120%')
+    expect(text('start4-ep2')).toContain('At the end of the turn, 100% Damage to a random enemy for each Chronal Ascension')
+    expect(text('unique1')).toBe('348% Damage\nIncrease Damage Amount by 20% for each Cost of cards in hand\n(max 200%)')
+    expect(text('unique1-ep1')).toContain('522% Damage')
+    expect(text('unique1-ep2')).toBe('348% Damage\nIncrease Damage Amount by 30% for each 1-Cost or lower card in hand')
+    expect(text('unique1-ep4')).toBe('[Retain]\n464% Damage\n2 Vulnerable\nWhen Chronal Ascension is gained, proc this card if in hand')
+    expect(text('unique1-ep5')).toBe('290% Damage\nChange Cost of all Fate Imprint in hand to 4')
+    expect(text('unique2-ep5')).toBe('[Unique]\nWhen a card whose Cost is increased is used, 300% Damage to a random enemy')
+    expect(text('unique4')).toBe('[Unique]\nDecrease all Chronicle\nChronal Ascension for each decreased. If decreased by 6, 8 Chronal Ascension')
+    expect(text('unique4', (a) => { a.egoLevel = 0 })).toBe('[Unique]\nDecrease all Chronicle\nChronal Ascension for each decreased')
+    expect(text('created1')).toBe('[Retain / Exhaust]\n139% Damage for each Cost of this card\nIncrease Cost of all Fate Imprint in hand by 1\nWhen this card leaves the hand, change Cost to 2')
   })
 
   it('3-1 and 5-1 raise Time Acceleration to 492% (Attack 500+), 486% below 500 Attack', () => {
-    expect(play('card-991').nonCrit).toBeCloseTo(4.92 * UNIT)
-    expect(play('card-991', {}, (a) => { a.stats.attack = 499 }).nonCrit).toBeCloseTo(4.86 * 499 * 0.35)
-    expect(play('card-991', {}, (a) => { a.potentialNodes = { '3-1': false, '5-1': false } }).nonCrit).toBeCloseTo(4.2 * UNIT)
+    expect(play('start1').nonCrit).toBeCloseTo(4.92 * UNIT)
+    expect(play('start1', {}, (a) => { a.stats.attack = 499 }).nonCrit).toBeCloseTo(4.86 * 499 * 0.35)
+    expect(play('start1', {}, (a) => { a.potentialNodes = { '3-1': false, '5-1': false } }).nonCrit).toBeCloseTo(4.2 * UNIT)
   })
 
   it('Time Axis Collapse: 20% for each Cost in hand, max 200%', () => {
-    expect(play('card-999', { stacks: { 'Cost of cards in hand': 5 } }).nonCrit).toBeCloseTo(3 * SIG * UNIT * 2)
-    expect(play('card-999', { stacks: { 'Cost of cards in hand': 14 } }).nonCrit).toBeCloseTo(3 * SIG * UNIT * 3)
+    expect(play('unique1', { stacks: { 'Cost of cards in hand': 5 } }).nonCrit).toBeCloseTo(3 * SIG * UNIT * 2)
+    expect(play('unique1', { stacks: { 'Cost of cards in hand': 14 } }).nonCrit).toBeCloseTo(3 * SIG * UNIT * 3)
   })
 
   it('Hour of Glory: 10% per Cost activated (max 200%); from E3 20% (max 300%)', () => {
     const glory = { stacks: { 'Hour of Glory (Cost activated this battle)': 30 } }
-    expect(play('card-991', glory).nonCrit).toBeCloseTo(4.92 * UNIT * 3)
-    expect(play('card-991', glory, (a) => { a.egoLevel = 3 }).nonCrit).toBeCloseTo(4.92 * UNIT * 4)
+    expect(play('start1', glory).nonCrit).toBeCloseTo(4.92 * UNIT * 3)
+    expect(play('start1', glory, (a) => { a.egoLevel = 3 }).nonCrit).toBeCloseTo(4.92 * UNIT * 4)
   })
 
   it('Fate Imprint joins with Chrono Circle and is 120% x its Cost; Fate Distortion (E2) adds 30% + 10% per Cost', () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 'cc', preset: 'card-1011' })
+    a.deck.push({ id: 'cc', preset: 'unique3' })
     expect(buildDeck(rita, a).map((i) => i.card.name)).toEqual(['Hour of Glory', 'Chrono Circle', 'Fate Imprint'])
-    const circle = (a: Build) => a.deck.push({ id: 'cc', preset: 'card-1011' })
-    expect(play(AUTO + 'card-1018', { cost: 3 }, circle).nonCrit).toBeCloseTo(1.2 * SIG * 3 * UNIT)
+    const circle = (a: Build) => a.deck.push({ id: 'cc', preset: 'unique3' })
+    expect(play(AUTO + 'created1', { cost: 3 }, circle).nonCrit).toBeCloseTo(1.2 * SIG * 3 * UNIT)
     const e2 = (a: Build) => { circle(a); a.egoLevel = 2 }
-    const p = play(AUTO + 'card-1018', { cost: 3, stacks: { 'Fate Distortion': 1 } }, e2)
+    const p = play(AUTO + 'created1', { cost: 3, stacks: { 'Fate Distortion': 1 } }, e2)
     expect(p.nonCrit).toBeCloseTo(1.2 * SIG * 3 * UNIT * 1.6)
     // Time Acceleration costs 3 too
-    expect(play('card-991', { stacks: { 'Fate Distortion': 1 } }, (a) => { a.egoLevel = 2 }).nonCrit).toBeCloseTo(4.92 * UNIT * 1.6)
+    expect(play('start1', { stacks: { 'Fate Distortion': 1 } }, (a) => { a.egoLevel = 2 }).nonCrit).toBeCloseTo(4.92 * UNIT * 1.6)
   })
 
   it('Chrono Archon II: one unraised 100% hit per Chronal Ascension; Future Decreed V: an unraised 300%', () => {
-    const p = play('card-995', { stacks: { 'Chronal Ascension': 6 } })
+    const p = play('start4-ep2', { stacks: { 'Chronal Ascension': 6 } })
     expect(p.hits).toHaveLength(6)
     expect(p.nonCrit).toBeCloseTo(6 * UNIT)
-    expect(play('card-1010').nonCrit).toBeCloseTo(3 * UNIT)
+    expect(play('unique2-ep5').nonCrit).toBeCloseTo(3 * UNIT)
   })
 
   it('E4 Trace of Memory: 5% per stack on every card, max 6', () => {
     const e4 = (a: Build) => { a.egoLevel = 4 }
-    expect(play('card-991', { stacks: { 'Trace of Memory': 9 } }, e4).nonCrit).toBeCloseTo(4.92 * UNIT * 1.3)
+    expect(play('start1', { stacks: { 'Trace of Memory': 9 } }, e4).nonCrit).toBeCloseTo(4.92 * UNIT * 1.3)
   })
 })

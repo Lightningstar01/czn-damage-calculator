@@ -45,7 +45,7 @@ function meiStrikeHit() {
   b.basicLevel = 10
   const mei = PRESETS.characters.find((c) => c.name === 'Mei Lin')!
   Object.assign(b.deck[0].custom!, { pct: 1, upgrade: 'Basic' })
-  addCards(cs, cardFromPreset(mei.cards!.find((p) => p.id === 'card-340')!, 'Passion'))
+  addCards(cs, cardFromPreset(mei.cards!.find((p) => p.id === 'start4')!, 'Passion'))
   return computeBuild(PRESETS, 'Mei Lin', b, settings).plays[0].hits[0]
 }
 
@@ -60,7 +60,7 @@ function tressaPlay(cardId: string, attack: number, dot: number, defMult: number
   Object.assign(b, { egoLevel: 6, basicLevel: 5, signatureLevel: 0, potentialNodes: { '5-1': false, 7: false } })
   Object.assign(b.stats, { attack, critChance: 0, critDmg: 1.25, dotDmg: dot })
   b.stats.elemDmg.Void = 0.075
-  b.deck = [{ id: 'd', preset: 'card-272' }]
+  b.deck = [{ id: 'd', preset: 'unique4' }]
   b.rotation = [{ cardId, stacks: { 'Agony on target': agony }, vulnerable }]
   return computeBuild(PRESETS, 'Tressa', b, settings, {}, { enemies: [{ defMult, dr: 0 }] }).plays[0]
 }
@@ -77,8 +77,8 @@ function tressaDagger(exhausted: boolean, agony: number) {
   const buff = (value: string, appliesTo: string) => ({ ...newBuff(), value, appliesTo })
   b.buffs.push(buff('12%', 'ALL'), buff('+25%', 'ALL'), buff('10%', 'Attack'))
   if (exhausted) b.buffs.push(buff('12%', 'Attack'), buff('20%', 'Void'))
-  b.deck = [{ id: 'd', preset: 'card-272' }]
-  b.rotation = [{ cardId: `${AUTO}card-273`, stacks: { 'Agony on target': agony } }]
+  b.deck = [{ id: 'd', preset: 'unique4' }]
+  b.rotation = [{ cardId: `${AUTO}created1`, stacks: { 'Agony on target': agony } }]
   return computeBuild(PRESETS, 'Tressa', b, settings, {}, { enemies: [{ defMult: TRESSA_TEST_ENEMY, dr: 0 }] }).plays[0].hits[0]
 }
 
@@ -725,7 +725,7 @@ export const CHECKS: InGameCheck[] = [
     closes: 'docs/characters/beryl.md',
     setup: 'A battle with Beryl with Heavy Weapons Specialist, Opening Found and Guilty Pleasure IV. (4) needs E6 and some Critical Chance; (5) those nodes unlocked.',
     steps: [
-      "Create a Charged Shot with Heavy Weapons Specialist and read it: 302% and +135% at Signature level 6 means it's the normal card; 224% and +80% means Prydwen's.",
+      "Create a Charged Shot with Heavy Weapons Specialist and read it: 302% and +135% at Signature level 6 means it's the normal card; 224% and +80% means another base.",
       'Retain Opening Found, then play Guilty Pleasure IV next turn and count the hits Opening Found makes: 2 means no adding up, 3 means they add up.',
       'At E6 with no Condense, play Guilty Pleasure IV, then an Attack Card: an Extra Attack means the activation gives Condense.',
       'Retain 3 cards, then play an Attack Card and watch the numbers: one 150% number means one crit roll, three 50% numbers mean one per stack.',
@@ -954,7 +954,7 @@ export const CHECKS: InGameCheck[] = [
   },
   {
     id: 'kayron-readings',
-    question: "Kayron's readings the screenshots of the locked character can't settle: (1) Is the Futility Oath of Vanity makes (100% / 150% / 200%) raised by the Signature upgrade (the calculator)? (2) Does Echoes of True Abyss' \"+40 base Damage Amount for each created\" count 3 Futility, and 5 from E1 (the calculator: 360%, 440%)? (3) Is Echo of Futility IV's \"+150% Damage Amount for each X\" part of the card's % like his \"base\" bonuses (the calculator)? (4) Does Potential 7's +5% Critical Damage (Attack 600 or higher) show on the stats screen (the calculator adds it in battle, like Rin's 7)? (5) Does E4's Echo of Paradox last the battle (the game names no duration; Prydwen \"for 1 turn\")?",
+    question: "Kayron's readings the screenshots of the locked character can't settle: (1) Is the Futility Oath of Vanity makes (100% / 150% / 200%) raised by the Signature upgrade (the calculator)? (2) Does Echoes of True Abyss' \"+40 base Damage Amount for each created\" count 3 Futility, and 5 from E1 (the calculator: 360%, 440%)? (3) Is Echo of Futility IV's \"+150% Damage Amount for each X\" part of the card's % like his \"base\" bonuses (the calculator)? (4) Does Potential 7's +5% Critical Damage (Attack 600 or higher) show on the stats screen (the calculator adds it in battle, like Rin's 7)? (5) Does E4's Echo of Paradox last the battle (the game names no duration)?",
     closes: 'docs/characters/kayron.md',
     setup: 'Once you have Kayron: a battle with Oath of Vanity in the deck, Echoes of True Abyss and Echo of Futility IV. (1) needs a Unique level above 0; (2) needs E1 for its second half; (4) needs Attack 600 and node 7; (5) needs E4.',
     steps: [

@@ -1,17 +1,17 @@
-// Hilde: our additions to the Prydwen import (src/data/prydwen/hilde.json). Card keys are the import's ids.
+// Hilde: our additions to the card import (src/data/kits/hilde.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Owner's levels (screenshots, 2026-11-08): Basic 1, Unique 7 (x1.14), 3-1 and 7 unlocked, 5-1 locked, Ego level 0.
 // Homing Arrows are Extra Attacks raised by the Signature upgrade (137% = 120% x 1.14; Grand 570%, Fracture 57%).
 // Zero In (keyword): "At the end of the turn, 35% Extra Attack to the enemy with the highest HP for each Zero In": one hit of
-// 35% x stacks, not raised by upgrades (owner, 2026-11-08). Vortex Arrow's per-card bonus is a fixed +60% (Prydwen +50%; owner, 2026-11-08).
+// 35% x stacks, not raised by upgrades (owner, 2026-11-08). Vortex Arrow's per-card bonus is a fixed +60% (owner, 2026-11-08).
 // E2 Double Tap goes off on every Homing Arrow version (owner, 2026-11-08). Matrix Overlay's "+15% Weakness Damage Amount taken" is set
 // per play and adds to Weakness DMG on plays that hit a Weakness (owner, 2026-11-08: buff type 'Weakness DMG').
 import type { CharacterAdditions } from '../../engine/types'
 import { cardBuff, effectHits, EGO_POTENTIALS_PLUS_3 } from '../helpers'
 
-const HOMING = 'card-1258'
-const HOMING_FRACTURE = 'card-1259'
-const HOMING_GRAND = 'card-1260'
+const HOMING = 'created1'
+const HOMING_FRACTURE = 'created2'
+const HOMING_GRAND = 'created3'
 const HOMING_ARROWS = 'Homing Arrow/Homing Arrow (Fracture)/Homing Arrow (Grand)'
 const ZERO_IN = 'Zero In'
 
@@ -50,17 +50,11 @@ export default {
       appliesTo: 'ALL', hitScope: 'All hits', condition: 'Always', counter: 'Ionization', maxStacks: 12 },
     { kind: 'Buff', id: 'ionization-hilde', name: 'Ionization: additional Damage Amount taken from Hilde', category: 'Character', value: '+4%',
       appliesTo: 'ALL', hitScope: 'All hits', condition: 'Always', counter: 'Ionization', maxStacks: 12 },
-    // 3-1 Basic Card Proficiency: part of the in-game card % (Multishot 82% = (60% + 20%) x 1.02)
-    { kind: 'Buff', id: 'p3-1-multishot', node: '3-1', name: 'Basic Card Proficiency', category: 'Potential', type: 'Card +', value: '+20%',
-      appliesTo: 'Multishot', hitScope: 'All hits', condition: 'Always' },
     // 5-1 Basic Card Proficiency (locked for the owner), like Selena's 5-1
     { kind: 'Buff', id: 'p5-1-multishot', node: '5-1', name: 'Basic Card Proficiency', category: 'Potential', type: 'Card +', value: '+5%',
       appliesTo: 'Multishot', hitScope: 'All hits', condition: 'Always', thresholdStat: 'Extra Damage',
       thresholdBonus: { above: 0.06, value: '+5%', orEqual: true } },
     // 7 Unique Stat Upgrade: on the stats screen (Instinct Damage 15.0% = 7% + 8% at Extra Damage 18.7%), so nothing is added on top
-    // E1 Sleeping Memory: "+60% Damage Amount" to Vortex Arrow, part of its card % like a Potential node (Unconfirmed: hilde-e1-vortex)
-    { kind: 'Buff', id: 'e1-vortex', name: 'E1 Sleeping Memory', category: 'Ego Manifestation', type: 'Card +', value: '+60%',
-      appliesTo: 'Vortex Arrow', hitScope: 'All hits', condition: 'Always', egoLevel: 1 },
     // E2 Awakening Memory: "At the start of battle, +10% to Hilde's Critical Chance" (not on the stats screen)
     { kind: 'Stat', id: 'e2-crit', name: "E2 Awakening Memory: Hilde's Critical Chance", category: 'Ego Manifestation', stat: 'Crit Rate',
       value: '10%', egoLevel: 2 },
@@ -79,8 +73,8 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-08), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: +15% Weakness Damage Amount taken (E3 +25%) for the turn, Weakness Attack on the 3 Attack Cards drawn
-    'card-1230': {
-      text: '+{E3:25|15}% Weakness Damage Amount taken to all enemies for 1 turn(s)\nDraw 3 Attack Card(s) of this unit\nApply Weakness Attack to those cards for 1 turn',
+    'ego-skill': {
+      
       effects: [
         cardBuff('weakness-taken', 'Matrix Overlay: Weakness Damage Amount taken', '+15%', 'ALL',
           { type: 'Weakness DMG', target: 'enemy', counter: 'Matrix Overlay this turn', maxStacks: 1, egoBelow: 3 }),
@@ -90,57 +84,45 @@ export default {
           { counter: 'Matrix Overlay drew this card', maxStacks: 1 }),
       ],
     },
-    'card-1231': { text: '{60%} Damage to all enemies' },
-    'card-1232': { text: '{100%} Shield' },
 
     // Quiver Reload, I–V: each brings its Homing Arrow into the deck
-    'card-1233': { creates: [HOMING], text: '[Lead]\nCreate 3 Homing Arrow in Draw Pile' },
-    'card-1234': { creates: [HOMING], text: '[Lead]\nCreate 4 Homing Arrow in Draw Pile, then Draw 1 of those cards' },
-    'card-1235': { creates: [HOMING_FRACTURE], text: '[Lead]\nCreate 3 Homing Arrow (Fracture) in Draw Pile' },
-    'card-1236': { creates: [HOMING_GRAND], text: '[Lead]\nCreate 1 Homing Arrow (Grand) in Draw Pile' },
-    'card-1237': {
-      creates: [HOMING],
-      text: '[Unique / Lead]\nCreate 2 Homing Arrow in Draw Pile\nWhen an enemy is defeated, create 2 Homing Arrow in Draw Pile (5 time(s) per turn)',
+    'start4': { creates: [HOMING] },
+    'start4-ep1': { creates: [HOMING] },
+    'start4-ep2': { creates: [HOMING_FRACTURE] },
+    'start4-ep3': { creates: [HOMING_GRAND] },
+    'start4-ep4': {
+      creates: [HOMING], 
     },
-    'card-1238': { creates: [HOMING], text: '[Unique / Opener]\nAt the start of the turn, create 3 Homing Arrow in Draw Pile\nHoming Arrow cannot be a target of Turn Draw' },
+    'start4-ep5': { creates: [HOMING] },
 
     // Plasma Rain, I–V (Ionization is set per play)
-    'card-1239': { text: '{60%} Damage and 2 Ionization to all enemies' },
-    'card-1240': { text: '[Lead]\n{100%} Damage and 2 Ionization to all enemies\nAttunement: 2 Ionization to a random enemy' },
-    'card-1241': { text: '[Lead]\n3 Ionization to all enemies\nDraw 1' },
-    'card-1242': { text: '{100%} Damage and 3 Ionization to all enemies\nDefeat: 3 Fracture to all enemies (max 1 time)' },
-    'card-1243': { text: '[Ignition]\n{180%} Piercing Damage and 3 Ionization to all enemies' },
-    'card-1244': { text: '{120%} Damage to all enemies\nDraw 1 Attack Card(s) of this unit\nStreak: Decrease Cost by 1' },
 
     // Draw & Release, I–V
-    'card-1245': {
-      text: 'Draw 2 Attack Card(s) of this unit\n+50% Damage Amount to those cards for 1 turn until activated',
+    'unique2': {
+      
       effects: drawRelease('+50%', 'Draw & Release drew this card'),
     },
-    'card-1246': {
-      text: '[Lead]\nDraw 2 Attack Card(s) of this unit\n+80% Damage Amount to those cards for 1 turn until activated',
+    'unique2-ep1': {
+      
       effects: drawRelease('+80%', 'Draw & Release I drew this card'),
     },
-    'card-1247': { text: '[Lead]\nDraw 2\nFor the next 3 Extra Attack(s) of this unit, 1 Fracture to all enemies' },
-    'card-1248': { text: 'Move all cards in hand to Draw Pile, then Draw for each moved' },
-    'card-1249': { text: 'Draw 2 Lead card(s)\nDecrease Cost of those cards by 1 for 1 turn until activated' },
-    'card-1250': {
-      text: 'Increase Damage Amount of the next Attack Card of this unit by 30% for each card Drawn through an ability this turn (max 300%)',
+    'unique2-ep5': {
+      
       effects: [cardBuff('drawn', 'Damage Amount of the next Attack Card for each card Drawn through an ability this turn', '30%', 'Attack',
         { counter: 'Cards drawn by abilities this turn (Draw & Release V)', maxStacks: 10 })],
     },
 
     // Big Game Ranger, I–V: Zero In joins the deck (a play at the end of the turn)
-    'card-1251': { creates: ['zero-in'], text: '[Unique / Lead]\nOn Hit, 2 Zero In' },
-    'card-1252': { creates: ['zero-in'], text: '[Unique / Lead]\nOn Hit, 3 Zero In' },
-    'card-1253': { creates: ['zero-in'], text: '[Unique / Initiation]\nDraw 2\nOn Hit, 2 Zero In' },
-    'card-1254': { creates: ['zero-in'], text: '[Unique / Lead]\nOn Hit, 2 Zero In\nWhen the Attunement effect is activated, 2 Zero In' },
-    'card-1255': { creates: ['zero-in'], text: '[Unique / Lead]\nWhen a harmful effect is applied through an ability, 5 Zero In' },
-    'card-1256': { creates: ['zero-in'], text: '[Unique / Lead]\nAt the start of the turn, 30 Zero In\nUnable to use Attack Cards of this unit' },
+    'unique3': { creates: ['zero-in'] },
+    'unique3-ep1': { creates: ['zero-in'] },
+    'unique3-ep2': { creates: ['zero-in'] },
+    'unique3-ep3': { creates: ['zero-in'] },
+    'unique3-ep4': { creates: ['zero-in'] },
+    'unique3-ep5': { creates: ['zero-in'] },
 
-    // Vortex Arrow: +60% per Attack Card drawn through an ability (Prydwen +50%); E1 draws 1 more, +60%, and +90% per card
-    'card-1257': {
-      text: '[Unique]\nDraw {E1:4|3}\n{120%} Damage to all enemies\n+{E1:90|60}% Damage Amount for each Attack Card Drawn through an ability this turn (max 8 cards)',
+    // Vortex Arrow: +60% per Attack Card drawn through an ability; E1 draws 1 more, +60%, and +90% per card
+    'unique4': {
+      
       effects: [
         cardBuff('drawn', 'Damage Amount for each Attack Card Drawn through an ability this turn', '+60%', 'Vortex Arrow',
           { counter: 'Attack Cards drawn by abilities this turn', maxStacks: 8, egoBelow: 1 }),
@@ -149,7 +131,7 @@ export default {
       ],
     },
 
-    // Homing Arrows: Extra Attacks (Prydwen reads 0%), raised by the Signature upgrade. Unactivatable: each Attunement proc is a play.
+    // Homing Arrows: Extra Attacks, raised by the Signature upgrade. Unactivatable: each Attunement proc is a play.
     [HOMING]: { pct: 1.2, hits: 1, kind: 'Extra Attack', text: '[Exhaust]\n{120%} Extra Attack to the enemy with the lowest HP\nDraw 1\nAttunement: Proc this card' },
     [HOMING_FRACTURE]: { pct: 0.5, hits: 1, kind: 'Extra Attack', text: '[Exhaust]\n{50%} Extra Attack to all enemies\n1 Fracture\nDraw 1\nAttunement: Proc this card' },
     [HOMING_GRAND]: { pct: 5, hits: 1, kind: 'Extra Attack', text: '[Exhaust]\n{500%} Extra Attack to the enemy with the highest HP\nDraw 1\nAttunement: Proc this card' },

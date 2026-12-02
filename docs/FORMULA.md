@@ -214,7 +214,7 @@ How a buff's text decides where it goes:
 - **Card + (User, 2026-10-30):** measured on Chizuru's Shadow of the Moon, whose base isn't 100%: 110% = (80% + 15%) x 1.16. Multiplying
   (80% x 1.16 x 1.15 = 107%) doesn't fit. Only cards with an upgrade (entered at base %). **Unconfirmed** on Rei's 7 on Predator's Blade and
   Cassius's 5-1 on Wild Card, both locked for the owner.
-- **Thresholds:** in game every threshold is "X or higher" (Prydwen often "greater than"), so buffs count exactly at X
+- **Thresholds:** in game every threshold is "X or higher" (guides often say "greater than"), so buffs count exactly at X
   (`thresholdMin`, `thresholdBonus` with `orEqual`). `thresholdStat` picks the stats-screen stat read (Attack by default; Defense, Health,
   Critical Chance, Critical Damage, Extra Damage, Damage over Time). A threshold reads the effect owner's stats ("If Mei Lin's Attack is 500 or higher"), not the receiver's
   (User, 2026-10-31); a teammate without a linked build has no stats, so their thresholds aren't met. Battle-only Crit Chance isn't read
@@ -269,7 +269,7 @@ hits one target is **Unconfirmed** (in-game test hugo-single-target). Hits from 
 **Rounded to a whole % before buffs (User, 2026-11-01; **Unconfirmed**, in-game test `card-pct-rounding`; Settings, on by default):** the owner chose to apply this to every character from one card's readings: Tressa's Shadow Dagger, 80% x 1.12 = 89.6%, shown as 90%, reads 135%, 164% and 184% with buffs, which fit 90% and not 89.6%. It applies only to cards with an upgrade, and `Base %` buffs are added after it.
 Three parts of it follow from "as the game shows it" and aren't read yet (**Unconfirmed**, same test): an exact .5 rounds up; a per-Cost or per-count card rounds its % for one unit, then multiplies (Arpeggio's 15% x 1.04 shows 16%, so 6 Rhythms are 96%, not 94%); a Fixed % raised by the `potentialFixed` setting rounds the same way, as its card text does.
 
-- **Basic Card Upgrade** raises Basic cards. **Signature Card Upgrade** (Prydwen: "Unique Card Upgrade") raises the character's other cards: the non-basic
+- **Basic Card Upgrade** raises Basic cards. **Signature Card Upgrade** raises the character's other cards: the non-basic
   starting card, the 4 others, their epiphanies and what they generate, whatever the Unique tag says. Not Ego skills. Common/Neutral Card Upgrade isn't modeled.
 - Manifest Ego levels saying "+3 levels" each add 3, read from the import (E5 for most, E3 too for some; max 16 = +32%; Mika's Water Arrow 132% at Basic 10, E6).
 - Exception (User, 2026-10-27): Mei Lin's Jewel V shows 300% while Spire and Sovereignty show their upgrade. The owner thinks damage from a condition instead of an Attack card
@@ -281,17 +281,19 @@ Three parts of it follow from "as the game shows it" and aren't read yet (**Unco
 ## Manifest Ego
 
 Can't be switched off in game, so each build has a level, E0-E6 (User, 2026-10-25). Effects with `egoLevel` count from that level (`egoBelow`: until that level). A character's
-`ego` additions replace Prydwen's wording with the game's (Prydwen's can be outdated); this changes the text only, never the +3 levels.
+`ego` additions replace the imported wording with the in-game one where they differ; this changes the text only, never the +3 levels.
 
 ## Cards
 
-Every character's cards (base + every epiphany) are imported from Prydwen, which the owner confirmed has the right "+" wording (2026-10-25); OffBanner is outdated and Game8 adds
-"+" everywhere. `scripts/import_prydwen.py` writes `src/data/prydwen/<slug>.json`; corrections and buffs go in `src/data/characters/<slug>.ts`. A character with such a file has been
+Every character's cards (base + every epiphany, with their Potential and Manifest Ego versions) are imported with the in-game wording, "+" included.
+`scripts/import_cards.py` writes `src/data/kits/<slug>.json`; corrections and buffs go in `src/data/characters/<slug>.ts`. A character with such a file has been
 compared with the game (`verified`: date, game version); the rest show "Not reviewed".
 
-Reading of the card text (corrections go in the additions file):
+Reading of the cards (corrections go in the additions file):
 
-- Damage % and hits from the first "N% Damage", "N% x H Damage" or "N% Damage x H"; for "100% (200%) Damage" the first %.
+- Damage % and hits are the card's first hit. A card with no hit of its own whose damage comes from a status only it applies takes that status's
+  hit (times its stacks when the hit counts them), not raised by the card upgrade (User), with the trigger in its notes. Status hits other cards
+  share (Counterattack, Agony, Mark...) or dealt by another combatant are left to the additions file.
 - "Defense-based" = DEF scaling, "Fixed" = Fixed; Piercing only ignores enemy shields (User; shields aren't modeled, so normal damage).
 - Basic = a starting card with no epiphanies (User; tags Basic and Basic Attack or Basic Skill). One Basic Skill per character, Maribell two (User).
 - The Weakness Attack tag means Weakness DMG applies (User).
@@ -351,7 +353,7 @@ Dated measurements behind the rules. In-game numbers are also tests in [in-game-
 - **2026-10-25, stats screen (User):** Mei Lin's 637 base = 622 (character + partner) + 15 affinity; fragment Attack % multiply only the 622 (622 x 56.7% + 43 flat = +396; removing the 25% piece drops 156). In battle 1198 + 74 equipment = 1272.
 - **2026-10-25, card % (User):** Strike with Basic Card Upgrade 10, 5-1, Jewel, 1 Morale, Scarab, Obsidian Sword, Emblem shows 251% in hand, 357% on target; the calculator 250.6% and 355.9% (x 142% Weakness DMG). The ~0.3% on target is unexplained (rounding or hidden decimals?). Strike's 132% = (100% + 10%) x 1.2.
 - **2026-10-28, Manifest Ego wording (User's screenshots):** Mei Lin E1 / E4, Rossweisse E2 / E4 / E6, Tiphera E4 (max 2 stacks, removed at end of turn) and Orlea E4 match what's modeled.
-- **2026-10-30, Potential wording (User's screenshots):** nodes 3-1, 5-1 and 7 of the 16 reviewed characters use the in-game text. Prydwen differs on Tenebria 7 +1% per 20 Attack (+2%), Chizuru 7 every 10 Attack (40), Yuki 7 every 20 Attack (80), Haru 7 Attack 600 (1000), Chizuru 3-1 70% (60%). Renoa 3-1 and Tiphera 5-1 are "Signature Card Proficiency".
+- **2026-10-30, Potential wording (User's screenshots):** nodes 3-1, 5-1 and 7 of the 16 reviewed characters use the in-game text. The imported text then differed on Tenebria 7 +1% per 20 Attack (+2%), Chizuru 7 every 10 Attack (40), Yuki 7 every 20 Attack (80), Haru 7 Attack 600 (1000), Chizuru 3-1 70% (60%). Renoa 3-1 and Tiphera 5-1 are "Signature Card Proficiency".
 - **2026-10-31, Prydwen's formula page (updated 2026-04-11) re-read:** still the formula above, except its "(1 + Crit DMG)" (see Crit and Fixed).
 
 **Save format history** is in the comments of `src/store/migrate.ts`.

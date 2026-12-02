@@ -2,7 +2,7 @@
 import type { BuildResult } from '../src/engine/calc'
 import { PRESETS } from '../src/data/presets'
 import { DEFAULT_SETTINGS } from '../src/data/settings'
-import { presetCard } from '../src/engine/deck'
+import { buildNodeOn, presetCard } from '../src/engine/deck'
 import { newId } from '../src/store/save'
 import type { Build, Card, CardPreset, CharacterSave, Element, Presets, RotationPlay } from '../src/engine/types'
 
@@ -32,9 +32,11 @@ export function newCard(element: Element): Card {
   return { id: newId(), name: '', cardType: 'Attack', element, cost: 1, tags: '', scaling: 'ATK', kind: 'Normal', pct: 1, hits: 1, weaknessApplies: false, targetRavaged: false }
 }
 
-/** A card preset as a card with a new id; element: the character's (unless the preset sets its own). */
-export function cardFromPreset(p: CardPreset, element: Element): Card {
-  return presetCard(p, element, newId())
+/** A card preset as a card with a new id; element: the character's (unless the preset sets its own). With a build: the card
+ * as that build's deck has it (its Potential nodes' and Manifest Ego level's numbers, nodeCard / egoCard); without: every node
+ * on, Ego level 0. */
+export function cardFromPreset(p: CardPreset, element: Element, build?: Pick<Build, 'potentialNodes' | 'egoLevel'>): Card {
+  return build ? presetCard(p, element, newId(), buildNodeOn(build), build.egoLevel ?? 0) : presetCard(p, element, newId())
 }
 
 export function card(name: string, tags: string, hits: number, weak = false, ravaged = false): Card {

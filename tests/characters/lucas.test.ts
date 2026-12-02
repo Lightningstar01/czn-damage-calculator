@@ -29,31 +29,31 @@ describe('Lucas', () => {
       const buffs = activeBuffs(PRESETS, 'Lucas', a, settings)
       return renderCardText(p.text, { egoLevel: a.egoLevel, nodeOn: () => false, pct: (base, fixed) => shownPct(base, c, a, lucas, buffs, settings, fixed) })
     }
-    expect(text('card-275')).toBe('Draw 3\n300% Damage to all enemies')
-    expect(text('card-276')).toBe('112% Damage')
-    expect(text('card-277')).toBe('112% Shield')
-    expect(text('card-278')).toBe('[Lead]\nAt the start of the turn, create 1 Launcher Bullet')
-    expect(text('card-283')).toBe('[Exhaust]\nCreate 5 Launcher Bullet')
-    expect(text('card-284')).toBe('112% Damage\nFor 1 turn, +40% Bullet card Damage')
-    expect(text('card-285')).toContain('224% Damage')
-    expect(text('card-287')).toBe('168% Damage\n+60% Damage per Bullet card in hand')
-    expect(text('card-288')).toContain('168% Damage')
-    expect(text('card-289')).toBe('112% Damage\nFor 1 turn(s), when a Bullet card is activated, 50% Fixed Damage to a random enemy')
-    expect(text('card-290')).toBe('202% Damage to all enemies\nDraw 1\nDiscard 1')
-    expect(text('card-292')).toContain('353% Damage')
-    expect(text('card-293')).toBe('302% Damage to all enemies\nOn Critical Hit, 168% Damage to all enemies')
-    expect(text('card-294')).toContain('302% Damage to all enemies')
-    expect(text('card-296')).toBe('134% Damage to all enemies\n2 Weaken\nIf the target has Shield, +50% Damage')
-    expect(text('card-297')).toContain('202% Damage')
-    expect(text('card-302')).toBe('When Bullet cards are Exhausted, 50% Fixed Damage')
-    expect(text('card-303')).toBe('[Exhaust / Ephemeral / Bullet]\n157% Damage\n78% Damage to another enemy\nIf the target has Shield, +30% Damage Amount')
-    expect(text('card-306')).toBe('[Exhaust / Ephemeral / Bullet / Haste]\n157% Damage\n78% Damage to another enemy\nIncreases Action Count of all enemies by 1')
+    expect(text('ego-skill')).toBe('Draw 3\n300% Damage to all enemies')
+    expect(text('start1')).toBe('112% Damage')
+    expect(text('start3')).toBe('112% Shield')
+    expect(text('start4')).toBe('[Lead]\nAt the start of the turn, create 1 Launcher Bullet')
+    expect(text('start4-ep5')).toBe('[Exhaust]\nCreate 5 Launcher Bullet')
+    expect(text('unique1')).toBe('112% Damage\nFor 1 turn, +40% Bullet card Damage')
+    expect(text('unique1-ep1')).toContain('224% Damage')
+    expect(text('unique1-ep3')).toBe('168% Damage\n+60% Damage per Bullet card in hand')
+    expect(text('unique1-ep4')).toContain('168% Damage')
+    expect(text('unique1-ep5')).toBe('112% Damage\nFor 1 turn(s), when a Bullet card is activated, 50% Fixed Damage to a random enemy')
+    expect(text('unique2')).toBe('202% Damage to all enemies\nDraw 1\nDiscard 1')
+    expect(text('unique2-ep2')).toContain('353% Damage')
+    expect(text('unique2-ep3')).toBe('302% Damage to all enemies\nOn Critical Hit, 168% Damage to all enemies')
+    expect(text('unique2-ep4')).toContain('302% Damage to all enemies')
+    expect(text('unique3')).toBe('134% Damage to all enemies\n2 Weaken\nIf the target has Shield, +50% Damage')
+    expect(text('unique3-ep1')).toContain('202% Damage')
+    expect(text('unique4')).toBe('When Bullet cards are Exhausted, 50% Fixed Damage')
+    expect(text('created1')).toBe('[Exhaust / Ephemeral / Bullet]\n157% Damage\n78% Damage to another enemy\nIf the target has Shield, +30% Damage Amount')
+    expect(text('created4')).toBe('[Exhaust / Ephemeral / Bullet / Haste]\n157% Damage\n78% Damage to another enemy\nIncreases Action Count of all enemies by 1')
   })
 
   it("Extended Magazine brings the Launcher Bullets; E2's +20% and S.S.S's +40% are additive, per S.S.S played", () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 'em', preset: 'card-278' }, { id: 's', preset: 'card-284' })
-    a.rotation = [{ cardId: 'auto:card-307' }, { cardId: 'auto:card-307', stacks: { 'S.S.S': 2 } }]
+    a.deck.push({ id: 'em', preset: 'start4' }, { id: 's', preset: 'unique1' })
+    a.rotation = [{ cardId: 'auto:created5' }, { cardId: 'auto:created5', stacks: { 'S.S.S': 2 } }]
     const r = run(a)
     expect(r.plays[0].nonCrit).toBeCloseTo((1.4 * up + 0.2) * atk)
     expect(r.plays[1].nonCrit).toBeCloseTo((1.4 * up + 0.2 + 0.8) * atk)
@@ -61,7 +61,7 @@ describe('Lucas', () => {
 
   it('Machine Gun is a Bullet card only while 3-1 is on', () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 'mg', preset: 'card-276' }, { id: 's', preset: 'card-284' })
+    a.deck.push({ id: 'mg', preset: 'start1' }, { id: 's', preset: 'unique1' })
     a.rotation = [{ cardId: 'mg', stacks: { 'S.S.S': 1 } }]
     expect(run(a).plays[0].nonCrit).toBeCloseTo(up * atk)
     a.potentialNodes!['3-1'] = true
@@ -71,8 +71,8 @@ describe('Lucas', () => {
   it('5-1 and 7 add before the upgrade, with more at Critical Damage 160% and 240%', () => {
     const { a } = ownerBuild()
     a.potentialNodes = { '3-1': false }
-    a.deck.push({ id: 'mg', preset: 'card-276' }, { id: 'em', preset: 'card-278' })
-    a.rotation = [{ cardId: 'mg' }, { cardId: 'auto:card-304' }]
+    a.deck.push({ id: 'mg', preset: 'start1' }, { id: 'em', preset: 'start4' })
+    a.rotation = [{ cardId: 'mg' }, { cardId: 'auto:created2' }]
     let r = run(a)
     expect(r.plays[0].nonCrit).toBeCloseTo(1.05 * up * atk)
     expect(r.plays[1].nonCrit).toBeCloseTo((1.45 * up + 0.2) * atk)
@@ -87,9 +87,9 @@ describe('Lucas', () => {
   it('R.P.G-7: Fixed damage per Bullet played, per Bullet Flame Thrower IV exhausts and per Bullet Ephemeral exhausts', () => {
     const { a } = ownerBuild()
     a.potentialNodes!['3-1'] = true
-    a.deck.push({ id: 'rpg', preset: 'card-302' }, { id: 'em', preset: 'card-278' }, { id: 'ft', preset: 'card-294' }, { id: 'mg', preset: 'card-276' })
+    a.deck.push({ id: 'rpg', preset: 'unique4' }, { id: 'em', preset: 'start4' }, { id: 'ft', preset: 'unique2-ep4' }, { id: 'mg', preset: 'start1' })
     a.rotation = [
-      { cardId: 'auto:card-307' }, { cardId: 'ft', stacks: { 'Bullets Exhausted': 2 } },
+      { cardId: 'auto:created5' }, { cardId: 'ft', stacks: { 'Bullets Exhausted': 2 } },
       { cardId: 'mg' }, { cardId: 'mg', stacks: { 'Bullets exhausted by Ephemeral': 3 } },
     ]
     const r = run(a)
@@ -106,7 +106,7 @@ describe('Lucas', () => {
 
   it("Flame Thrower III with Rage Potion: the Critical Hit's damage gets the every-5th-Attack-Card 40% only on the play that gets it", () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 'ft', preset: 'card-293' })
+    a.deck.push({ id: 'ft', preset: 'unique2-ep3' })
     a.rotation = Array.from({ length: 5 }, () => ({ cardId: 'ft' }))
     a.equipment = { trinket: { rarity: 'Legendary', piece: 'equip-183' } }
     const potion = (h: { multFactor: { sources: { label: string }[] } }) => h.multFactor.sources.some((s) => s.label.includes('Rage Potion'))
@@ -117,7 +117,7 @@ describe('Lucas', () => {
 
   it('Flame Thrower III: the Critical Hit counts x the crit chance in expected damage, in full on a crit, not without', () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 'ft', preset: 'card-293' })
+    a.deck.push({ id: 'ft', preset: 'unique2-ep3' })
     a.rotation = [{ cardId: 'ft' }]
     const p = run(a).plays[0]
     const avg = 1 + 0.03 * 0.25
@@ -135,7 +135,7 @@ describe('Lucas', () => {
 
   it('Flame Thrower IV raises its card %: 302% to 604% with 2 Bullets, no more than 2', () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 'ft', preset: 'card-294' })
+    a.deck.push({ id: 'ft', preset: 'unique2-ep4' })
     a.rotation = [{ cardId: 'ft' }, { cardId: 'ft', stacks: { 'Bullets Exhausted': 2 } }, { cardId: 'ft', stacks: { 'Bullets Exhausted': 5 } }]
     const r = run(a)
     expect(r.plays[0].nonCrit).toBeCloseTo(2.7 * up * atk)
@@ -145,8 +145,8 @@ describe('Lucas', () => {
 
   it('S.S.S: III per Bullet in hand, IV on the next Bullet, V adds Fixed damage to Bullet plays', () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 's3', preset: 'card-287' }, { id: 's4', preset: 'card-288' }, { id: 's5', preset: 'card-289' }, { id: 'em', preset: 'card-278' })
-    a.rotation = [{ cardId: 's3', stacks: { 'Bullet cards in hand': 3 } }, { cardId: 'auto:card-305', stacks: { 'S.S.S IV': 1 } }, { cardId: 'auto:card-305', stacks: { 'S.S.S V': 1 } }, { cardId: 's4', stacks: { 'S.S.S V': 1 } }]
+    a.deck.push({ id: 's3', preset: 'unique1-ep3' }, { id: 's4', preset: 'unique1-ep4' }, { id: 's5', preset: 'unique1-ep5' }, { id: 'em', preset: 'start4' })
+    a.rotation = [{ cardId: 's3', stacks: { 'Bullet cards in hand': 3 } }, { cardId: 'auto:created3', stacks: { 'S.S.S IV': 1 } }, { cardId: 'auto:created3', stacks: { 'S.S.S V': 1 } }, { cardId: 's4', stacks: { 'S.S.S V': 1 } }]
     const r = run(a)
     expect(r.plays[0].nonCrit).toBeCloseTo((1.5 * up + 1.8) * atk)
     expect(r.plays[1].nonCrit).toBeCloseTo((1.4 * up + 0.2 + 1.2) * atk)
@@ -156,7 +156,7 @@ describe('Lucas', () => {
 
   it('Flashbang: Shield buffs per play, V multiplies and II adds on all Lucas hits, III applies Passion Weakness', () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 'f0', preset: 'card-296' }, { id: 'f2', preset: 'card-298' }, { id: 'f3', preset: 'card-299' }, { id: 'f5', preset: 'card-301' }, { id: 'mg', preset: 'card-276' })
+    a.deck.push({ id: 'f0', preset: 'unique3' }, { id: 'f2', preset: 'unique3-ep2' }, { id: 'f3', preset: 'unique3-ep3' }, { id: 'f5', preset: 'unique3-ep5' }, { id: 'mg', preset: 'start1' })
     a.rotation = [
       { cardId: 'f0', stacks: { 'Target has Shield': 1 } }, { cardId: 'mg', stacks: { 'Target has Shield': 1 } },
       { cardId: 'mg', stacks: { 'Flashbang II on a Shield target': 1 } }, { cardId: 'f3', stacks: { 'Passion Weakness': 1 } },
@@ -170,7 +170,7 @@ describe('Lucas', () => {
 
   it("Flashbang IV's Mark is Lucas's own 100% Extra Attack, apart from Selena's", () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 'f4', preset: 'card-300' }, { id: 'mg', preset: 'card-276' })
+    a.deck.push({ id: 'f4', preset: 'unique3-ep4' }, { id: 'mg', preset: 'start1' })
     a.rotation = [{ cardId: 'mg' }, { cardId: 'mg', stacks: { 'Mark (Lucas)': 1 } }, { cardId: 'mg', stacks: { Mark: 1 } }]
     const r = run(a)
     expect(r.plays[0].triggered).toEqual([])
@@ -180,12 +180,12 @@ describe('Lucas', () => {
 
   it('S.S.S I / II add +40% to Bullet plays; Flashbang I / IV and Armor-Piercing Rounds add on a Shield target; E4 raises Full Burst', () => {
     const { a } = ownerBuild()
-    a.deck.push({ id: 's1', preset: 'card-285' }, { id: 's2', preset: 'card-286' }, { id: 'em', preset: 'card-278' },
-      { id: 'f1', preset: 'card-297' }, { id: 'f4', preset: 'card-300' }, { id: 'fb', preset: 'card-275' })
+    a.deck.push({ id: 's1', preset: 'unique1-ep1' }, { id: 's2', preset: 'unique1-ep2' }, { id: 'em', preset: 'start4' },
+      { id: 'f1', preset: 'unique3-ep1' }, { id: 'f4', preset: 'unique3-ep4' }, { id: 'fb', preset: 'ego-skill' })
     const shield = { 'Target has Shield': 1 }
     a.rotation = [
-      { cardId: 'auto:card-307', stacks: { 'S.S.S I': 1 } }, { cardId: 'auto:card-307', stacks: { 'S.S.S II': 1 } },
-      { cardId: 'f1', stacks: shield }, { cardId: 'f4', stacks: shield }, { cardId: 'auto:card-303', stacks: shield }, { cardId: 'auto:card-303' },
+      { cardId: 'auto:created5', stacks: { 'S.S.S I': 1 } }, { cardId: 'auto:created5', stacks: { 'S.S.S II': 1 } },
+      { cardId: 'f1', stacks: shield }, { cardId: 'f4', stacks: shield }, { cardId: 'auto:created1', stacks: shield }, { cardId: 'auto:created1' },
       { cardId: 'fb' },
     ]
     const r = run(a)

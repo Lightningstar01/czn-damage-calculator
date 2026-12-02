@@ -26,8 +26,7 @@ What the owner confirmed about this character's cards. The general rules are in 
     from E6). E4's +30% and +1% per Flutters are additive on Diana's Extra Attacks (set Flutters on each).
   - E6 (User, 2026-11-09): "allies inflict 200% Extra Attack" at 30 Flutters is one hit by each ally with their own stats; only Diana's is
     counted (a play of its own from E6).
-  - Prydwen corrections: the name is "C'mere, Milk & Pong!" (Prydwen "C'mere、Milk & Pong!"); C'mere I creates Heart Shaker (Prydwen Heart
-    Breaker); Blooming Love I has "Discard 1"; Blooming Love IV read 0% (set to 80%, Extra Attack, one hit per Bullet); Cupid Shot's Extra
+  - Corrections from the game: the name is "C'mere, Milk & Pong!"; C'mere I creates Heart Shaker; Blooming Love I has "Discard 1"; Blooming Love IV read 0% (set to 80%, Extra Attack, one hit per Bullet); Cupid Shot's Extra
     Attack wasn't read. Wording from the game ("base Damage Amount", "activated", "× that amount").
   - Not counted: the teammates' E6 Extra Attacks, Resonance / Flutters gains and discards (set the numbers per play), heals, draws, cost
     changes, several targets (one target; Pistol V's "all enemies" Resonance is one target's).

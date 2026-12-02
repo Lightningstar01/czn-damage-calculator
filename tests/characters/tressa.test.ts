@@ -41,21 +41,21 @@ describe('Tressa', () => {
       const buffs = activeBuffs(PRESETS, 'Tressa', a, settings)
       return renderCardText(p.text, { egoLevel: a.egoLevel, nodeOn: () => true, pct: (base, fixed) => shownPct(base, c, a, tressa, buffs, settings, fixed) })
     }
-    expect(text('card-245')).toBe('Create 2 Shadow Dagger\n4 Agony × 2')
-    expect(text('card-246')).toBe('122% Damage\n2 Agony')
-    expect(text('card-247')).toBe('Heal 122%')
-    expect(text('card-260')).toBe('Heal 112%\nCreate 1 Advanced Shadow Dagger')
-    expect(text('card-261')).toContain('90% Damage to all enemies')
-    expect(text('card-262')).toBe('Heal 168%\nCreate 1 Advanced Shadow Dagger')
-    expect(text('card-263')).toContain('112% Heal × X')
-    expect(text('card-266')).toBe('90% Damage × 3\nIf the target is in an Agony state, +50% Damage Amount')
-    expect(text('card-267')).toBe('[Lead]\n168% Damage × 3')
-    expect(text('card-268')).toBe('134% Damage × 3\nIf the target is in an Agony state, +70% Damage Amount')
-    expect(text('card-269')).toBe('90% Damage × 3\n2~6 Agony')
-    expect(text('card-270')).toBe('224% Damage × 2\nWhen the target has 3 or more Agony, proc 1 more time')
-    expect(text('card-271')).toBe('168% Damage × 3\n+10% Damage Amount for each Agony on the target')
-    expect(text('card-273')).toBe('[Exhaust]\n90% Damage\n2 Agony')
-    expect(text('card-274')).toBe('[Retain / Exhaust]\n4 Agony\n56% Damage\n+10% Damage Amount for each Agony on the target')
+    expect(text('ego-skill')).toBe('Create 2 Shadow Dagger\n4 Agony × 2')
+    expect(text('start1')).toBe('122% Damage\n2 Agony')
+    expect(text('start3')).toBe('Heal 122%')
+    expect(text('unique2')).toBe('Heal 112%\nCreate 1 Advanced Shadow Dagger')
+    expect(text('unique2-ep1')).toContain('90% Damage to all enemies')
+    expect(text('unique2-ep2')).toBe('Heal 168%\nCreate 1 Advanced Shadow Dagger')
+    expect(text('unique2-ep3')).toContain('112% Heal × X')
+    expect(text('unique3')).toBe('90% Damage × 3\nIf the target is in an Agony state, +50% Damage Amount')
+    expect(text('unique3-ep1')).toBe('[Lead]\n168% Damage × 3')
+    expect(text('unique3-ep2')).toBe('134% Damage × 3\nIf the target is in an Agony state, +70% Damage Amount')
+    expect(text('unique3-ep3')).toBe('90% Damage × 3\n2~6 Agony')
+    expect(text('unique3-ep4')).toBe('224% Damage × 2\nWhen the target has 3 or more Agony, proc 1 more time')
+    expect(text('unique3-ep5')).toBe('168% Damage × 3\n+10% Damage Amount for each Agony on the target')
+    expect(text('created1')).toBe('[Exhaust]\n90% Damage\n2 Agony')
+    expect(text('created2')).toBe('[Retain / Exhaust]\n4 Agony\n56% Damage\n+10% Damage Amount for each Agony on the target')
     expect(text('agony')).toContain('50% Fixed DoT × Agony count')
   })
 
@@ -95,7 +95,7 @@ describe('Tressa', () => {
       expect(r.plays[0].hits).toHaveLength(20)
       expect(r.nonCrit).toBeCloseTo(20 * HIT)
       expect(r.plays[0].counters).toEqual([{ name: 'Agony on target', stacks: 20 }])
-      expect(play('card-272', { 'Agony on target': 25 }).plays[0].hits).toHaveLength(20)
+      expect(play('unique4', { 'Agony on target': 25 }).plays[0].hits).toHaveLength(20)
     })
 
     it('a buff reading the count reads what the stepper shows: 1 with nothing typed', () => {
@@ -139,7 +139,7 @@ describe('Tressa', () => {
   })
 
   it('Cursed Gouge is the same tick', () => {
-    expect(play('card-272', { 'Agony on target': 10 }).nonCrit).toBeCloseTo(0.5 * 10 * ATK * 1.032)
+    expect(play('unique4', { 'Agony on target': 10 }).nonCrit).toBeCloseTo(0.5 * 10 * ATK * 1.032)
   })
 
   it("other Fixed damage still gets neither the element nor the DoT stat", () => {
@@ -150,33 +150,33 @@ describe('Tressa', () => {
   })
 
   it('Vital Attack: +50% from 1 Agony, not more with more stacks', () => {
-    const hit = (agony: number) => play('card-266', { 'Agony on target': agony }).nonCrit
+    const hit = (agony: number) => play('unique3', { 'Agony on target': agony }).nonCrit
     expect(hit(0)).toBeCloseTo(3 * 0.8 * 1.12 * ATK)
     expect(hit(1)).toBeCloseTo(3 * (0.8 * 1.12 + 0.5) * ATK)
     expect(hit(9)).toBeCloseTo(hit(1))
   })
 
   it('the Agony bonuses need a target: on target, not in hand', () => {
-    const vital = play('card-266', { 'Agony on target': 3 }).plays[0].hits[0]
+    const vital = play('unique3', { 'Agony on target': 3 }).plays[0].hits[0]
     expect(vital.inHand).toBeCloseTo(0.8 * 1.12)
     expect(vital.cardMult).toBeCloseTo(0.8 * 1.12 + 0.5)
-    const fifth = play('card-271', { 'Agony on target': 5 }).plays[0].hits[0]
+    const fifth = play('unique3-ep5', { 'Agony on target': 5 }).plays[0].hits[0]
     expect(fifth.inHand).toBeCloseTo(1.5 * 1.12)
     expect(fifth.cardMult).toBeCloseTo(1.5 * 1.12 + 0.5)
   })
 
   it('Vital Attack IV: one more hit at 3+ Agony', () => {
     const one = 2 * 1.12 * ATK
-    expect(play('card-270').nonCrit).toBeCloseTo(2 * one)
-    expect(play('card-270', { 'Target has 3+ Agony': 1 }).nonCrit).toBeCloseTo(3 * one)
+    expect(play('unique3-ep4').nonCrit).toBeCloseTo(2 * one)
+    expect(play('unique3-ep4', { 'Target has 3+ Agony': 1 }).nonCrit).toBeCloseTo(3 * one)
   })
 
   it('Vital Attack V and Advanced Shadow Dagger: +10% per Agony, up to 20', () => {
-    expect(play('card-271', { 'Agony on target': 5 }).nonCrit).toBeCloseTo(3 * (1.5 * 1.12 + 0.5) * ATK)
-    expect(play('card-271', { 'Agony on target': 25 }).nonCrit).toBeCloseTo(3 * (1.5 * 1.12 + 2) * ATK)
+    expect(play('unique3-ep5', { 'Agony on target': 5 }).nonCrit).toBeCloseTo(3 * (1.5 * 1.12 + 0.5) * ATK)
+    expect(play('unique3-ep5', { 'Agony on target': 25 }).nonCrit).toBeCloseTo(3 * (1.5 * 1.12 + 2) * ATK)
     const { a } = ownerBuild()
-    a.rotation = [{ cardId: `${AUTO}card-274`, stacks: { 'Agony on target': 4 } }]
-    a.deck = [{ id: 'd', preset: 'card-260' }]
+    a.rotation = [{ cardId: `${AUTO}created2`, stacks: { 'Agony on target': 4 } }]
+    a.deck = [{ id: 'd', preset: 'unique2' }]
     expect(computeBuild(PRESETS, 'Tressa', a, settings).nonCrit).toBeCloseTo((0.5 * 1.12 + 0.4) * ATK)
   })
 
@@ -184,7 +184,7 @@ describe('Tressa', () => {
     const dagger = (ego: number, agony: number) => {
       const { a } = ownerBuild()
       a.egoLevel = ego
-      a.rotation = [{ cardId: `${AUTO}card-273`, stacks: { 'Agony on target': agony } }]
+      a.rotation = [{ cardId: `${AUTO}created1`, stacks: { 'Agony on target': agony } }]
       return computeBuild(PRESETS, 'Tressa', a, settings).nonCrit
     }
     const factor = (ego: number) => 1 + 0.02 * (ego >= 5 ? 6 : ego >= 3 ? 3 : 0)
@@ -192,8 +192,8 @@ describe('Tressa', () => {
     expect(dagger(6, 3)).toBeCloseTo((0.8 * factor(6) + 0.2) * ATK)
     expect(dagger(1, 3)).toBeCloseTo(0.8 * factor(1) * ATK)
     const { a } = ownerBuild()
-    a.deck = [{ id: 'd', preset: 'card-260' }]
-    a.rotation = [{ cardId: `${AUTO}card-274` }]
+    a.deck = [{ id: 'd', preset: 'unique2' }]
+    a.rotation = [{ cardId: `${AUTO}created2` }]
     expect(computeBuild(PRESETS, 'Tressa', a, settings).nonCrit).toBeCloseTo(0.5 * 1.12 * ATK)
   })
 
@@ -206,19 +206,19 @@ describe('Tressa', () => {
       return computeBuild(PRESETS, 'Tressa', a, s).plays[0].hits[0]
     }
     it('Shadow Dagger counts as 90%, not 89.6%, and the upgrade stays visible', () => {
-      const h = hit(`${AUTO}card-273`)
+      const h = hit(`${AUTO}created1`)
       expect(h.upgradedPct).toBeCloseTo(0.9)
       expect(h.inHand).toBeCloseTo(0.9)
       expect(h.nonCrit).toBeCloseTo(0.9 * ATK)
     })
     it('rounds down too: Vital Attack II counts as 134%, not 134.4%', () => {
       const { a } = ownerBuild()
-      a.deck = [{ id: 'd', preset: 'card-268' }]
+      a.deck = [{ id: 'd', preset: 'unique3-ep2' }]
       a.rotation = [{ cardId: 'd', hits: 1 }]
       expect(computeBuild(PRESETS, 'Tressa', a, gameSettings).plays[0].hits[0].inHand).toBeCloseTo(1.34)
     })
     it('with the setting off, the exact %', () => {
-      expect(hit(`${AUTO}card-273`, settings).inHand).toBeCloseTo(0.896)
+      expect(hit(`${AUTO}created1`, settings).inHand).toBeCloseTo(0.896)
     })
     it('a card with no upgrade keeps its exact %', () => {
       expect(hit('f').inHand).toBeCloseTo(0.896)
@@ -226,18 +226,18 @@ describe('Tressa', () => {
   })
 
   it('Shadow Reload I: Hits set on the play repeat it', () => {
-    expect(play('card-261', {}, undefined, 3).nonCrit).toBeCloseTo(3 * 0.8 * 1.12 * ATK)
+    expect(play('unique2-ep1', {}, undefined, 3).nonCrit).toBeCloseTo(3 * 0.8 * 1.12 * ATK)
   })
 
   it('5-1 reads the Damage over Time stat, at "or higher"; 7 is on the stats screen, so it adds nothing', () => {
-    const throwAt = (dot: number) => play('card-246', {}, (a) => { a.stats.dotDmg = dot; a.potentialNodes = { 7: false } }).nonCrit
+    const throwAt = (dot: number) => play('start1', {}, (a) => { a.stats.dotDmg = dot; a.potentialNodes = { 7: false } }).nonCrit
     expect(throwAt(0.149)).toBeCloseTo(1.05 * 1.22 * ATK)
     expect(throwAt(0.15)).toBeCloseTo(1.1 * 1.22 * ATK)
     const seven = (dot: number) => {
       const { a } = ownerBuild()
       Object.assign(a, { potentialNodes: { '5-1': false } })
       a.stats.dotDmg = dot
-      a.rotation = [{ cardId: `${AUTO}card-273` }]
+      a.rotation = [{ cardId: `${AUTO}created1` }]
       return computeBuild(PRESETS, 'Tressa', a, settings).nonCrit
     }
     expect(seven(0.3)).toBeCloseTo(0.8 * 1.12 * ATK)

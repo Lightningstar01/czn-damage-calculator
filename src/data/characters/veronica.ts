@@ -1,4 +1,4 @@
-// Veronica: our additions to the Prydwen import (src/data/prydwen/veronica.json). Card keys are the import's ids.
+// Veronica: our additions to the card import (src/data/kits/veronica.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Ballistas are generated Attack cards that proc at the end of the turn; their in-game % is (base + Potential 7) x the Signature upgrade
 // (owner's screenshots, 2026-11-08, Attack 906, Unique 8: Ballista 186% = (150% + 10%) x 1.16, Micro Ballista 58% = (40% + 10%) x 1.16).
@@ -9,12 +9,12 @@ import { cardBuff, markKeyword } from '../helpers'
 
 /** Every Ballista card (in game, "Ballista Card": Ballista, Piercing, Enhanced, Giant, Shelling and Micro Ballista). */
 const BALLISTAS = 'Ballista/Piercing Ballista/Enhanced Ballista/Giant Ballista/Shelling Ballista/Micro Ballista'
-const BALLISTA = 'card-450'
-const PIERCING = 'card-451'
-const ENHANCED = 'card-452'
-const GIANT = 'card-453'
-const SHELLING = 'card-454'
-const MICRO = 'card-455'
+const BALLISTA = 'created1'
+const PIERCING = 'created2'
+const ENHANCED = 'created3'
+const GIANT = 'created4'
+const SHELLING = 'created5'
+const MICRO = 'created6'
 
 /** Firing Preparation's text: create one kind of Ballista now and each turn. */
 const firing = (ballista: string, extra = '') =>
@@ -64,79 +64,64 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-08), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: E3 adds a random Ballista
-    'card-422': { text: '{250%} Piercing Damage to all enemies\nGain Maximum Reload\n{E3:Create 1 random Ballista card in hand}' },
+    'ego-skill': { text: '{250%} Piercing Damage to all enemies\nGain Maximum Reload\n{E3:Create 1 random Ballista card in hand}' },
     // 3-1 adds the random Ballista; every Ballista joins the deck with Rapid Fire
-    'card-423': { creates: [BALLISTA, PIERCING, ENHANCED, GIANT, SHELLING, MICRO], text: '{100%} Damage\n{P3-1:20% chance to create 1 Ballista card}' },
-    'card-424': { text: '{100%} Shield' },
+    'start1': { creates: [BALLISTA, PIERCING, ENHANCED, GIANT, SHELLING, MICRO] },
 
     // Firing Preparation, I–V: each makes its own Ballista
-    'card-425': { creates: [BALLISTA], text: firing('Ballista') },
-    'card-426': { creates: [BALLISTA], text: firing('Ballista', ', with a 50% chance to additionally create 1 more') },
-    'card-427': { creates: [PIERCING], text: firing('Piercing Ballista') },
-    'card-428': { creates: [ENHANCED], text: firing('Enhanced Ballista') },
-    'card-429': { creates: [GIANT], text: firing('Giant Ballista') },
-    'card-430': { creates: [SHELLING], text: firing('Shelling Ballista') },
+    'start4': { creates: [BALLISTA], text: firing('Ballista') },
+    'start4-ep1': { creates: [BALLISTA], text: firing('Ballista', ', with a 50% chance to additionally create 1 more') },
+    'start4-ep2': { creates: [PIERCING], text: firing('Piercing Ballista') },
+    'start4-ep3': { creates: [ENHANCED], text: firing('Enhanced Ballista') },
+    'start4-ep4': { creates: [GIANT], text: firing('Giant Ballista') },
+    'start4-ep5': { creates: [SHELLING], text: firing('Shelling Ballista') },
 
     // Repose, I–V (Shield and draws only)
-    'card-431': { text: '{100%} Shield\nDraw 2 card(s) from other combatant' },
-    'card-432': { text: "Draw 2 other Combatant's card(s)" },
-    'card-433': { text: '{150%} Shield\nDraw 2 other combatant card(s)\nIf that card is a Skill Card, 1 Reload' },
-    'card-434': { text: '{150%} Shield\nDraw 2 card(s) of other Combatants\nDecrease Cost of 1 of those cards by 1 for 1 turn until activated' },
-    'card-435': { text: '{150%} Shield\n1 Reload equal to number of other combatant Skill Cards in hand' },
-    'card-436': { text: '{150%} Shield\nDiscard all other combatant cards in hand\n1 Reload equal to that number' },
 
     // Pendant of Resolution, I–V (Reload is set on each Ballista play)
-    'card-437': { text: 'When a Skill Card of a different Combatant is activated, 1 Reload' },
-    'card-438': { text: 'When a Skill Card is activated, 1 Reload' },
-    'card-439': {
-      creates: [MICRO],
-      text: '[Unique]\nWhen a Skill Card of a different Combatant is activated, 1 Reload\nWhen 3 Skill Cards have been activated, at the start of the next turn, create 1 Micro Ballista',
+    'unique2-ep2': {
+      creates: [MICRO], 
     },
-    'card-440': { text: '[Exhaust 2]\nFor 1 turn(s), when a card is activated, 1 Reload' },
     // In game "50%% chance" (a typo there)
-    'card-441': { text: 'When a Skill Card of a different Combatant is activated, 1 Reload\n50% chance to add 1 Reload' },
-    'card-442': { text: '[Retain / Retrieve 4]\nReload 2' },
 
     // Sir Kowalski, I–V: buffs on the chosen Ballista, set per Ballista play
-    'card-443': {
-      text: 'Select 1 Ballista card in hand and +100% Damage Amount until activated\nDraw 1',
+    'unique3': {
+      
       effects: [cardBuff('chosen', 'Damage Amount until activated', '+100%', BALLISTAS, { counter: 'Sir Kowalski' })],
     },
-    'card-444': {
-      text: 'Select 1 Ballista card in hand and +150% Damage Amount until activated\nDraw 2',
+    'unique3-ep1': {
+      
       effects: [cardBuff('chosen', 'Damage Amount until activated', '+150%', BALLISTAS, { counter: 'Sir Kowalski I' })],
     },
-    'card-445': {
-      text: 'Draw 1\nIncrease Damage Amount of Ballista cards by 30% for 1 turn',
+    'unique3-ep2': {
+      
       effects: [cardBuff('ballistas', 'Damage Amount of Ballista cards for 1 turn', '30%', BALLISTAS, { counter: 'Sir Kowalski II' })],
     },
-    'card-446': { creates: [BALLISTA], text: 'Draw 2\nWhen a Skill card is Drawn, create 1 Ballista card(s)' },
-    'card-447': {
-      text: '+250% Damage Amount to 1 random Ballista card in hand, and after proccing, Exhaust that card',
+    'unique3-ep3': { creates: [BALLISTA] },
+    'unique3-ep4': {
+      
       effects: [cardBuff('random', 'Damage Amount to 1 random Ballista card', '+250%', BALLISTAS, { counter: 'Sir Kowalski IV' })],
     },
-    'card-448': {
-      creates: [BALLISTA],
-      text: 'Select and Exhaust 1 Ballista card in hand, then create 2 Ballista card and decrease Damage Amount of those cards by 25% until activated',
+    'unique3-ep5': {
+      creates: [BALLISTA], 
       effects: [cardBuff('created', 'Decrease Damage Amount until activated', '-25%', 'Ballista', { counter: 'Sir Kowalski V', maxStacks: 1 })],
     },
 
-    'card-449': { text: '[Unique]\nIncrease max stack of Reload by 1\n{E1:4|2} Reload' },
 
-    // Ballistas (Unusable: they proc at the end of the turn). Prydwen reads 0% on all but Piercing.
-    'card-450': { pct: 1.5, hits: 1, kind: 'Extra Attack', text: '[Ephemeral]\n{150%} Extra Attack to a random enemy\nAt the end of the turn, proc' },
-    'card-451': {
+    // Ballistas (Unusable: they proc at the end of the turn).
+    'created1': { pct: 1.5, hits: 1, kind: 'Extra Attack', text: '[Ephemeral]\n{150%} Extra Attack to a random enemy\nAt the end of the turn, proc' },
+    'created2': {
       text: '[Ephemeral]\n{200%} Piercing Damage to a random enemy\nIf the target possesses Shield, +50% Damage Amount\nAt the end of the turn, proc',
       effects: [cardBuff('shield', 'Damage Amount if the target possesses Shield', '+50%', 'Piercing Ballista', { counter: 'Target has Shield', maxStacks: 1 })],
     },
-    'card-452': {
+    'created3': {
       pct: 2, hits: 1, kind: 'Extra Attack',
       text: '[Ephemeral]\n{200%} Extra Attack to a random enemy\n+30% Critical Chance\nAt the end of the turn, proc',
       effects: [cardBuff('crit', 'Critical Chance', '+30%', 'Enhanced Ballista', { type: 'Crit Chance' })],
     },
-    'card-453': { pct: 1.5, hits: 1, kind: 'Extra Attack', text: '[Ephemeral]\n{150%} Extra Attack to all enemies\nAt the end of the turn, proc' },
-    'card-454': { pct: 1, hits: 2, kind: 'Extra Attack', text: '[Ephemeral]\n{100%} Extra Attack × 2 to random enemies\nAt the end of the turn, proc' },
-    'card-455': { pct: 0.4, hits: 1, kind: 'Extra Attack', text: '[Ephemeral]\n{40%} Extra Attack to a random enemy\nAt the end of the turn, proc' },
+    'created4': { pct: 1.5, hits: 1, kind: 'Extra Attack', text: '[Ephemeral]\n{150%} Extra Attack to all enemies\nAt the end of the turn, proc' },
+    'created5': { pct: 1, hits: 2, kind: 'Extra Attack', text: '[Ephemeral]\n{100%} Extra Attack × 2 to random enemies\nAt the end of the turn, proc' },
+    'created6': { pct: 0.4, hits: 1, kind: 'Extra Attack', text: '[Ephemeral]\n{40%} Extra Attack to a random enemy\nAt the end of the turn, proc' },
   },
   extraCards: [
     mark.card,

@@ -5,10 +5,10 @@ What the owner confirmed about this character's cards. The general rules are in 
 - **Adelheid** (owner's screenshots, 2026-10-28; Ego 0, Potential screen Basic 5/10, Common 1/10, Unique 7/10; 3-1 unlocked,
   5-1 and 7 locked): Basic cards x1.10 (Gather Around 110%), Unique cards x1.14 (Truth Behind A Story 200% -> 228%), and the
   Doggie / Teddy cards too (Doggie 60% -> 68%, Doggie (Morphed) 90% -> 103%, Teddy (Morphed) 300% -> 342% Shield).
-  - Prydwen corrections: Doggie (Pack) is "+50% ... for each Doggie in hand before activation" (Prydwen: "Doggie Linked");
-    Once Upon A Time III is "Discard 1" (Prydwen: "1 random card from Draw Pile"); Friends from Fairy Tales I counts
-    "Blessing card in All Piles" (Prydwen: "in possession"); E2 gives Bliss of Dreams "at the start of battle ... for each
-    Blessing card in Deck" (Prydwen: "start of the turn ... in possession").
+  - Corrections from the game: Doggie (Pack) is "+50% ... for each Doggie in hand before activation";
+    Once Upon A Time III is "Discard 1"; Friends from Fairy Tales I counts
+    "Blessing card in All Piles"; E2 gives Bliss of Dreams "at the start of battle ... for each
+    Blessing card in Deck".
   - Truth Behind A Story / I "+100% Damage Amount taken by the target for 1 turn": an additive debuff on the target for the
     cards played after it, not its own hit (User, 2026-10-28).
   - Truth Behind A Story III's "Doggie and Teddy" reaches Doggie, Doggie (Pack) and Doggie (Morphed) (User, 2026-10-28).

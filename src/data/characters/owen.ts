@@ -1,4 +1,4 @@
-// Owen: our additions to the Prydwen import (src/data/prydwen/owen.json). Card keys are the import's ids.
+// Owen: our additions to the card import (src/data/kits/owen.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Wind Charge II / V "Decrease Damage Amount": only the next Attack Card, the one that gets the hits; II reaches any ally's next
 // Attack Card ("the next Attack Card activated"), V Owen's own ("of this unit") (owner, 2026-11-01).
@@ -40,95 +40,66 @@ export default {
     6: { text: 'Each time the Wind Charge card is activated, +20% Damage Amount to Owen for 1 turn.' },
   },
   effects: [
-    // 3-1 and 5-1 raise the card %, like Rossweisse's 5-1 (not unlocked by the owner: Downward Cut 106% = 100% x 1.06)
-    { kind: 'Buff', id: 'p3-1-cut', node: '3-1', name: 'Basic Card Proficiency', category: 'Potential', type: 'Card +', value: '+30%',
-      appliesTo: 'Downward Cut', hitScope: 'All hits', condition: 'Always' },
+    // 5-1 raises the card %, as 3-1's +30% does (like Rossweisse's 5-1; not unlocked by the owner: Downward Cut 106% = 100% x 1.06)
     { kind: 'Buff', id: 'p5-1-cut', node: '5-1', name: 'Basic Card Proficiency', category: 'Potential', type: 'Card +', value: '+5%',
       appliesTo: 'Downward Cut', hitScope: 'All hits', condition: 'Always', thresholdStat: 'Health', thresholdBonus: { above: 600, value: '+5%', orEqual: true } },
-    // E1: part of the card's shown %, Shield too: Gale Strike 371% = (300% + 50%) x 1.06, 191% = (130% + 50%) x 1.06
-    { kind: 'Buff', id: 'e1-gale', name: 'E1 Sleeping Memory', category: 'Ego Manifestation', type: 'Card +', value: '+50%',
-      appliesTo: 'Gale Strike', hitScope: 'All hits', condition: 'Always', egoLevel: 1 },
-    // E4: Raging Storm 300% = 250% + 50% (an Ego skill has no upgrade)
-    { kind: 'Buff', id: 'e4-storm', name: 'E4 Inner Memory', category: 'Ego Manifestation', type: 'Base %', value: '+50%',
-      appliesTo: 'Raging Storm', hitScope: 'All hits', condition: 'Always', egoLevel: 4 },
     // E6: "Each time" = a stack per Wind Charge activated that turn (Unconfirmed; in-game test owen-readings)
     { kind: 'Buff', id: 'e6-charge', name: 'E6 Liberated Memory', category: 'Ego Manifestation', value: '+20%',
       appliesTo: 'ALL', hitScope: 'All hits', condition: 'Always', counter: 'Wind Charges this turn', egoLevel: 6 },
   ],
   // Card text: the in-game wording (owner's screenshots, 2026-11-01), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
-    // Ego skill: Prydwen has the base 250%
-    'card-365': { text: '{E4:300%|{250%}} Damage\n{E4:300%|{250%}} Shield' },
-    'card-366': { text: '{100%} Damage' },
-    'card-367': { text: '{100%} Shield' },
 
     // Wind Charge, I–V. The added hits are set on the next Attack Card's play.
-    'card-368': { text: nextAttack, notes: 'Set the next Attack Card\'s hit count on its play' },
-    'card-369': { text: `[Retrieve]\n${nextAttack}`, notes: 'Set the next Attack Card\'s hit count on its play' },
-    'card-370': {
-      text: 'Add 1 Hit(s) to the next Attack Card activated\nDecrease Damage Amount by 25%',
+    'start4': { text: nextAttack, notes: 'Set the next Attack Card\'s hit count on its play' },
+    'start4-ep1': { text: `[Retrieve]\n${nextAttack}`, notes: 'Set the next Attack Card\'s hit count on its play' },
+    'start4-ep2': {
+      
       notes: 'Set the next Attack Card\'s hit count on its play, and switch on Wind Charge II there',
       effects: [cardBuff('decrease', 'Decrease Damage Amount', '-25%', 'Attack', { target: 'allies', counter: 'Wind Charge II', maxStacks: 1 })],
     },
-    'card-371': {
-      text: '[Unique]\nWhen an Attack Card of this unit is activated, 30% chance to add 1 Hit(s)',
-      triggers: [{ card: 'card-371', on: 'Attack', own: true, repeat: true, chance: 0.3 }],
+    'start4-ep3': {
+      
+      triggers: [{ card: 'start4-ep3', on: 'Attack', own: true, repeat: true, chance: 0.3 }],
     },
-    'card-372': { text: '[Unique / Exhaust]\nProc the next Skill Card activated 1 more time(s)' },
-    'card-373': {
-      text: 'Add 3 Hit(s) to the next Attack Card of this unit activated\nDecrease Damage Amount by 50%',
+    'start4-ep5': {
+      
       notes: 'Set the next Attack Card\'s hit count on its play, and switch on Wind Charge V there',
       effects: [cardBuff('decrease', 'Decrease Damage Amount', '-50%', 'Attack', { counter: 'Wind Charge V', maxStacks: 1 })],
     },
-    'card-393': { text: nextAttack },
 
     // Wind Slash, I–V
-    'card-374': { text: '{280%} Damage to all enemies' },
-    'card-375': { text: '{280%} Damage to all enemies' },
-    'card-376': { text: '{150%} Damage × 3' },
-    'card-377': { text: '{280%} Damage to all enemies\nDefeat: Activate effect 1 more time (max 1 time)', notes: 'On a Defeat, add it again as a play' },
-    'card-378': {
-      upgrade: null, notACard: true,
-      text: 'At the start of the turn, decrease AP by 1\nAt the end of the turn, 280% Damage to all enemies',
+    'unique1-ep3': { notes: 'On a Defeat, add it again as a play' },
+    'unique1-ep4': {
+      upgrade: null, notACard: true, 
       notes: 'One play per turn',
     },
-    'card-379': { text: '{280%} Damage to all enemies\nIncrease Tenacity Damage by 100%' },
 
     // Break Armor, I–V
-    'card-380': { text: '{140%} Damage\n2 Vulnerable' },
-    'card-381': {
-      text: '{210%} Damage\nDecrease Fortitude by 4 for 1 turn',
+    'unique2-ep1': {
+      
       notes: 'Switch on Fortitude decreased on the plays after it',
       effects: [cardBuff('fortitude', 'Decrease Fortitude by 4', '+80%', 'ALL', { target: 'enemy', counter: 'Fortitude decreased', maxStacks: 1 })],
     },
-    'card-382': { text: '{140%} Damage\n2 Vulnerable' },
-    'card-383': {
-      text: '{210%} Damage\n2 Vulnerable\nWhen the target is in a Vulnerable state, increase Damage Amount by 30%',
+    'unique2-ep3': {
+      
       effects: [cardBuff('vulnerable', 'When the target is in a Vulnerable state, increase Damage Amount', '30%', 'Break Armor III',
         { counter: 'Target in a Vulnerable state', maxStacks: 1 })],
     },
-    'card-384': {
-      text: '{210%} Damage\n2 Vulnerable\nIf the target has Shield, increase Damage Amount by 30%',
+    'unique2-ep4': {
+      
       effects: [cardBuff('shield', 'If the target has Shield, increase Damage Amount', '30%', 'Break Armor IV',
         { counter: 'Target has Shield', maxStacks: 1 })],
     },
-    'card-385': { text: '{140%} Damage\n3 Vulnerable\nWhen Wind Charge is activated, move this card from Discard Pile to hand' },
 
     // Wind Riding, I–V
-    'card-386': { text: '{150%} Shield\nMove Wind Charge from Discard Pile to hand' },
-    'card-387': { text: '{220%} Shield\nMove 2 card(s) of this unit from Discard Pile to hand' },
     // The import's 120% is the hit each Wind Charge sets off; the card itself deals none
-    'card-388': {
-      pct: 0, hits: 0,
-      text: 'When Wind Charge is activated, 120% Shield\n120% Damage to all enemies',
+    'unique3-ep2': {
+      pct: 0, hits: 0, 
       triggers: [{ card: 'wind-riding-hit', on: windCharge }],
     },
-    'card-389': { text: `{150%} Shield\n${nextAttack}`, notes: 'Set the next Attack Card\'s hit count on its play' },
-    'card-390': { text: '{220%} Shield\n3 Damage Reduction' },
-    // Prydwen: "activate this card 1 more time"
-    'card-391': { text: '{220%} Shield\nIf Wind Charge is activated this turn, gain additional {220%} Shield' },
+    'unique3-ep3': { text: `{150%} Shield\n${nextAttack}`, notes: 'Set the next Attack Card\'s hit count on its play' },
 
-    'card-392': { text: '{300%} Damage\n{130%} Shield' },
   },
   extraCards: [
     effectHit('wind-riding-hit', 'Wind Riding II (Wind Charge activated)', 1.2, 'When Wind Charge is activated, 120% Damage to all enemies',

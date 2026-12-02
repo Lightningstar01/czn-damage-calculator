@@ -1,4 +1,4 @@
-// Kayron: our additions to the Prydwen import (src/data/prydwen/kayron.json). Card keys are the import's ids.
+// Kayron: our additions to the card import (src/data/kits/kayron.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // The owner doesn't have Kayron (screenshots of the locked character, 2026-11-09): Lv. 1, every Potential at 0, Ego level 0, so every
 // in-game % is the base %. Owner's answers (2026-11-09):
@@ -11,8 +11,8 @@
 import type { CharacterAdditions } from '../../engine/types'
 import { cardBuff, EGO_POTENTIALS_PLUS_3, effectHits } from '../helpers'
 
-const FUTILITY = 'card-215'
-const FUTILITY_100 = 'card-216'
+const FUTILITY = 'created4'
+const FUTILITY_100 = 'created1'
 const FUTILITY_150 = 'futility-150'
 const FUTILITY_200 = 'futility-200'
 const FUTILITY_ART = 'cards/kayron/abnormal_curse_00067.webp'
@@ -54,78 +54,67 @@ export default {
     6: { text: 'Each time a Futility card is created, 50% chance to apply 1 random effect among Vulnerable, Weaken, or Impair to a random enemy' },
   },
   effects: [
-    // 3-1 Basic Card Proficiency: "+50% Damage and Heal Amounts to Elimination and Sphere", part of the card % like other Potential "+X%" (Card +)
-    { kind: 'Buff', id: 'p3-1-basic', node: '3-1', name: 'Basic Card Proficiency', category: 'Potential', type: 'Card +', value: '+50%',
-      appliesTo: 'Elimination/Sphere', hitScope: 'All hits', condition: 'Always' },
-    // 5-1 Basic Card Proficiency: as Chizuru's 5-1 (Prydwen: "Destruction Damage"; in game: Elimination)
+    // 5-1 Basic Card Proficiency: as Chizuru's 5-1 (in game: Elimination)
     { kind: 'Buff', id: 'p5-1-elimination', node: '5-1', name: 'Basic Card Proficiency', category: 'Potential', type: 'Card +', value: '+5%',
       appliesTo: 'Elimination', hitScope: 'All hits', condition: 'Always', thresholdBonus: { above: 500, value: '+5%', orEqual: true } },
     // 7 Unique Stat Upgrade: Critical Damage from Attack 600, as Rin's Critical Chance node 7 (Unconfirmed: whether the stats screen shows it)
     { kind: 'Buff', id: 'p7-crit-dmg', node: '7', name: 'Unique Stat Upgrade', category: 'Potential', type: 'Crit DMG', value: '5%', appliesTo: 'ALL',
       hitScope: 'All hits', condition: 'Always', thresholdMin: 600, thresholdBonus: { above: 600, value: '1%', every: 40, max: '10%' } },
     // E4 Inner Memory: "+10% Damage Amount to Kayron's Attack Cards" per Echo of Paradox (one per Futility Exhausted, max 3; the game names no
-    // duration, Prydwen "for 1 turn"): set on each play
+    // duration): set on each play
     { kind: 'Buff', id: 'e4-paradox', name: 'E4 Echo of Paradox', category: 'Ego Manifestation', value: '+10%', appliesTo: 'Attack',
       hitScope: 'All hits', condition: 'Always', counter: 'Echo of Paradox', maxStacks: 3, egoLevel: 4 },
   ],
   // Card text: the in-game wording (owner's screenshots, 2026-11-09), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: "+80% base Damage Amount for each Exhausted" Futility in hand (E3 adds the Graveyard's: same count)
-    'card-187': {
+    'ego-skill': {
       ...createsFutility,
       text: '{200%} Damage to all enemies\nExhaust all Futility in hand\n+80% base Damage Amount for each Exhausted',
       effects: [cardBuff('exhausted', 'base Damage Amount for each Exhausted', '+80%', 'Rift of Nothingness',
         { type: 'Base %', counter: EXHAUSTED_NOW, maxStacks: 20 })],
     },
-    'card-188': { ...createsFutility, text: '{100%} Damage{P3-1:\nCreate 1 Futility}' },
-    'card-189': { ...createsFutility, text: 'Heal {100%}{P3-1:\nCreate 1 Futility}' },
+    'start1': { ...createsFutility },
+    'start3': { ...createsFutility },
 
     // Echo of Futility, I–V
-    'card-190': { ...createsFutility, text: '{320%} Damage\nCreate 2 Futility' },
-    'card-191': { ...createsFutility, text: '{480%} Damage\nCreate 3 Futility' },
-    'card-192': { ...createsFutility, text: '{240%} Damage\nCreate 2 Futility\n+20% base Damage Amount for each Futility Exhausted', effects: perExhausted('+20%', 'Echo of Futility II') },
-    'card-193': { ...createsFutility, text: '{320%} Damage\nCreate 2 Futility\nApply Ephemeral to those cards' },
+    'start4': { ...createsFutility },
+    'start4-ep1': { ...createsFutility },
+    'start4-ep2': { ...createsFutility,  effects: perExhausted('+20%', 'Echo of Futility II') },
+    'start4-ep3': { ...createsFutility },
     // IV: "+150% Damage Amount for each X" (no "base" in game, unlike his other cards): taken as Base %, like Rossweisse's Unbound (Unconfirmed)
-    'card-194': {
-      ...createsFutility,
-      text: '{150%} Damage\n+150% Damage Amount for each X\nCreate X+1 Futility',
+    'start4-ep4': {
+      ...createsFutility, 
       replaceNotes: true, notes: 'X-cost: set X (AP spent) on each play',
       effects: [cardBuff('x', 'Damage Amount for each X', '+150%', 'Echo of Futility IV', { type: 'Base %', counter: 'X', maxStacks: 10 })],
     },
-    'card-195': {
-      ...createsFutility,
-      text: '{150%} Damage\nCreate 2 Futility\n+30% base Damage Amount for each Futility created this battle',
+    'start4-ep5': {
+      ...createsFutility, 
       effects: [cardBuff('created', 'base Damage Amount for each Futility created this battle', '+30%', 'Echo of Futility V',
         { type: 'Base %', counter: 'Futility created this battle', maxStacks: 30 })],
     },
 
     // Brand of Annihilation, I–V (cost changes and V's Agony: text only)
-    'card-196': { text: '{400%} Damage to all enemies\nWhen a card is Exhausted, decrease Cost of this card by 1 for 1 turn until activated' },
-    'card-197': { text: '{600%} Damage to all enemies\nWhen a card is Exhausted, decrease Cost of this card by 1 for 1 turn until activated' },
-    'card-198': { text: '{400%} Damage × 2 to a random enemy\nWhen a card is Exhausted, decrease Cost of this card by 1 for 1 turn until activated' },
-    'card-199': { text: '{600%} Damage to all enemies\nDecrease Cost for each Exhausted Futility' },
-    'card-200': {
-      text: '{300%} Damage to all enemies\n+40% base Damage Amount for each card Exhausted this turn',
+    'unique1-ep4': {
+      
       effects: [cardBuff('exhausted', 'base Damage Amount for each card Exhausted this turn', '+40%', 'Brand of Annihilation IV',
         { type: 'Base %', counter: 'Cards Exhausted this turn', maxStacks: 20 })],
     },
-    'card-201': { text: '{400%} Damage to all enemies\nIf a card was Exhausted this turn, 3 Agony on all enemies' },
 
     // Black Hole, I–V
-    'card-202': { text: '{240%} Damage\n+40% base Damage Amount for each Futility Exhausted', effects: perExhausted('+40%', 'Black Hole') },
-    'card-203': { text: '{360%} Damage\nProc 2 Futility in hand' },
-    'card-204': { text: '{360%} Damage\n+60% base Damage Amount for each Futility Exhausted', effects: perExhausted('+60%', 'Black Hole II') },
+    'unique2': { effects: perExhausted('+40%', 'Black Hole') },
+    'unique2-ep2': { effects: perExhausted('+60%', 'Black Hole II') },
     // III / IV: hits from the Futility Exhausted count (owner, 2026-11-09)
-    'card-205': {
-      text: '{60%} Damage to a random enemy\nAdd 1 Hit for each Exhausted Futility (max 5 times)',
+    'unique2-ep3': {
+      
       counterHits: { counter: EXHAUSTED, hits: 1, per: 1, max: 5 },
     },
-    'card-206': {
-      text: '{300%} Damage\nAdd 1 Hit for each 5 Exhausted Futility (max 2 times)',
+    'unique2-ep4': {
+      
       counterHits: { counter: EXHAUSTED, hits: 1, per: 5, max: 2 },
     },
     // V: an Upgrade, no damage of its own; each Futility Exhausted is a 100% Fixed hit (owner, 2026-11-09)
-    'card-207': {
+    'unique2-ep5': {
       pct: 0, hits: 0, scaling: 'ATK',
       text: 'When Futility is Exhausted, {F100%} Fixed Damage to a random enemy',
       triggers: [
@@ -135,15 +124,13 @@ export default {
     },
 
     // Oath of Vanity, I–V: base, I, II and III change Futility into an Attack (one Futility card each)
-    'card-208': { creates: [FUTILITY_100], text: '[Unique]\nWhen Futility is created, change those cards into 1-Cost Attack Cards with {100%@card-216} Damage and Heal effects' },
-    'card-209': { creates: [FUTILITY_150], text: '[Unique]\nWhen Futility is created, change those cards into 1-Cost Attack Cards with {150%@futility-150} Damage and Heal effects' },
-    'card-210': { creates: [FUTILITY_100], text: '[Unique / Initiation]\nWhen Futility is created, change those cards into 1-Cost Attack Cards with {100%@card-216} Damage and Heal effects' },
-    'card-211': { creates: [FUTILITY_200], text: '[Unique]\nWhen Futility is created, change those cards into 1-Cost Attack Cards with {200%@futility-200} Damage' },
-    'card-212': { text: '[Exhaust / Retain]\nExhaust all Futility, Status Ailment, and Curse Cards in hand\nDraw for each' },
-    'card-213': { text: 'When 2 Futility cards are Exhausted, 2 Agony on all enemies' },
+    'unique3': { creates: [FUTILITY_100], text: '[Unique]\nWhen Futility is created, change those cards into 1-Cost Attack Cards with {100%@created1} Damage and Heal effects' },
+    'unique3-ep1': { creates: [FUTILITY_150], text: '[Unique]\nWhen Futility is created, change those cards into 1-Cost Attack Cards with {150%@futility-150} Damage and Heal effects' },
+    'unique3-ep2': { creates: [FUTILITY_100], text: '[Unique / Initiation]\nWhen Futility is created, change those cards into 1-Cost Attack Cards with {100%@created1} Damage and Heal effects' },
+    'unique3-ep3': { creates: [FUTILITY_200], text: '[Unique]\nWhen Futility is created, change those cards into 1-Cost Attack Cards with {200%@futility-200} Damage' },
 
     // Echoes of True Abyss: "+40 base Damage Amount for each created" (the game drops the %): 3 Futility, 5 from E1 (owner, 2026-11-09)
-    'card-214': {
+    'unique4': {
       ...createsFutility,
       text: '{240%} Damage\nCreate 3 Futility\n+40 base Damage Amount for each created',
       effects: [
@@ -152,7 +139,7 @@ export default {
       ],
     },
 
-    // Futility (generated): the Status Ailment, and the Attack Oath of Vanity / II make (Prydwen: 80%)
+    // Futility (generated): the Status Ailment, and the Attack Oath of Vanity / II make
     [FUTILITY]: { tags: 'Exhaust, Status, Futility', text: '[Exhaust]' },
     [FUTILITY_100]: { name: 'Futility (Oath of Vanity)', tags: 'Exhaust, Futility', pct: 1, text: futilityText(100, true) },
   },

@@ -1,4 +1,4 @@
-// Magna: our additions to the Prydwen import (src/data/prydwen/magna.json). Card keys are the import's ids.
+// Magna: our additions to the card import (src/data/kits/magna.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // A Counterattack is a play of its own, with a switch for the 300% when Shield blocks the whole attack, as Maribell's (owner, 2026-11-01).
 // Absolute Zero's "by 20% for each Counterattack" is one multiplier, x(1 + 20% x N) (owner, 2026-11-08).
@@ -49,68 +49,55 @@ export default {
   ],
   // Card text: the in-game wording (owner's screenshots, 2026-11-08), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
-    'card-93': {
-      text: '{300%} Defense-Based Damage\nIncreases Damage Amount by {E3:30%|20%} for each Counterattack on this unit',
+    'ego-skill': {
+      
       effects: [cardBuff('counterattack', 'Damage Amount for each Counterattack on this unit', '20%', 'Absolute Zero',
         { counter: 'Counterattack owned', maxStacks: 10, egoBelow: 3 })],
     },
-    'card-94': { text: '{100%} Defense-Based Damage\n{P3-1:1 Counterattack}', creates: [COUNTERATTACK] },
-    'card-95': { text: '{100%} Shield\n{P3-1:1 Counterattack}', creates: [COUNTERATTACK] },
+    'start1': { creates: [COUNTERATTACK] },
+    'start2': { creates: [COUNTERATTACK] },
 
-    // Ice Fragment, I-V: 3 Crystallization in game (Prydwen 4; I: 5, Prydwen 6)
-    'card-96': { text: '[Lead]\n3 Crystallization\nAt the start of the turn,\n1 Counterattack', creates: [COUNTERATTACK] },
-    'card-97': { text: '[Lead]\n5 Crystallization\nAt the start of the turn,\n1 Counterattack', creates: [COUNTERATTACK] },
-    'card-98': { text: '[Lead]\n3 Crystallization\nAt the start of the turn,\n2 Counterattack', creates: [COUNTERATTACK] },
-    'card-99': {
-      text: '[Initiation]\n3 Crystallization\nAt the start of the turn, 1 Counterattack\nIncrease Damage Amount by 30% to Counterattacks of this unit',
+    // Ice Fragment, I-V: 3 Crystallization in game (I: 5)
+    'start4': { creates: [COUNTERATTACK] },
+    'start4-ep1': { creates: [COUNTERATTACK] },
+    'start4-ep2': { creates: [COUNTERATTACK] },
+    'start4-ep3': {
+      
       creates: [COUNTERATTACK],
       effects: [cardBuff('counterattacks', 'Damage Amount to Counterattacks of this unit', '30%', 'Counterattack')],
     },
-    // In game 200% at Signature level 1, where the others are raised (and "at the end of the turn", Prydwen "start"): no upgrade
-    'card-100': { text: '[Unique / Lead]\n3 Crystallization\nAt the end of the turn,\n{200%} Defense-Based Damage to all enemies', upgrade: null, notes: 'One play per turn' },
-    // Prydwen: 30%
-    'card-101': {
-      text: '[Lead]\n4 Counterattack\nIncrease Damage Amount of the next Counterattack of this unit activated by 100%',
+    // In game 200% at Signature level 1, where the others are raised (and "at the end of the turn"): no upgrade
+    'start4-ep4': { text: '[Unique / Lead]\n3 Crystallization\nAt the end of the turn,\n{200%} Defense-Based Damage to all enemies', upgrade: null, notes: 'One play per turn' },
+    'start4-ep5': {
+      
       creates: [COUNTERATTACK],
       effects: [cardBuff('next-counterattack', 'Damage Amount of the next Counterattack', '100%', 'Counterattack',
         { counter: 'Ice Fragment V (next Counterattack)', maxStacks: 1 })],
     },
 
     // Glacial Iron Fist, I-V
-    'card-102': { text: '{300%} Defense-Based Damage\n50% DMG-Based Shield' },
-    'card-103': { text: '{450%} Defense-Based Damage\n50% DMG-Based Shield' },
-    'card-104': { text: '{300%} Defense-Based Damage\n3 Vulnerable' },
-    'card-105': {
-      text: '{450%} Defense-Based Damage\nWhen Shield is owned, increases Damage Amount by 50%',
+    'unique1-ep3': {
+      
       effects: [cardBuff('shield', 'Shield owned: Damage Amount', '50%', 'Glacial Iron Fist III', { counter: 'Holding Shield', maxStacks: 1 })],
     },
-    'card-106': { text: '{300%} Defense-Based Damage to all enemies\n50% DMG-Based Shield' },
-    'card-107': { text: '[Exhaust 2]\n{400%} Defense-Based Damage\n50% DMG-Based Shield\n100% Shield Retention for 1 turn' },
 
     // Ice Wall, I-V
-    'card-108': { text: `{200%} Shield\n2 Counterattack\n${ALL_ENEMIES(2)}`, creates: [COUNTERATTACK] },
-    'card-109': { text: `{300%} Shield\n3 Counterattack\n${ALL_ENEMIES(2)}`, creates: [COUNTERATTACK] },
-    // Prydwen: 3 Counterattack, all enemies for 1 turn
-    'card-110': { text: '{300%} Shield\n2 Counterattack\n+30% Shield Gain Amount for each Counterattack of this unit', creates: [COUNTERATTACK] },
-    'card-111': { text: '[Lead]\n{200%} Shield\nSet the target of Counterattack to all enemies' },
+    'unique2': { text: `{200%} Shield\n2 Counterattack\n${ALL_ENEMIES(2)}`, creates: [COUNTERATTACK] },
+    'unique2-ep1': { text: `{300%} Shield\n3 Counterattack\n${ALL_ENEMIES(2)}`, creates: [COUNTERATTACK] },
+    'unique2-ep2': { creates: [COUNTERATTACK] },
     // Fixed Damage = Shield held (Maribell's Shelter Strike); the Shield % is raised by the upgrade, the Fixed Damage isn't (potentialFixed)
-    'card-112': {
-      text: '{200%} Shield\nInflict Fixed Damage to all enemies equal to Shield held',
+    'unique2-ep4': {
+      
       scaling: 'Fixed', pct: 1, hits: 1, fixedOf: 'Shield owned',
     },
-    'card-113': { text: `{200%} Shield\n3 Counterattack\n${ALL_ENEMIES(3)}`, creates: [COUNTERATTACK] },
+    'unique2-ep5': { text: `{200%} Shield\n3 Counterattack\n${ALL_ENEMIES(3)}`, creates: [COUNTERATTACK] },
 
     // Frost Charge, I-V
-    'card-114': { text: '{140%} Shield\n3 Vulnerable to all enemies' },
-    'card-115': { text: '{210%} Shield\n3 Vulnerable to all enemies\n+60% base Shield Gain Amount for each enemy present' },
-    'card-116': { text: '{210%} Shield\n4 Vulnerable to all enemies' },
-    // Prydwen: no Crystallization, 2 Vulnerable
-    'card-117': { text: '4 Crystallization\n3 Vulnerable to targets hit by Counterattack' },
-    'card-118': { text: '{100%} Defense-Based Damage x 3 to random enemies\n1 Vulnerable to targets that were Hit' },
-    'card-119': { text: '3 Vulnerable to all enemies\n3 Counterattack', creates: [COUNTERATTACK] },
+    'unique3-ep4': { text: '{100%} Defense-Based Damage x 3 to random enemies\n1 Vulnerable to targets that were Hit' },
+    'unique3-ep5': { creates: [COUNTERATTACK] },
 
     // E1: Initiation and +1 Crystallization (2 -> 3)
-    'card-120': { text: '[Lead{E1: / Initiation}]\n{E1:3|2} Crystallization\nWhen Shield is gained, 1 Counterattack', creates: [COUNTERATTACK] },
+    'unique4': { creates: [COUNTERATTACK] },
   },
   extraCards: [
     counterHit(COUNTERATTACK, 'Counterattack', 1.5,

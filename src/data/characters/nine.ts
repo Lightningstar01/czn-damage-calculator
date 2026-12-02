@@ -1,4 +1,4 @@
-// Nine: our additions to the Prydwen import (src/data/prydwen/nine.json). Card keys are the import's ids.
+// Nine: our additions to the card import (src/data/kits/nine.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Honed Edge, Experienced Strike's and node 3-1's Exhaust card buffs reach only Nine's cards (owner, 2026-11-01; Unconfirmed in game).
 // Honed Edge+ reaches allies' Attack Cards (owner's wording, 2026-11-01).
@@ -45,17 +45,12 @@ export default {
     6: { text: 'When Hew cards are activated, inflict Fixed Damage equal to 25% of the Damage dealt to the target (this Damage cannot inflict a Critical Hit).' },
   },
   effects: [
-    // 3-1 and 5-1 are part of the in-game Slash % (Card +, unconfirmed for Nine: in-game test nine-readings)
-    { kind: 'Buff', id: 'p3-1-slash', node: '3-1', name: 'Basic Card Proficiency', category: 'Potential', type: 'Card +', value: '+30%',
-      appliesTo: 'Slash', hitScope: 'All hits', condition: 'Always' },
     { kind: 'Buff', id: 'p3-1-exhaust', node: '3-1', name: 'Slash: Damage Amount of Exhaust cards', category: 'Potential', value: '15%',
       appliesTo: 'Exhaust', hitScope: 'All hits', condition: 'Always', maxStacks: 2, counter: 'Slash (Exhaust cards)' },
+    // 5-1 is part of the in-game Slash %, like 3-1's +30% (Card +, unconfirmed for Nine: in-game test nine-readings)
     { kind: 'Buff', id: 'p5-1-slash', node: '5-1', name: 'Basic Card Proficiency', category: 'Potential', type: 'Card +', value: '+5%',
       appliesTo: 'Slash', hitScope: 'All hits', condition: 'Always', thresholdStat: 'Defense', thresholdBonus: { above: 250, value: '+5%', orEqual: true } },
     // 7's Order Damage is on the stats screen, as every character's attribute node 7 is, so nothing is added on top (owner, 2026-11-08)
-    // E3: Base %, as Card + only reaches cards with an upgrade and the Ego skill has none
-    { kind: 'Buff', id: 'e3-ego', name: 'E3 Vivid Memory', category: 'Ego Manifestation', type: 'Base %', value: '+150%',
-      appliesTo: 'Reflection: Zero', hitScope: 'All hits', condition: 'Always', egoLevel: 3 },
     { kind: 'Buff', id: 'e3-cost', name: 'E3 Vivid Memory: combined Cost', category: 'Ego Manifestation', value: '+50%',
       appliesTo: 'Reflection: Zero', hitScope: 'All hits', condition: 'Always', counter: 'Combined Cost (2 highest)', egoLevel: 3 },
     { kind: 'Buff', id: 'e4-improvisation', name: 'E4 Improvisation', category: 'Ego Manifestation', value: '+50%',
@@ -63,110 +58,107 @@ export default {
   ],
   // Card text: the in-game wording (owner's screenshots, 2026-11-01), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
-    'card-884': {
-      text: '{E3:{400%}|{250%}} Defense-Based Damage to all enemies\n+{E3:100|50}% Damage Amount for each point of the combined Cost of the 2 highest-Cost cards, then Exhaust those cards',
+    'ego-skill': {
+      
       effects: [cardBuff('cost', 'Damage Amount for each point of the combined Cost', '+50%', 'Reflection: Zero', { counter: 'Combined Cost (2 highest)' })],
     },
-    'card-885': { text: '{100%} Defense-Based Damage\n{P3-1:Increase Damage Amount of Exhaust cards by 15% for 1 turn (max 2 stacks)}' },
-    'card-886': { text: '{100%} Shield', notes: 'Shield only, no damage' },
+    'start1': { text: '{100%} Defense-Based Damage\n{P3-1:Increase Damage Amount of Exhaust cards by 15% for 1 turn (max 2 stacks)}' },
+    'start3': { notes: 'Shield only, no damage' },
 
     // Hew and its levels, then the epiphanies'
-    'card-887': { creates: ['card-912', 'card-913', 'card-914'], text: hewText('Unique / Initiation / Exhaust / Ephemeral', 350, '', next('Hew Lv. 1')) },
-    'card-888': { creates: ['card-915', 'card-916', 'card-917'], text: hewText('Unique / Initiation / Exhaust / Ephemeral', 400, SHIELD, next('Hew (Ironclad) Lv. 1')) },
-    'card-889': {
-      creates: ['card-918', 'card-919', 'card-920', 'card-921', 'card-922'],
+    'start4': { creates: ['start4-plus', 'start4-plus2', 'start4-plus3'], text: hewText('Unique / Initiation / Exhaust / Ephemeral', 350, '', next('Hew Lv. 1')) },
+    'start4-ep1': { creates: ['start4-ep1-plus', 'start4-ep1-plus2', 'start4-ep1-plus3'], text: hewText('Unique / Initiation / Exhaust / Ephemeral', 400, SHIELD, next('Hew (Ironclad) Lv. 1')) },
+    'start4-ep2': {
+      creates: ['start4-ep2-plus', 'start4-ep2-plus2', 'start4-ep2-plus3', 'start4-ep2-plus4', 'start4-ep2-plus5'],
       text: hewText('Unique / Initiation / Exhaust / Ephemeral', 300, '', next('Hew (Extreme) Lv. 1')),
     },
-    'card-890': { creates: ['card-923', 'card-924', 'card-925'], text: hewText('Unique / Initiation / Ignition / Exhaust / Retain', 400, '', next('Hew (Flash) Lv. 1')) },
-    'card-891': {
-      creates: ['card-926', 'card-927', 'card-928'],
+    'start4-ep3': { creates: ['start4-ep3-plus', 'start4-ep3-plus2', 'start4-ep3-plus3'], text: hewText('Unique / Initiation / Ignition / Exhaust / Retain', 400, '', next('Hew (Flash) Lv. 1')) },
+    'start4-ep4': {
+      creates: ['start4-ep4-plus', 'start4-ep4-plus2', 'start4-ep4-plus3'],
       text: hewText('Unique / Initiation / Exhaust / Ephemeral', 400, MASSACRE, next('Hew (Massacre) Lv. 1')),
       effects: [cardBuff('targets', 'Decrease Damage Amount for each target', '-10%', 'Hew (Massacre)/Hew (Massacre) Lv. 1/Hew (Massacre) Lv. 2/Hew (Massacre) Lv. 3')],
     },
-    'card-892': {
-      creates: ['card-929', 'card-930', 'card-931'], notes: 'Add one play per proc',
+    'start4-ep5': {
+      creates: ['start4-ep5-plus', 'start4-ep5-plus2', 'start4-ep5-plus3'], notes: 'Add one play per proc',
       text: hewText('Unique / Initiation / Exhaust / Retain', 400, AMBUSH, next('Hew (Ambush) Lv. 1')),
     },
-    'card-912': { text: hewText('Unique / Exhaust / Ephemeral', 420, '', next('Hew Lv. 2')) },
-    'card-913': { text: hewText('Unique / Exhaust / Ephemeral', 500, '', next('Hew Lv. 3')) },
-    'card-914': { text: hewText('Unique / Exhaust / Retain', 600, '', again('Hew')) },
-    'card-915': { text: hewText('Unique / Exhaust / Ephemeral', 480, SHIELD, next('Hew (Ironclad) Lv. 2')) },
-    'card-916': { text: hewText('Unique / Exhaust / Ephemeral', 580, SHIELD, next('Hew (Ironclad) Lv. 3')) },
-    'card-917': { text: hewText('Unique / Exhaust / Retain', 700, SHIELD, again('Hew (Ironclad)')) },
-    'card-918': { text: hewText('Unique / Exhaust / Ephemeral', 360, '', next('Hew (Extreme) Lv. 2')) },
-    'card-919': { text: hewText('Unique / Exhaust / Ephemeral', 420, '', next('Hew (Extreme) Lv. 3')) },
-    'card-920': { text: hewText('Unique / Exhaust / Ephemeral', 550, '', next('Hew (Extreme) Lv. 4')) },
-    'card-921': { text: hewText('Unique / Exhaust / Ephemeral', 680, '', next('Hew (Extreme) Lv. 5')) },
-    'card-922': { text: hewText('Unique / Exhaust / Retain', 1000, '', again('Hew (Extreme)')) },
-    'card-923': { text: hewText('Unique / Ignition / Exhaust / Retain', 480, '', next('Hew (Flash) Lv. 2')) },
-    'card-924': { text: hewText('Unique / Ignition / Exhaust / Retain', 580, '', next('Hew (Flash) Lv. 3')) },
-    'card-925': { text: hewText('Unique / Ignition / Exhaust / Retain', 700, '', again('Hew (Flash)')) },
-    'card-926': { text: hewText('Unique / Exhaust / Ephemeral', 480, MASSACRE, next('Hew (Massacre) Lv. 2')) },
-    'card-927': { text: hewText('Unique / Exhaust / Ephemeral', 580, MASSACRE, next('Hew (Massacre) Lv. 3')) },
-    'card-928': { text: hewText('Unique / Exhaust / Retain', 700, MASSACRE, again('Hew (Massacre)')) },
-    'card-929': { text: hewText('Unique / Exhaust / Retain', 480, AMBUSH, next('Hew (Ambush) Lv. 2')), notes: 'Add one play per proc' },
-    'card-930': { text: hewText('Unique / Exhaust / Retain', 580, AMBUSH, next('Hew (Ambush) Lv. 3')), notes: 'Add one play per proc' },
-    'card-931': { text: hewText('Unique / Exhaust / Retain', 700, AMBUSH, again('Hew (Ambush)')), notes: 'Add one play per proc' },
+    'start4-plus': { text: hewText('Unique / Exhaust / Ephemeral', 420, '', next('Hew Lv. 2')) },
+    'start4-plus2': { text: hewText('Unique / Exhaust / Ephemeral', 500, '', next('Hew Lv. 3')) },
+    'start4-plus3': { text: hewText('Unique / Exhaust / Retain', 600, '', again('Hew')) },
+    'start4-ep1-plus': { text: hewText('Unique / Exhaust / Ephemeral', 480, SHIELD, next('Hew (Ironclad) Lv. 2')) },
+    'start4-ep1-plus2': { text: hewText('Unique / Exhaust / Ephemeral', 580, SHIELD, next('Hew (Ironclad) Lv. 3')) },
+    'start4-ep1-plus3': { text: hewText('Unique / Exhaust / Retain', 700, SHIELD, again('Hew (Ironclad)')) },
+    'start4-ep2-plus': { text: hewText('Unique / Exhaust / Ephemeral', 360, '', next('Hew (Extreme) Lv. 2')) },
+    'start4-ep2-plus2': { text: hewText('Unique / Exhaust / Ephemeral', 420, '', next('Hew (Extreme) Lv. 3')) },
+    'start4-ep2-plus3': { text: hewText('Unique / Exhaust / Ephemeral', 550, '', next('Hew (Extreme) Lv. 4')) },
+    'start4-ep2-plus4': { text: hewText('Unique / Exhaust / Ephemeral', 680, '', next('Hew (Extreme) Lv. 5')) },
+    'start4-ep2-plus5': { text: hewText('Unique / Exhaust / Retain', 1000, '', again('Hew (Extreme)')) },
+    'start4-ep3-plus': { text: hewText('Unique / Ignition / Exhaust / Retain', 480, '', next('Hew (Flash) Lv. 2')) },
+    'start4-ep3-plus2': { text: hewText('Unique / Ignition / Exhaust / Retain', 580, '', next('Hew (Flash) Lv. 3')) },
+    'start4-ep3-plus3': { text: hewText('Unique / Ignition / Exhaust / Retain', 700, '', again('Hew (Flash)')) },
+    'start4-ep4-plus': { text: hewText('Unique / Exhaust / Ephemeral', 480, MASSACRE, next('Hew (Massacre) Lv. 2')) },
+    'start4-ep4-plus2': { text: hewText('Unique / Exhaust / Ephemeral', 580, MASSACRE, next('Hew (Massacre) Lv. 3')) },
+    'start4-ep4-plus3': { text: hewText('Unique / Exhaust / Retain', 700, MASSACRE, again('Hew (Massacre)')) },
+    'start4-ep5-plus': { text: hewText('Unique / Exhaust / Retain', 480, AMBUSH, next('Hew (Ambush) Lv. 2')), notes: 'Add one play per proc' },
+    'start4-ep5-plus2': { text: hewText('Unique / Exhaust / Retain', 580, AMBUSH, next('Hew (Ambush) Lv. 3')), notes: 'Add one play per proc' },
+    'start4-ep5-plus3': { text: hewText('Unique / Exhaust / Retain', 700, AMBUSH, again('Hew (Ambush)')), notes: 'Add one play per proc' },
 
-    // Experienced Strike, I–V. Prydwen's base says "Exhaust Pile cards"; in game "Exhaust cards"
-    'card-893': {
-      text: '{140%} Defense-Based Damage\n20% DMG-Based Shield\nIncrease Damage Amount of Exhaust cards by 20% for 1 turn',
+    // Experienced Strike, I–V. In game "Exhaust cards"
+    'unique1': {
+      
       effects: [exhaustCards('20%')],
     },
-    'card-894': {
-      text: '{210%} Defense-Based Damage\n20% DMG-Based Shield\nIncrease Damage Amount of Exhaust cards by 30% for 1 turn',
+    'unique1-ep1': {
+      
       effects: [exhaustCards('30%')],
     },
-    'card-895': {
-      text: '{210%} Defense-Based Damage\n20% DMG-Based Shield\nIf a card was Exhausted this turn, increase Damage Amount of this card by 30% for 1 turn until activated',
+    'unique1-ep2': {
+      
       effects: [cardBuff('exhausted', 'Damage Amount of this card if a card was Exhausted this turn', '30%', 'Experienced Strike II', { maxStacks: 1, counter: 'A card was Exhausted this turn' })],
     },
-    'card-896': { text: '{210%} Defense-Based Damage\n20% DMG-Based Shield\nIncrease Shield Gain Amount of Skill Cards by 30% for 1 turn' },
-    'card-897': {
-      text: '{140%} Defense-Based Damage\n20% DMG-Based Shield\n+60% Damage Amount for each Exhaust card in hand',
+    'unique1-ep4': {
+      
       effects: [cardBuff('in-hand', 'Damage Amount for each Exhaust card in hand', '+60%', 'Experienced Strike IV', { counter: 'Exhaust cards in hand' })],
     },
-    'card-898': { text: '{210%} Defense-Based Damage\n20% DMG-Based Shield\nFor 1 turn, when an Exhaust card is activated, 1 Counterattack' },
 
     // Fatal Strike, I–V
-    'card-899': {
-      text: '{140%} Defense-Based Damage\nIncrease Damage Amount by 20% for each Cost of the highest-Cost Exhaust card in hand, then Exhaust that card',
+    'unique2': {
+      
       effects: [cardBuff('cost', 'Damage Amount for each Cost of the highest-Cost Exhaust card in hand', '20%', 'Fatal Strike', { counter: 'Cost of highest-Cost Exhaust card in hand' })],
     },
-    'card-900': {
-      text: '{210%} Defense-Based Damage\nIncrease Damage Amount by 30% for each Cost of the highest-Cost Exhaust card in hand, then Exhaust that card',
+    'unique2-ep1': {
+      
       effects: [cardBuff('cost', 'Damage Amount for each Cost of the highest-Cost Exhaust card in hand', '30%', 'Fatal Strike I', { counter: 'Cost of highest-Cost Exhaust card in hand' })],
     },
-    'card-901': {
-      text: '{260%} Defense-Based Damage\nIncrease Damage Amount by 20% for each Cost of the highest-Cost card in hand',
+    'unique2-ep2': {
+      
       effects: [cardBuff('cost', 'Damage Amount for each Cost of the highest-Cost card in hand', '20%', 'Fatal Strike II', { counter: 'Cost of highest-Cost card in hand' })],
     },
-    'card-902': { text: '[Unique / Ignition / Retain]\nChange Hew in hand to its final level' },
-    'card-903': {
-      text: 'Exhaust 2 random Exhaust cards of other Combatants in hand\nFor each card Exhausted through this ability, increase Damage Amount of the next activated Attack Card of this unit by 30% until activated',
+    'unique2-ep4': {
+      
       effects: [cardBuff('next-attack', 'Damage Amount of the next activated Attack Card', '30%', 'Attack', { maxStacks: 2, counter: 'Fatal Strike IV (cards Exhausted)' })],
     },
-    'card-904': {
-      text: '[Retain]\n{210%} Defense-Based Damage\nIncrease Damage Amount by 80% for each ally owning Counterattack',
+    'unique2-ep5': {
+      
       effects: [cardBuff('counterattack', 'Damage Amount for each ally owning Counterattack', '80%', 'Fatal Strike V', { counter: 'Allies owning Counterattack' })],
     },
 
     // Counterblade, I–V
-    'card-905': { text: '[Unique]\nWhen Shield is gained through an ability, 1 Honed Edge', effects: [honedEdge] },
-    'card-906': { text: '[Unique]\nWhen a card is Exhausted, 1 Honed Edge', effects: [honedEdge] },
-    'card-907': { text: '[Unique]\nIncrease Shield Gain Amount by 15%, and when Shield is gained through an ability, 1 Honed Edge', effects: [honedEdge] },
-    'card-908': { text: '[Initiation / Unique]\nWhen Shield is gained through an ability, 1 Honed Edge', effects: [honedEdge] },
+    'unique3': { effects: [honedEdge] },
+    'unique3-ep1': { effects: [honedEdge] },
+    'unique3-ep2': { effects: [honedEdge] },
+    'unique3-ep3': { effects: [honedEdge] },
     // Honed Edge+ (owner's wording, 2026-11-01): "Increase Defense-Based Damage Amount of Attack Cards of allies by 20% for 1 turn (max 3 stacks)"
-    'card-909': {
-      text: '[Unique]\nWhen Counterattack is gained, 1 Honed Edge+',
+    'unique3-ep4': {
+      
       effects: [cardBuff('honed-edge-plus', 'Honed Edge+: Defense-Based Damage Amount of Attack Cards of allies', '20%', 'Defense-Based & Attack',
         { target: 'allies', maxStacks: 3, counter: 'Honed Edge+' })],
     },
-    'card-910': { text: '[Unique]\nAt the start of the turn, proc the Hew card in hand 1 times', notes: 'Add one play of Hew per proc' },
+    'unique3-ep5': { notes: 'Add one play of Hew per proc' },
 
-    'card-911': { text: 'Proc 1 highest-Cost Attack Card(s) of this unit in hand, then Exhaust those cards', notes: 'Add the procced card as a play' },
+    'unique4': { text: 'Proc 1 highest-Cost Attack Card(s) of this unit in hand, then Exhaust those cards', notes: 'Add the procced card as a play' },
 
-    // E2. No screenshot of the card: its text is E2's, its keywords Prydwen's
-    'card-932': { egoLevel: 2, text: '[Exhaust 2 / Retrieve / Retain]\n1 Vulnerable\n1 Tenacity Damage', notes: 'Switch Vulnerable on for the plays it reaches' },
+    // E2. No screenshot of the card: its text is E2's, its keywords the imported ones
+    'card1': { egoLevel: 2, text: '[Exhaust 2 / Retrieve / Retain]\n1 Vulnerable\n1 Tenacity Damage', notes: 'Switch Vulnerable on for the plays it reaches' },
   },
 } satisfies CharacterAdditions

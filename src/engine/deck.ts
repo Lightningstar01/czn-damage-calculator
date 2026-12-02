@@ -48,8 +48,12 @@ export function presetTags(p: CardPreset, nodeOn: NodeOn = allNodesOn): string {
 export const counterHitsList = (card: { counterHits?: CounterHits | CounterHits[] } | undefined): CounterHits[] =>
   card?.counterHits === undefined ? [] : Array.isArray(card.counterHits) ? card.counterHits : [card.counterHits]
 
-export function presetCard(p: CardPreset, element: Element, id: string, nodeOn: NodeOn = allNodesOn): Card {
-  const changed = Object.entries(p.nodeCard ?? {}).filter(([node]) => nodeOn(node)).map(([, fields]) => fields)
+/** egoLevel: the build's Manifest Ego level, for the card's egoCard numbers. */
+export function presetCard(p: CardPreset, element: Element, id: string, nodeOn: NodeOn = allNodesOn, egoLevel = 0): Card {
+  const changed = [
+    ...Object.entries(p.nodeCard ?? {}).filter(([node]) => nodeOn(node)).map(([, fields]) => fields),
+    ...Object.entries(p.egoCard ?? {}).filter(([level]) => egoLevel >= Number(level)).sort(([a], [b]) => Number(a) - Number(b)).map(([, fields]) => fields),
+  ]
   const targets = p.targets ?? cardTargets(p.text ?? '')
   return {
     id, name: p.name, cardType: p.cardType, element: p.element ?? element, cost: p.cost ?? null, tags: presetTags(p, nodeOn),
@@ -77,7 +81,7 @@ export function deckItems(ch: CharacterPreset | undefined, picked: DeckCard[], n
   const bring = (p: CardPreset, by: string) => {
     if (brought.has(p.id)) return
     brought.add(p.id)
-    out.push({ card: presetCard(p, element, AUTO + p.id, nodeOn), preset: p, createdBy: by })
+    out.push({ card: presetCard(p, element, AUTO + p.id, nodeOn, egoLevel), preset: p, createdBy: by })
     bringCreated(p)
   }
   for (const p of all) if (p.category === 'Ego Skill') bring(p, 'Auto')
@@ -90,7 +94,7 @@ export function deckItems(ch: CharacterPreset | undefined, picked: DeckCard[], n
     }
     const p = d.preset ? byId.get(d.preset) : undefined
     if (!p) continue
-    out.push({ card: presetCard(p, element, d.id, nodeOn), preset: p, entry: d.id })
+    out.push({ card: presetCard(p, element, d.id, nodeOn, egoLevel), preset: p, entry: d.id })
     bringCreated(p)
   }
   return out

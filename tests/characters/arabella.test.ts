@@ -24,7 +24,7 @@ describe('Arabella', () => {
   /** One play's damage; the deck holds the card, and the Ego skill brings Fracture. */
   const play = (cardId: string, stacks: Record<string, number> = {}, tweak: (a: B) => void = () => {}, extra: Record<string, unknown> = {}) => {
     const { a } = ownerBuild()
-    a.deck = [{ id: 'd', preset: cardId.startsWith(AUTO) ? 'card-1296' : cardId }]
+    a.deck = [{ id: 'd', preset: cardId.startsWith(AUTO) ? 'start1' : cardId }]
     a.rotation = [{ cardId: cardId.startsWith(AUTO) ? cardId : 'd', stacks, ...extra }]
     tweak(a)
     return computeBuild(PRESETS, 'Arabella', a, settings)
@@ -42,20 +42,20 @@ describe('Arabella', () => {
       const buffs = activeBuffs(PRESETS, 'Arabella', a, gameSettings)
       return renderCardText(p.text, { egoLevel: a.egoLevel, nodeOn: (n) => n !== '5-1', pct: (base, fixed) => shownPct(base, c, a, arabella, buffs, gameSettings, fixed) })
     }
-    expect(text('card-1295')).toBe("600% Damage\nFor 2 turn(s), inflict Fixed Damage to the target equal to 30% of Damage Amount taken by all enemies\n(cannot exceed 1000% of Arabella's Attack per turn)")
-    expect(text('card-1296')).toBe('61% Damage to all enemies\n1 Fracture')
-    expect(text('card-1297')).toBe('102% Shield')
-    expect(text('card-1298')).toBe('[Lead]\n47% Damage and 2 Fracture to all enemies\n4 Fracture to the enemy with the highest HP')
-    for (const id of ['card-1299', 'card-1300', 'card-1301', 'card-1302', 'card-1303', 'card-1311', 'card-1312', 'card-1314', 'card-1316', 'card-1321']) {
+    expect(text('ego-skill')).toBe("600% Damage\nFor 2 turn(s), inflict Fixed Damage to the target equal to 30% of Damage Amount taken by all enemies\n(cannot exceed 1000% of Arabella's Attack per turn)")
+    expect(text('start1')).toBe('61% Damage to all enemies\n1 Fracture')
+    expect(text('start3')).toBe('102% Shield')
+    expect(text('start4')).toBe('[Lead]\n47% Damage and 2 Fracture to all enemies\n4 Fracture to the enemy with the highest HP')
+    for (const id of ['start4-ep1', 'start4-ep2', 'start4-ep3', 'start4-ep4', 'start4-ep5', 'unique2-ep1', 'unique2-ep2', 'unique2-ep4', 'unique3', 'unique3-ep5']) {
       expect(text(id)).toContain('71% Damage')
     }
-    expect(text('card-1313')).toContain('425% Damage and 2 Fracture to all enemies')
-    expect(text('card-1315')).toContain('118% Damage to all enemies')
-    expect(text('card-1317')).toContain('118% Damage')
-    expect(text('card-1318')).toContain('71% Damage × 4')
-    expect(text('card-1319')).toContain('283% Damage')
-    expect(text('card-1320')).toBe('[Lead]\n47% Damage × 4 to random enemies\n2 Fracture on each Hit\nEfficiency: Add 1 Hit')
-    expect(text('card-1322')).toBe('[Unique]\n236% Damage to all enemies\nIncrease Damage Amount by 15% for each type of harmful effect the target has (max 120%)\nFracture Amplification: 2x base Damage Amount')
+    expect(text('unique2-ep3')).toContain('425% Damage and 2 Fracture to all enemies')
+    expect(text('unique2-ep5')).toContain('118% Damage to all enemies')
+    expect(text('unique3-ep1')).toContain('118% Damage')
+    expect(text('unique3-ep2')).toContain('71% Damage × 4')
+    expect(text('unique3-ep3')).toContain('283% Damage')
+    expect(text('unique3-ep4')).toBe('[Lead]\n47% Damage × 4 to random enemies\n2 Fracture on each Hit\nEfficiency: Add 1 Hit')
+    expect(text('unique4')).toBe('[Unique]\n236% Damage to all enemies\nIncrease Damage Amount by 15% for each type of harmful effect the target has (max 120%)\nFracture Amplification: 2x base Damage Amount')
     expect(text('fracture')).toContain('40% DoT for each Fracture')
   })
 
@@ -80,7 +80,7 @@ describe('Arabella', () => {
     })
     it("Observer's Pleasure IV's +80% to this unit reaches it; Attack Card buffs don't", () => {
       const r = tick(10, { "Observer's Pleasure IV": 1, 'Scream For Me II': 1 }, (a) => {
-        a.deck.push({ id: 'o', preset: 'card-1308' }, { id: 's', preset: 'card-1300' })
+        a.deck.push({ id: 'o', preset: 'unique1-ep4' }, { id: 's', preset: 'start4-ep2' })
       })
       expect(r.nonCrit).toBeCloseTo((10 * 0.4 + 0.8) * ATK * 1.327)
     })
@@ -99,34 +99,34 @@ describe('Arabella', () => {
 
   describe('The Art of Unmaking', () => {
     it('by 15% per harmful effect type (max 8 types = 120%), 2x base with Fracture Amplification', () => {
-      expect(play('card-1322').nonCrit).toBeCloseTo(2.36 * ATK)
-      expect(play('card-1322', { 'Harmful effect types on target': 3 }).nonCrit).toBeCloseTo(2.36 * 1.45 * ATK)
-      expect(play('card-1322', { 'Harmful effect types on target': 9 }).nonCrit).toBeCloseTo(2.36 * 2.2 * ATK)
-      expect(play('card-1322', { 'Fracture Amplification on target': 1 }).nonCrit).toBeCloseTo(4.72 * ATK)
+      expect(play('unique4').nonCrit).toBeCloseTo(2.36 * ATK)
+      expect(play('unique4', { 'Harmful effect types on target': 3 }).nonCrit).toBeCloseTo(2.36 * 1.45 * ATK)
+      expect(play('unique4', { 'Harmful effect types on target': 9 }).nonCrit).toBeCloseTo(2.36 * 2.2 * ATK)
+      expect(play('unique4', { 'Fracture Amplification on target': 1 }).nonCrit).toBeCloseTo(4.72 * ATK)
     })
     it('E1: +50% in the card % and 20% per type (max 180%)', () => {
-      const e1 = (types: number) => play('card-1322', { 'Harmful effect types on target': types }, (a) => { a.egoLevel = 1 }).nonCrit
+      const e1 = (types: number) => play('unique4', { 'Harmful effect types on target': types }, (a) => { a.egoLevel = 1 }).nonCrit
       expect(e1(0)).toBeCloseTo(2.5 * 1.18 * ATK)
       expect(e1(9)).toBeCloseTo(2.5 * 1.18 * 2.8 * ATK)
     })
   })
 
   it("Observer's Pleasure: +20% to this unit per enemy present, on that turn's plays", () => {
-    const r = play('card-1298', { "Observer's Pleasure: enemies present": 2 }, (a) => { a.deck.push({ id: 'o', preset: 'card-1304' }) })
+    const r = play('start4', { "Observer's Pleasure: enemies present": 2 }, (a) => { a.deck.push({ id: 'o', preset: 'unique1' }) })
     expect(r.nonCrit).toBeCloseTo((0.4 * 1.18 + 0.4) * ATK)
   })
 
   it('Scream For Me II: Attack Cards of this unit by 50% for 1 turn', () => {
-    expect(play('card-1300', { 'Scream For Me II': 1 }).nonCrit).toBeCloseTo(0.6 * 1.18 * 1.5 * ATK)
+    expect(play('start4-ep2', { 'Scream For Me II': 1 }).nonCrit).toBeCloseTo(0.6 * 1.18 * 1.5 * ATK)
   })
 
   it('5-1 adds to Diagonal Slash before the upgrade, +5% more at Attack 500', () => {
-    expect(play('card-1296', {}, (a) => { a.potentialNodes = {} }).nonCrit).toBeCloseTo(0.7 * 1.02 * ATK)
-    expect(play('card-1296').nonCrit).toBeCloseTo(0.6 * 1.02 * ATK)
+    expect(play('start1', {}, (a) => { a.potentialNodes = {} }).nonCrit).toBeCloseTo(0.7 * 1.02 * ATK)
+    expect(play('start1').nonCrit).toBeCloseTo(0.6 * 1.02 * ATK)
   })
 
   it('E3: Pathetic End +200%', () => {
-    expect(play('card-1295').nonCrit).toBeCloseTo(6 * ATK)
-    expect(play('card-1295', {}, (a) => { a.egoLevel = 3 }).nonCrit).toBeCloseTo(8 * ATK)
+    expect(play('ego-skill').nonCrit).toBeCloseTo(6 * ATK)
+    expect(play('ego-skill', {}, (a) => { a.egoLevel = 3 }).nonCrit).toBeCloseTo(8 * ATK)
   })
 })

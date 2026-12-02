@@ -1,4 +1,4 @@
-// Rita: our additions to the Prydwen import (src/data/prydwen/rita.json). Card keys are the import's ids.
+// Rita: our additions to the card import (src/data/kits/rita.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Potential 7's +10% Attack is already in the stats-screen Attack, so it adds nothing here (owner, 2026-11-08).
 // Fate Distortion (E2): 30%, plus 10% for each Cost of the Attack Card it raises, read from that card (owner, 2026-11-08).
@@ -7,7 +7,7 @@
 import type { CharacterAdditions } from '../../engine/types'
 import { cardBuff, EGO_POTENTIALS_PLUS_3 } from '../helpers'
 
-const FATE_IMPRINT = 'card-1018'
+const FATE_IMPRINT = 'created1'
 
 /** Time Axis Collapse / I: "Increase Damage Amount by 20% for each Cost of cards in hand (max 200%)". */
 const costInHand = (card: string) =>
@@ -36,10 +36,6 @@ export default {
     6: { text: 'Changes so that Chronicle can be gained even when in possession of Chronal Ascension.\nWhen Chronal Ascension is gained, gain 6 additional Chronal Ascension (1 time per battle).\nWhen Chronal Ascension is removed, inflict 80% Fixed Damage for each Chronal Ascension used over 1 turn.' },
   },
   effects: [
-    // 3-1 (in game): "+50% Damage Amount to the Time Acceleration card"; 5-1: "+5% ... If Rita's Attack is 500 or higher, an additional +5%".
-    // Both raise the card %: Time Acceleration 492% = (350% + 50% + 5% + 5%) x 1.2 (Basic 10, Attack 881)
-    { kind: 'Buff', id: 'p3-1-time-acceleration', node: '3-1', name: 'Basic Card Proficiency', category: 'Potential', type: 'Card +', value: '+50%',
-      appliesTo: 'Time Acceleration', hitScope: 'All hits', condition: 'Always' },
     { kind: 'Buff', id: 'p5-1-time-acceleration', node: '5-1', name: 'Basic Card Proficiency', category: 'Potential', type: 'Card +', value: '+5%',
       appliesTo: 'Time Acceleration', hitScope: 'All hits', condition: 'Always', thresholdBonus: { above: 500, value: '+5%', orEqual: true } },
     // E4 Trace of Memory: "Increase Rita's Damage Amount by 5% for 1 turn (max 6 stacks)"
@@ -49,9 +45,8 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-08), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: 10% per Cost activated this battle, max 200% (E3: 20%, max 300%), on the next Attack Card
-    'card-990': {
-      text: '6 Chronal Ascension\nIncrease Damage Amount of the next Attack Card of this unit activated by {E3:20|10}% for each Cost of cards '
-        + 'activated this battle (max {E3:300|200}%)',
+    'ego-skill': {
+      
       effects: [
         cardBuff('next-attack', 'Damage Amount of the next Attack Card for each Cost of cards activated this battle', '10%', 'Attack',
           { counter: 'Hour of Glory (Cost activated this battle)', maxStacks: 20, egoBelow: 3 }),
@@ -59,60 +54,49 @@ export default {
           { counter: 'Hour of Glory (Cost activated this battle)', maxStacks: 15, egoLevel: 3 }),
       ],
     },
-    'card-991': { text: '{350%} Damage' },
-    'card-992': { text: 'Heal {100%}' },
 
     // Chrono Archon, I–V
-    'card-993': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card' },
-    'card-994': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nWhen Chronal Ascension is removed, 3 Chronicle' },
+    'start4': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card' },
+    'start4-ep1': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nWhen Chronal Ascension is removed, 3 Chronicle' },
     // 100% in game at Unique 8: not raised
-    'card-995': {
+    'start4-ep2': {
       text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nAt the end of the turn, {100%} Damage to a random enemy for each Chronal Ascension',
       upgrade: null, perCount: 'Chronal Ascension', countsHits: true,
       notes: 'The upgrade itself deals no damage: each play stands for one end of turn; set the Chronal Ascension on it (one hit each)',
     },
-    'card-996': { text: '[Unique / Initiation]\nWhen a card is Exhausted, 1 Chronicle' },
-    'card-997': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nWhen a card is Discarded, 1 Chronicle' },
-    'card-998': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nWhen a Retain effect is activated, 1 Chronicle' },
+    'start4-ep3': { text: '[Unique / Initiation]\nWhen a card is Exhausted, 1 Chronicle' },
+    'start4-ep4': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nWhen a card is Discarded, 1 Chronicle' },
+    'start4-ep5': { text: '[Unique / Initiation]\nWhen a card is activated, 1 Chronicle for each Cost of that card\nWhen a Retain effect is activated, 1 Chronicle' },
 
     // Time Axis Collapse, I–V
-    'card-999': { text: '{300%} Damage\nIncrease Damage Amount by 20% for each Cost of cards in hand\n(max 200%)', effects: costInHand('Time Axis Collapse') },
-    'card-1000': { text: '{450%} Damage\nIncrease Damage Amount by 20% for each Cost of cards in hand\n(max 200%)', effects: costInHand('Time Axis Collapse I') },
-    'card-1001': {
-      text: '{300%} Damage\nIncrease Damage Amount by 30% for each 1-Cost or lower card in hand',
+    'unique1': { effects: costInHand('Time Axis Collapse') },
+    'unique1-ep1': { effects: costInHand('Time Axis Collapse I') },
+    'unique1-ep2': {
+      
       effects: [cardBuff('low-cost-in-hand', 'Damage Amount for each 1-Cost or lower card in hand', '30%', 'Time Axis Collapse II',
         { counter: '1-Cost or lower cards in hand' })],
     },
-    'card-1002': {
-      text: 'Increase Damage Amount to the next 3 Attack Card(s) of this unit activated by 100%',
+    'unique1-ep3': {
+      
       effects: [cardBuff('next-3-attacks', 'Damage Amount of the next 3 Attack Cards of this unit', '100%', 'Attack',
         { counter: 'Time Axis Collapse III', maxStacks: 1 })],
     },
-    'card-1003': { text: '[Retain]\n{400%} Damage\n2 Vulnerable\nWhen Chronal Ascension is gained, proc this card if in hand' },
-    'card-1004': { text: '{250%} Damage\nChange Cost of all Fate Imprint in hand to 4' },
 
     // Future Decreed, I–V
-    'card-1005': { text: 'Increase Cost of 1 2-Cost or lower card(s) in hand by 1 until activated, then proc 1 random 3-Cost card(s)' },
-    'card-1006': { text: 'Increase Cost of 1 2-Cost or lower card(s) in hand by 1 until activated, then proc 1 random 3-Cost card(s)' },
-    'card-1007': { text: 'Proc 1 random 3-Cost Attack Card(s) in hand' },
-    'card-1008': { text: 'Proc 1 random 3-Cost card(s) in Draw Pile' },
-    'card-1009': { text: 'Proc 2 random 2-Cost card(s) in hand' },
-    // 300% in game at Unique 8: not raised. Prydwen: "used manually"
-    'card-1010': {
+    // 300% in game at Unique 8: not raised.
+    'unique2-ep5': {
       text: '[Unique]\nWhen a card whose Cost is increased is used, {300%} Damage to a random enemy', upgrade: null,
       notes: 'The upgrade itself deals no damage: each play stands for one card whose Cost was increased, used',
     },
 
     // Chrono Circle, I–V
-    'card-1011': { creates: [FATE_IMPRINT], text: 'Create 2 Fate Imprint' },
-    'card-1012': { creates: [FATE_IMPRINT], text: 'Create 3 Fate Imprint' },
-    'card-1013': { creates: [FATE_IMPRINT], text: '[Retain]\nCreate 2 Fate Imprint\nRetain: Create 1 Fate Imprint' },
-    'card-1014': { text: '[Unique]\nWhen Chronal Ascension is gained, move all Basic Cards of this unit to hand' },
-    'card-1015': { creates: [FATE_IMPRINT], text: 'Select and Exhaust 1 Exhaust card(s) from All Piles, then create Fate Imprint for each Cost of that card' },
-    'card-1016': { text: '[Unique]\nWhen Chronal Ascension is gained, Draw 3 2-Cost Attack Card(s)' },
+    'unique3': { creates: [FATE_IMPRINT] },
+    'unique3-ep1': { creates: [FATE_IMPRINT] },
+    'unique3-ep2': { creates: [FATE_IMPRINT] },
+    'unique3-ep4': { creates: [FATE_IMPRINT] },
 
     // Time Paradox: E1 adds 8 Chronal Ascension when 6 Chronicle are decreased
-    'card-1017': {
+    'unique4': {
       text: '[Unique]\nDecrease all Chronicle\nChronal Ascension for each decreased{E1:. If decreased by 6, 8 Chronal Ascension}',
     },
 
@@ -123,7 +107,7 @@ export default {
       notes: 'Set the Cost on each play',
     },
     // Fate Distortion (E2): joins the deck from E2
-    'card-1019': {
+    'card1': {
       egoLevel: 2,
       text: '[Exhaust / Ephemeral]\nIncrease Damage Amount of the next Attack Card of this unit activated by 30%\nIncrease Damage Amount by an additional 10% for each Cost of that card',
       effects: [

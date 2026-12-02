@@ -3,8 +3,8 @@
 What the owner confirmed about this character's cards. The general rules are in [FORMULA.md](../FORMULA.md).
 
 - **Maribell** (owner's screenshots, 2026-11-01; level 30, Attack 252, Defense 129, Health 281, E6; Basic, Common and Signature upgrades all 6/16, which is E3's and E5's +6 at level 0; 3-1, 5-1 and 7 locked):
-  every in-game % is Prydwen's base x 1.12, except where listed below.
-  - Prydwen corrections: E3 and E5 name Signature (Prydwen Unique). Resolute Blitz III keeps its 20% DMG-Based Shield (Prydwen lacks it). Wolves' Dome III has 2 Crystallization (Prydwen lacks it). Wolves' Dome II's Fixed Shield comes at the start of the turn. Maribell Shelter MK.II's Shield is written "100% DMG-Based Shield". Nodes 5-1 and 7 are "or higher" (Prydwen "greater than"); node 7 reaches Basic and Signature Cards (Prydwen "Defense-based Attack Damage").
+  every in-game % is the base x 1.12, except where listed below.
+  - Corrections from the game: E3 and E5 name Signature. Resolute Blitz III keeps its 20% DMG-Based Shield. Wolves' Dome III has 2 Crystallization. Wolves' Dome II's Fixed Shield comes at the start of the turn. Maribell Shelter MK.II's Shield is written "100% DMG-Based Shield". Nodes 5-1 and 7 are "or higher"; node 7 reaches Basic and Signature Cards.
   - Not raised at level 6: Resolute Blitz V stays 210% (no upgrade, like Mei Lin's Jewel V). Shelter Strike's 150% (100% + E1's 50%) and Oh... I see. IV's 50% are Fixed Damage, which fits the default of the potentialFixed setting.
   - **Shield owned** (User, 2026-11-01): the calculator doesn't compute Shield. Each play sets the amount, read in game. Shelter Strike and Oh... I see. IV deal Fixed Damage = % x Shield owned (`fixedOf`), with no ATK and no 0.35.
   - **Resolute Blitz IV and E6** (User, 2026-11-01): the amount (30% / 20% of Shield owned) doesn't say Fixed, so it's added under the multipliers (buff type `Flat`): Vulnerable, element, Pulverize and crit all raise it. **Unconfirmed**; in-game test `maribell-readings`.

@@ -1,4 +1,4 @@
-// Rossweisse: our additions to the Prydwen import (src/data/prydwen/rossweisse.json). Card keys are the import's ids.
+// Rossweisse: our additions to the card import (src/data/kits/rossweisse.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25);
 // "+X% base Damage Amount" = Base % (added to the shown card %), "final Damage Amount" = Final (own multiplier) (owner, 2026-10-27).
 // Shard activations ("activate effect", Sword Resonance I/V, Radiant Sword Flow II) are extra plays of the shard (owner, 2026-10-27).
@@ -12,9 +12,9 @@ const shardText = (kind: 'Light' | 'Dark', pct: number, trigger: string) =>
   `[${kind} / Unique / Retain]\n{${pct}%} Damage to a random enemy\nCreate 1 Sword Tassel\n${trigger}`
 
 // Cards that create Sword Tassel bring it into the deck (CardPreset.creates); each Flicker Blade brings its own two shards
-const tassel = ['card-1408']
+const tassel = ['created1']
 
-// The un-epiphanied Flicker Blade's shards aren't on Prydwen (owner's screenshots, 2026-10-27: 96% = 80% at Signature 10)
+// The un-epiphanied Flicker Blade's shards aren't in the import (owner's screenshots, 2026-10-27: 96% = 80% at Signature 10)
 const baseShard = (kind: 'Light' | 'Dark', trigger: string): CardPreset => ({
   id: `shard-${kind.toLowerCase()}`, base: `Shard:${kind}`, name: `Shard:${kind}`, category: 'Generated Card', rarity: 'Blue',
   cardType: 'Attack', cost: 2, element: 'Justice', tags: `${kind}, Unique, Retain`, scaling: 'ATK', pct: 0.8, hits: 1,
@@ -62,8 +62,6 @@ export default {
     // Manifest Ego (dupes): on from the build's level. E1 (Kyrken's Aegis) is on Kyrken's Apostle; E5 is the +3 upgrade levels.
     { kind: 'Buff', id: 'e2-final', name: 'E2 Awakening Memory', category: 'Ego Manifestation', type: 'Final', value: '20%',
       appliesTo: 'ALL', hitScope: 'All hits', condition: 'Always', egoLevel: 2 },
-    { kind: 'Buff', id: 'e3-ego', name: 'E3 Vivid Memory', category: 'Ego Manifestation', type: 'Base %', value: '+400%',
-      appliesTo: 'Flickering White Night', hitScope: 'All hits', condition: 'Always', egoLevel: 3 },
     // E4 "Each time the effect of Rossweisse's Light or Dark cards activate, gain 1 Precious Name" (1 at the start of battle)
     { kind: 'Buff', id: 'e4-name', name: 'E4 Precious Name', category: 'Ego Manifestation', value: '8%', appliesTo: 'ALL',
       hitScope: 'All hits', condition: 'Always', maxStacks: 5, counter: 'Precious Name', egoLevel: 4 },
@@ -76,66 +74,59 @@ export default {
   ],
   // Card text: the in-game wording (owner's screenshots, 2026-10-27), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
-    // Ego skill: Prydwen has 200%; the card says 1,200%. The Fixed damage goes on the next Equilux play (followUp).
-    'card-1380': {
-      pct: 12,
-      text: '{1200%} Damage\nWhen the next Equilux card is activated, inflict Fixed Damage equal to {E3:60|30}% of Damage dealt to the target',
+    // Ego skill: the Fixed damage goes on the next Equilux play (followUp).
+    'ego-skill': {
+      
       followUp: { appliesTo: 'Equilux', share: 0.3, ego: { level: 3, share: 0.6 } },
     },
-    'card-1381': { text: '{100%} Damage', notes: 'Potential 3-1: costs 0' },
-    'card-1382': { text: '{100%} Shield', notes: 'Shield only, no damage' },
+    'start1': { notes: 'Potential 3-1: costs 0' },
+    'start3': { notes: 'Shield only, no damage' },
 
     // Flicker Blade (Equilux: hit count fixed to 1)
-    'card-1383': { text: flickerText(400, ''), creates: ['shard-light', 'shard-dark'] },
-    'card-1384': { creates: ['card-1409', 'card-1414'], name: 'Flicker Blade (Amped)', text: flickerText(600, ' (Amped)') },
-    'card-1385': { creates: ['card-1410', 'card-1415'], name: 'Flicker Blade (Cycle)', text: flickerText(600, ' (Cycle)') },
-    'card-1386': { creates: ['card-1411', 'card-1416'], name: 'Flicker Blade (Aegis)', text: flickerText(400, ' (Aegis)', '20% DMG-Based Shield\n') },
-    'card-1387': { creates: ['card-1412', 'card-1417'], name: 'Flicker Blade (Blink)', text: flickerText(600, ' (Blink)') },
-    'card-1388': {
-      name: 'Flicker Blade (Unbound)', creates: ['card-1413', 'card-1418'], text: flickerText(400, ' (Unbound)', '+120% base Damage Amount for each X\n', 'Equilux / Unique / Finale'),
+    'start4': { text: flickerText(400, ''), creates: ['shard-light', 'shard-dark'] },
+    'start4-ep1': { creates: ['start4-ep1-plus1', 'start4-ep1-plus2'], name: 'Flicker Blade (Amped)', text: flickerText(600, ' (Amped)') },
+    'start4-ep2': { creates: ['start4-ep2-plus1', 'start4-ep2-plus2'], name: 'Flicker Blade (Cycle)', text: flickerText(600, ' (Cycle)') },
+    'start4-ep3': { creates: ['start4-ep3-plus1', 'start4-ep3-plus2'], name: 'Flicker Blade (Aegis)', text: flickerText(400, ' (Aegis)', '20% DMG-Based Shield\n') },
+    'start4-ep4': { creates: ['start4-ep4-plus1', 'start4-ep4-plus2'], name: 'Flicker Blade (Blink)', text: flickerText(600, ' (Blink)') },
+    'start4-ep5': {
+      name: 'Flicker Blade (Unbound)', creates: ['start4-ep5-plus1', 'start4-ep5-plus2'], text: flickerText(400, ' (Unbound)', '+120% base Damage Amount for each X\n', 'Equilux / Unique / Finale'),
       replaceNotes: true, notes: 'X-cost: set X (AP spent) on each play; the hit count stays 1 (Equilux)',
       effects: [cardBuff('x', 'Base Damage Amount for each X', '+120%', 'Flicker Blade (Unbound)', { type: 'Base %', counter: 'X (Unbound)' })],
     },
 
     // Sword Resonance, I–V
-    'card-1389': { creates: tassel, text: 'Create 3 Sword Tassel' },
-    'card-1390': { creates: tassel, text: 'Create 3 Sword Tassel\nActivate effect for 1 random Light or Dark card', notes: 'Add the activated shard as a play' },
-    'card-1391': { creates: tassel, text: 'Create 3 Sword Tassel\nDraw 1 card(s) of this unit' },
-    'card-1392': { text: '[Unique]\nApply Retrieve to all Light and Dark cards in hand' },
-    'card-1393': { creates: tassel, text: 'Create 3 Sword Tassel\nWhen the next Equilux card is coalesced, apply Pulverize to that card' },
-    'card-1394': { text: '[Unique]\nActivate effect for all Light and Dark cards in hand', notes: 'Add each activated shard as a play' },
+    'unique1': { creates: tassel },
+    'unique1-ep1': { creates: tassel,  notes: 'Add the activated shard as a play' },
+    'unique1-ep2': { creates: tassel },
+    'unique1-ep4': { creates: tassel },
+    'unique1-ep5': { notes: 'Add each activated shard as a play' },
 
     // Radiant Sword Flow, I–V
-    'card-1395': { text: '{200%} Damage\nDiscard up to 1 card(s) in hand, and if Discarded, {150%} Damage', notes: 'The discard damage is not counted' },
-    'card-1396': {
-      text: '{300%} Damage\nDiscard up to 2 card(s) in hand, then that amount Discarded × {200%} Damage', notes: 'The discard damage is not counted',
+    'unique2': { notes: 'The discard damage is not counted' },
+    'unique2-ep1': {
+       notes: 'The discard damage is not counted',
     },
-    'card-1397': { text: '{200%} Damage\nDiscard 1, and if that card is a Light or Dark card, proc then move to hand', notes: 'Add the procced shard as a play' },
-    'card-1398': { text: '{300%} Damage\nDiscard up to 1 card(s) in hand\nDecrease Cost of the next 2 Light or Dark cards by 2 until activated' },
-    'card-1399': {
-      text: '[Unique]\n{300%} Damage\nWhen a Bind card is stacked this turn, +50% base Damage Amount (max 500%)',
+    'unique2-ep2': { notes: 'Add the procced shard as a play' },
+    'unique2-ep4': {
+      
       effects: [cardBuff('bind', 'Base Damage Amount per Bind card stacked', '+50%', 'Radiant Sword Flow IV',
         { type: 'Base %', maxStacks: 10, counter: 'Bind cards stacked' })],
     },
-    'card-1400': {
-      text: '[Unique]\nIncrease Damage Amount of this unit by 15% for each Justice Card in hand for 1 turn (max 75%)',
+    'unique2-ep5': {
+      
       effects: [cardBuff('justice', 'Damage Amount for each Justice Card in hand', '15%', 'ALL', { maxStacks: 5, counter: 'Justice Cards in hand' })],
     },
 
     // Blade of the Cycle, I–V (Brand of the Cycle is a character effect, set per play)
-    'card-1401': { text: '{200%} Damage\n4 Brand of the Cycle' },
-    'card-1402': { text: '{300%} Damage\n6 Brand of the Cycle' },
-    'card-1403': { creates: tassel, text: '{300%} Damage\n2 Brand of the Cycle\nPurity: Create 2 Sword Tassel' },
-    'card-1404': { text: '{200%} Damage\n4 Brand of the Cycle\nDraw 1 card(s) of this unit, then decrease Cost of those cards by 1 for 1 turn' },
-    'card-1405': { text: '{300%} Damage\n1 Brand of the Cycle for each Justice Card in hand\nPurity: Decrease Cost by 1' },
-    'card-1406': {
-      text: '[Pulverize]\n{500%} Damage\n4 Brand of the Cycle\nOn Shield Break through this card, activate effect 1 more time (1 time per turn)',
+    'unique3-ep2': { creates: tassel },
+    'unique3-ep5': {
+      
       notes: 'On Shield Break, add it again as a play',
     },
 
     // Kyrken's Apostle: Kyrken's Aegis below E1 is the owner's text (2026-10-27); E1 raises it and adds Gain 1 AP
-    'card-1407': {
-      text: "[Unique / Initiation]\nDraw 2\n{E1:Gain 1 AP}\n1 Kyrken's Aegis",
+    'unique4': {
+      
       effects: [
         cardBuff('aegis-atk', "Kyrken's Aegis: Damage Amount of Attack Cards", '20%', 'Attack', { egoBelow: 1 }),
         cardBuff('aegis-final', "Kyrken's Aegis: final Damage Amount of Flicker Blade", '15%', 'Equilux', { type: 'Final', egoBelow: 1 }),
@@ -144,23 +135,23 @@ export default {
       ],
     },
     // A Bind card: no cost, can't be played
-    'card-1408': {
+    'created1': {
       cost: null,
       text: '[Bind (1/20) / Retain]\nWhen coalesced into the Equilux card, for each stack, +80% base Damage Amount to the Equilux card for 1 turn',
       notes: 'Count Sword Tassels in the Sword Tassel stacks of each Flicker Blade play',
     },
 
     // Shards
-    'card-1409': { creates: tassel, text: shardText('Light', 120, 'When 1 card of this unit is activated, activate effect (2 times per turn)') },
-    'card-1410': { creates: tassel, text: shardText('Light', 120, 'When a card is Discarded through an ability, activate effect (2 times per turn)') },
-    'card-1411': { creates: tassel, text: shardText('Light', 240, 'When attacked, activate effect (1 time per turn)') },
-    'card-1412': { creates: tassel, text: '[Light / Unique / Retain / Retrieve]\n{240%} Damage\nCreate 1 Sword Tassel\nDiscard 1 random Status Ailment or Curse Card(s) in hand' },
-    'card-1413': { creates: tassel, text: shardText('Light', 120, 'When AP is gained through an ability, activate effect (2 times per turn)') },
-    'card-1414': { creates: tassel, text: shardText('Dark', 120, 'When 2 cards of other Combatants are activated, activate effect (2 times per turn)') },
-    'card-1415': { creates: tassel, text: shardText('Dark', 120, 'On Draw through an ability, activate effect (2 times per turn)') },
-    'card-1416': { creates: tassel, text: shardText('Dark', 240, 'When Shield is gained through an ability, activate effect (1 time per turn)') },
-    'card-1417': { creates: tassel, text: '[Dark / Unique / Retain / Retrieve]\n{240%} Damage\nCreate 1 Sword Tassel\nDiscard 1 card(s) of a random different Combatant in hand' },
-    'card-1418': { creates: tassel, text: shardText('Dark', 120, 'When a 1-Cost or higher card is activated, activate effect (2 times per turn)') },
+    'start4-ep1-plus1': { creates: tassel, text: shardText('Light', 120, 'When 1 card of this unit is activated, activate effect (2 times per turn)') },
+    'start4-ep2-plus1': { creates: tassel, text: shardText('Light', 120, 'When a card is Discarded through an ability, activate effect (2 times per turn)') },
+    'start4-ep3-plus1': { creates: tassel, text: shardText('Light', 240, 'When attacked, activate effect (1 time per turn)') },
+    'start4-ep4-plus1': { creates: tassel },
+    'start4-ep5-plus1': { creates: tassel, text: shardText('Light', 120, 'When AP is gained through an ability, activate effect (2 times per turn)') },
+    'start4-ep1-plus2': { creates: tassel, text: shardText('Dark', 120, 'When 2 cards of other Combatants are activated, activate effect (2 times per turn)') },
+    'start4-ep2-plus2': { creates: tassel, text: shardText('Dark', 120, 'On Draw through an ability, activate effect (2 times per turn)') },
+    'start4-ep3-plus2': { creates: tassel, text: shardText('Dark', 240, 'When Shield is gained through an ability, activate effect (1 time per turn)') },
+    'start4-ep4-plus2': { creates: tassel },
+    'start4-ep5-plus2': { creates: tassel, text: shardText('Dark', 120, 'When a 1-Cost or higher card is activated, activate effect (2 times per turn)') },
   },
   extraCards: [
     baseShard('Light', 'When 1 card of this unit is activated, activate effect (2 times per turn)'),

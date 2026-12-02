@@ -1,4 +1,4 @@
-// Sereniel: our additions to the Prydwen import (src/data/prydwen/sereniel.json). Card keys are the import's ids.
+// Sereniel: our additions to the card import (src/data/kits/sereniel.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Owner's answers (2026-11-08):
 // - Afterglow is Sereniel's: +100% additive on her next Attack Card against a Ravaged target, one card per Afterglow, so a per-play switch.
@@ -11,8 +11,8 @@
 import type { CharacterAdditions } from '../../engine/types'
 import { cardBuff, effectHits, EGO_POTENTIALS_PLUS_3 } from '../helpers'
 
-const LASER_L = 'card-851'
-const HOMING_LASERS = ['card-826', 'card-827', 'card-828', 'card-829', 'card-830', 'card-831']
+const LASER_L = 'start4-plus'
+const HOMING_LASERS = ['start4', 'start4-ep1', 'start4-ep2', 'start4-ep3', 'start4-ep4', 'start4-ep5']
 /** Every Homing Laser card, Homing Laser L included (owner, 2026-11-08). */
 const HOMING_LASER = ['Homing Laser', 'Homing Laser I', 'Homing Laser II', 'Homing Laser III', 'Homing Laser IV', 'Homing Laser V',
   'Homing Laser L'].join('/')
@@ -60,9 +60,6 @@ export default {
     // E1 Sleeping Memory (in game): "+100% Damage Amount to Pale Shooting Star": additive, as Khalipe's E6 on Silver Veil
     { kind: 'Buff', id: 'e1-star', name: 'Damage Amount to Pale Shooting Star', category: 'Ego Manifestation', value: '+100%',
       appliesTo: 'Pale Shooting Star', hitScope: 'All hits', condition: 'Always', egoLevel: 1 },
-    // E3 Vivid Memory (in game): "+150% Damage Amount to Death Halo": part of the Ego skill's %, Base % (docs/FORMULA.md, Ego skill bonuses)
-    { kind: 'Buff', id: 'e3-death-halo', name: 'Damage Amount to Death Halo', category: 'Ego Manifestation', type: 'Base %', value: '+150%',
-      appliesTo: 'Death Halo', hitScope: 'All hits', condition: 'Always', egoLevel: 3 },
     // E4 Inner Memory (in game): "Firepower Amp: +25% Damage Amount to Sereniel's Attack Cards (max 2 stacks)"
     { kind: 'Buff', id: 'e4-firepower-amp', name: 'Firepower Amp', category: 'Ego Manifestation', value: '+25%', appliesTo: 'Attack',
       hitScope: 'All hits', condition: 'Always', counter: 'Firepower Amp', maxStacks: 2, egoLevel: 4 },
@@ -73,38 +70,34 @@ export default {
   ],
   // Card text: the in-game wording (owner's screenshots, 2026-11-08), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
-    // Ego skill: 500% in game (Prydwen 400%), at E0
-    'card-823': { pct: 5, text: '{E3:650%|{500%}} Damage to all enemies\nMove all Homing Laser L in Exhaust Pile to hand' },
+    // Ego skill: 500% in game, at E0
     // 3-1 (in game): "Add a 50% chance to create 1 Homing Laser L to Pulse Fire"
-    'card-824': { creates: [LASER_L], text: '{100%} Damage\n{P3-1:50% chance to create 1 Homing Laser L}' },
-    'card-825': { text: '{100%} Shield' },
+    'start1': { creates: [LASER_L] },
 
-    // Homing Laser, I–V: 120% / 180% / 225% base in game (Prydwen 100% / 150%)
-    'card-826': { pct: 1.2, text: '{120%} Damage\n2 Afterglow\nOn Ravage, move from Graveyard to hand' },
-    'card-827': { pct: 1.8, ravagedHits: 1, text: '{180%} Damage\nOn Ravage, move to hand\nDestroy: Add 1 Hit(s)' },
-    'card-828': { pct: 1.8, text: '{180%} Damage\n3 Afterglow\nOn Ravage, move to hand' },
-    'card-829': { pct: 2.25, creates: [LASER_L], text: '{225%} Damage\n2 Afterglow\nCreate 2 Homing Laser L in Discard Pile' },
-    'card-830': { pct: 1.2, text: '{120%} Damage\n1 Afterglow\nOn Ravage or at the start of the turn, move to hand' },
-    'card-831': { pct: 1.8, text: '{180%} Damage\n2 Afterglow\nMove all Homing Laser L in Graveyard to hand' },
+    // Homing Laser, I–V: 120% / 180% / 225% base in game
+    'start4': { pct: 1.2 },
+    'start4-ep1': { pct: 1.8, ravagedHits: 1 },
+    'start4-ep2': { pct: 1.8 },
+    'start4-ep3': { pct: 2.25, creates: [LASER_L] },
+    'start4-ep4': { pct: 1.2 },
+    'start4-ep5': { pct: 1.8 },
 
     // Plasma Missile, I–V
-    'card-832': { text: '{120%} Damage\n0.5 Tenacity Damage\nIf the target is not Ravaged, proc 1 more time.' },
-    'card-833': { text: '{180%} Damage\n1 Tenacity Damage\nIf the target is not Ravaged, proc 1 more time' },
-    'card-834': {
-      text: '{180%} Damage\n+60% base Damage Amount for each decreased Tenacity of the target\n(max 10)',
+    'unique1-ep2': {
+      
       effects: [cardBuff('tenacity', 'base Damage Amount for each decreased Tenacity of the target', '+60%', 'Plasma Missile II',
         { type: 'Base %', counter: 'Decreased Tenacity', maxStacks: 10 })],
     },
-    'card-835': {
-      text: '{120%} Damage\n2 Instinct Weakness\n+60% Damage Amount to Homing Laser for 1 turn(s)',
+    'unique1-ep3': {
+      
       effects: [
         instinctWeakness(),
         cardBuff('homing-laser', 'Damage Amount to Homing Laser for 1 turn(s)', '+60%', HOMING_LASER, { counter: 'Plasma Missile III', maxStacks: 1 }),
       ],
     },
-    'card-836': { creates: [LASER_L], text: '{120%} Damage\nCreate 3 Homing Laser L in Draw Pile' },
+    'unique1-ep4': { creates: [LASER_L] },
     // Its 50% shows unraised at Signature level 10 (owner's screenshots): no upgrade. One play per end of turn.
-    'card-837': {
+    'unique1-ep5': {
       upgrade: null,
       text: '[Unique]\nAt the end of the turn, {50%} Damage to a random enemy\n+30% Damage Amount for each Homing Laser Moved to hand for 1 turn(s)',
       notes: 'One play per end of turn',
@@ -113,32 +106,32 @@ export default {
     },
 
     // Shining Core, I–V: no damage
-    'card-838': { creates: [LASER_L], text: 'Create 2 Homing Laser L' },
-    'card-839': { creates: [LASER_L], text: 'Create 3 Homing Laser L' },
-    'card-840': { creates: [LASER_L], text: 'Create 2 Homing Laser L, increase Exhaust of those cards by 2' },
-    'card-841': { creates: [LASER_L], text: '[Unique / Initiation]\nCreate 2 Homing Laser L\nOn Ravage, create 2 Homing Laser L' },
-    'card-842': { creates: [LASER_L], text: 'Create X+1 Homing Laser L\nApply Haste to those cards' },
-    'card-843': { creates: HOMING_LASERS, text: 'Select and create 1 Homing Laser with their own Signature Epiphanies' },
+    'unique2': { creates: [LASER_L] },
+    'unique2-ep1': { creates: [LASER_L] },
+    'unique2-ep2': { creates: [LASER_L] },
+    'unique2-ep3': { creates: [LASER_L] },
+    'unique2-ep4': { creates: [LASER_L] },
+    'unique2-ep5': { creates: HOMING_LASERS },
 
-    // Cobalt Light, I–V: 140% / 210% base in game (Prydwen 120% / 180%)
-    'card-844': { pct: 1.4, text: '{140%} Damage × 4 to random enemies\n1 Tenacity Damage for each Hit' },
-    'card-845': { pct: 2.1, text: '{210%} Damage × 4 to random enemies\n1 Tenacity Damage for each Hit\nOn Ravage with this card, decrease Cost by 1' },
-    'card-846': {
-      pct: 1.4, text: '[Retain]\n{140%} Damage × 4 to random enemies\n1 Tenacity Damage for each Hit\nRetain: Add 1 Hit until activated (max 5 times)',
+    // Cobalt Light, I–V: 140% / 210% base in game
+    'unique3': { pct: 1.4 },
+    'unique3-ep1': { pct: 2.1 },
+    'unique3-ep2': {
+      pct: 1.4, 
       notes: 'Set the hits on each play (4 + turns Retained, max 9)',
     },
-    'card-847': { pct: 1.4, creates: [LASER_L], text: '{140%} Damage × 4 to random enemies\nCreate 1 Homing Laser L for each target Hit' },
-    'card-848': {
-      pct: 1.4, text: '{140%} Damage to random enemies\nAdd 1 Hit for each Homing Laser in hand',
+    'unique3-ep3': { pct: 1.4, creates: [LASER_L] },
+    'unique3-ep4': {
+      pct: 1.4, 
       notes: 'Set the hits on each play (1 + Homing Lasers in hand, Homing Laser L included)',
     },
-    'card-849': { pct: 1.4, text: '[Weakness Attack]\n{140%} Damage × 4\nRavage: Proc 1 more time', notes: 'On Ravage, add another play of it' },
+    'unique3-ep5': { pct: 1.4, text: '[Weakness Attack]\n{140%} Damage × 4\nRavage: Proc 1 more time', notes: 'On Ravage, add another play of it' },
 
     // Pale Shooting Star (Mythic): E1 procs 5 Homing Lasers
-    'card-850': { text: '{150%} Damage\nProc {E1:5|3} Homing Laser in Draw Pile and Graveyard', notes: 'Add the procced Homing Lasers as plays' },
+    // E1's +100% is the owner's additive buff (e1-star), not a higher card %
+    'unique4': { egoCard: {}, text: '{150%} Damage\nProc {E1:5|3} Homing Laser in Draw Pile and Graveyard', notes: 'Add the procced Homing Lasers as plays' },
 
     // Homing Laser L: 72% in game = 60% x 1.2 (raised by the Signature upgrade)
-    'card-851': { text: '[Exhaust 2]\n{60%} Damage\n1 Afterglow\nOn Ravage, move from Graveyard to hand' },
   },
   extraCards: [
     // E6 (in game): "On Ravage by allies, Sereniel inflicts 80% Damage × max Tenacity count of the target to that enemy": one play per Ravage

@@ -32,22 +32,22 @@ describe('Narja', () => {
       const buffs = activeBuffs(PRESETS, 'Narja', a, settings)
       return renderCardText(p.text, { egoLevel: a.egoLevel, nodeOn: () => true, pct: (base, fixed) => shownPct(base, c, a, narja, buffs, settings, fixed) })
     }
-    expect(text('card-852')).toBe('10 Voracity\n250% Defense-Based Damage\nIf Mealtime is in Graveyard, 5 Predation')
-    expect(text('card-853')).toBe('102% Defense-Based Damage')
-    expect(text('card-854')).toBe('Heal 102%\n2 Voracity')
-    expect(text('card-855')).toBe('34% Defense-Based Damage × 3\nAttunement: 4 Voracity')
-    expect(text('card-858')).toContain('57% Defense-Based Damage × 3')
-    expect(text('card-860')).toContain('68% Shield')
-    expect(text('card-873')).toContain('114% Defense-Based Damage to all enemies')
-    expect(text('card-876')).toContain('171% Defense-Based Damage to all enemies')
-    expect(text('card-877')).toContain('365% Defense-Based Damage to all enemies')
-    expect(text('card-879')).toContain('182% Defense-Based Damage to all enemies\nHeal 114%\n4 Predation')
+    expect(text('ego-skill')).toBe('10 Voracity\n250% Defense-Based Damage\nIf Mealtime is in Graveyard, 5 Predation')
+    expect(text('start1')).toBe('102% Defense-Based Damage')
+    expect(text('start2')).toBe('Heal 102%\n2 Voracity')
+    expect(text('start4')).toBe('34% Defense-Based Damage × 3\nAttunement: 4 Voracity')
+    expect(text('start4-ep3')).toContain('57% Defense-Based Damage × 3')
+    expect(text('start4-ep5')).toContain('68% Shield')
+    expect(text('unique3')).toContain('114% Defense-Based Damage to all enemies')
+    expect(text('unique3-ep3')).toContain('171% Defense-Based Damage to all enemies')
+    expect(text('unique3-ep4')).toContain('365% Defense-Based Damage to all enemies')
+    expect(text('unique4')).toContain('182% Defense-Based Damage to all enemies\nHeal 114%\n4 Predation')
   })
 
   it('Voracity and Predation per play, raised by Potential 7 (Predation only at Defense 300 or higher) and E4', () => {
     for (const [ego, defense, bonus] of [[0, 100, 0.4 + 0.8], [0, 300, 0.4 + 1.0], [4, 300, 0.4 + 1.4]]) {
       const { a } = ownerBuild(ego, defense)
-      a.deck.push({ id: 'na', preset: 'card-853' })
+      a.deck.push({ id: 'na', preset: 'start1' })
       a.rotation = [{ cardId: 'na' }, { cardId: 'na', stacks: { Voracity: 1, Predation: 1 } }]
       const r = computeBuild(PRESETS, 'Narja', a, settings)
       expect(r.plays[0].nonCrit).toBeCloseTo(1.02 * stat(defense) * 0.35)
@@ -57,9 +57,9 @@ describe('Narja', () => {
 
   it("Domain of Voracity II's debuff counts on the plays after it; Bottomless Hunger V raises the next Mealtime", () => {
     const { cs, a } = ownerBuild()
-    const domain = card('card-875')
-    const hunger = card('card-866')
-    const mealtime = card('card-879')
+    const domain = card('unique3-ep2')
+    const hunger = card('unique1-ep5')
+    const mealtime = card('unique4')
     addCards(cs, domain, hunger, mealtime)
     a.rotation = [{ cardId: domain.id },
       { cardId: mealtime.id, stacks: { 'Domain of Voracity II (on target)': 1, 'Voracity activations (Bottomless Hunger V)': 3 } }]

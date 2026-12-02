@@ -1,4 +1,4 @@
-// Arabella: our additions to the Prydwen import (src/data/prydwen/arabella.json). Card keys are the import's ids.
+// Arabella: our additions to the card import (src/data/kits/arabella.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Fracture (keyword, in game): "At the end of the turn, 40% DoT for each Fracture. On effect activation, decrease Fracture stacks by half
 // (max 30 stacks)": one hit of 40% x the stacks, normal ATK damage (not Fixed), so card buffs, Vulnerable and the DoT stat raise it,
@@ -62,13 +62,6 @@ export default {
       appliesTo: 'Diagonal Slash', hitScope: 'All hits', condition: 'Always', thresholdBonus: { above: 500, value: '+5%', orEqual: true } },
     // 7 (in game): "+5% Instinct Attribute Damage Amount, +2% per 20 Attack over 600 (+10% max)": on the stats screen (Instinct Damage
     // 15.0% (+16.0%) at 870 Attack), as every character's attribute node 7 is, so nothing is added on top (owner, 2026-11-08)
-    // E1 Sleeping Memory (in game): "+50% Damage Amount to The Art of Unmaking": part of the card's % (Card +), by the owner's rule for Ego "+X%"
-    // (Chizuru's E1, measured); the 20% per harmful effect type is on the card
-    { kind: 'Buff', id: 'e1-art', name: 'E1 Sleeping Memory', category: 'Ego Manifestation', type: 'Card +', value: '+50%', appliesTo: ART,
-      hitScope: 'All hits', condition: 'Always', egoLevel: 1 },
-    // E3 Vivid Memory (in game): "+200% Damage Amount" to Pathetic End: added to the Ego skill's % (Base %), as Chizuru's E3. Its Fixed damage isn't counted
-    { kind: 'Buff', id: 'e3-ego-skill', name: 'E3 Vivid Memory', category: 'Ego Manifestation', type: 'Base %', value: '+200%',
-      appliesTo: 'Pathetic End', hitScope: 'All hits', condition: 'Always', egoLevel: 3 },
     // E4 Inner Memory (in game): "Deconstruction Analysis: Increase Damage Amount of Arabella's Fracture by 5% (max 6 stacks)"; E6 raises the max by 4
     { kind: 'Buff', id: 'e4-analysis', name: 'Deconstruction Analysis', category: 'Ego Manifestation', value: '5%', appliesTo: 'Fracture',
       hitScope: 'All hits', condition: 'Always', counter: 'Deconstruction Analysis', maxStacks: 6, egoLevel: 4, egoBelow: 6 },
@@ -81,81 +74,64 @@ export default {
   // Card text: the in-game wording (owner's screenshots, 2026-11-09), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
     // Ego skill: Fracture comes with it, so the Fracture play is always in the deck. The Fixed damage (30% / 50% of damage taken) isn't counted
-    'card-1295': {
-      creates: [FRACTURE],
-      text: "{E3:800%|600%} Damage\nFor 2 turn(s), inflict Fixed Damage to the target equal to {E3:50|30}% of Damage Amount taken by all enemies\n(cannot exceed {E3:1500|1000}% of Arabella's Attack per turn)",
+    'ego-skill': {
+      creates: [FRACTURE], 
     },
-    'card-1296': { text: '{60%} Damage to all enemies{P3-1:\n1 Fracture|}' },
-    'card-1297': { text: '{100%} Shield' },
 
     // Scream For Me, I–V
-    'card-1298': { text: '[Lead]\n{40%} Damage and 2 Fracture to all enemies\n4 Fracture to the enemy with the highest HP' },
-    'card-1299': { text: '[Lead]\n{60%} Damage and 3 Fracture to all enemies\n6 Fracture to the enemy with the highest HP' },
-    'card-1300': {
-      text: '[Lead]\n{60%} Damage and 3 Fracture to all enemies\nIncrease Damage Amount of Attack Cards of this unit by 50% for 1 turn',
+    'start4-ep2': {
+      
       effects: attackCards50('Scream For Me II'),
     },
-    'card-1301': { text: '[Lead]\n{60%} Damage and 2 Fracture to all enemies\n1 Fracture for each type of harmful effect the target has (max 5)' },
-    'card-1302': { text: '[Lead]\n{60%} Damage and 3 Fracture to all enemies\nDraw 2 cards of this unit' },
-    'card-1303': { text: '[Lead]\n{60%} Damage, 2 Fracture, 4 Agony, and 2 Scorched to all enemies' },
 
     // Observer's Pleasure, I–V: "+X% Damage Amount to this unit for 1 turn" reaches all her damage, Fracture included (owner, 2026-11-09)
-    'card-1304': {
-      text: "[Unique]\n1 Fracture Amplification\nFor each enemy present, +20% Damage Amount to this unit for 1 turn",
+    'unique1': {
+      
       // the most enemies in a fight isn't known: 5 is the stepper's cap
       effects: [cardBuff('per-enemy', 'Damage Amount to this unit for each enemy present', '+20%', 'ALL', { counter: "Observer's Pleasure: enemies present", maxStacks: 5 })],
     },
-    'card-1305': {
-      text: "[Unique]\n1 Fracture Amplification\nFor each enemy present, +30% Damage Amount to this unit for 1 turn",
+    'unique1-ep1': {
+      
       effects: [cardBuff('per-enemy', 'Damage Amount to this unit for each enemy present', '+30%', 'ALL', { counter: "Observer's Pleasure I: enemies present", maxStacks: 5 })],
     },
-    'card-1306': {
-      text: "[Unique]\n1 Fracture Amplification\nFor each type of harmful effect the target has, +20% Damage Amount to this unit for 1 turn (max 120%)",
+    'unique1-ep2': {
+      
       effects: [cardBuff('per-harmful', 'Damage Amount to this unit for each type of harmful effect', '+20%', 'ALL', { counter: "Observer's Pleasure II: harmful effect types", maxStacks: 6 })],
     },
-    'card-1307': {
-      text: '[Unique / Lead]\n1 Fracture Amplification\n2 Fracture and 2 Vulnerable to all enemies\nIncrease Damage Amount of Attack Cards of this unit by 50% for 1 turn',
+    'unique1-ep3': {
+      
       effects: attackCards50("Observer's Pleasure III"),
     },
-    'card-1308': {
-      text: '[Unique]\n1 Fracture Amplification\nFor 1 turn, +80% Damage Amount to this unit, and when allies defeat an enemy during that turn, transfer Fracture of that target to a random enemy',
+    'unique1-ep4': {
+      
       effects: [forOneTurn('this-unit', 'Damage Amount to this unit for 1 turn', '+80%', 'ALL', "Observer's Pleasure IV")],
     },
-    'card-1309': { text: '[Unique / Opener]\nAt the start of the turn, 1 Fracture Amplification and 6 Fracture to the enemy with the highest HP' },
 
     // Hollow Verdict, I–V: each activation is a Fracture play of its own
-    'card-1310': { text: '{40%} Damage and 2 Fracture to all enemies, and activate Fracture inflicted by this unit' },
-    'card-1311': { text: '[Unique]\n{60%} Damage and 3 Fracture to all enemies\nFracture Amplification: Activate Fracture inflicted by allies' },
-    'card-1312': { text: '{60%} Damage and 3 Fracture to all enemies, and activate Fracture inflicted by this unit\nFracture Amplification: Activate Fracture inflicted by this unit' },
-    'card-1313': { text: '[Lead]\n{360%} Damage and 2 Fracture to all enemies\nDefeat: Activate Fracture inflicted by this unit on all enemies (1 time per turn)' },
-    'card-1314': { text: '{60%} Damage, 2 Fracture, and 4 Agony to all enemies\nFracture Amplification: Activate Agony inflicted by allies' },
-    'card-1315': { text: '{100%} Damage to all enemies, and remove all Fracture inflicted by allies\nApply the amount of Fracture removed ×2 to the target inflicted with Fracture Amplification' },
 
     // Sadistic Restraint, I–V: added hits are set on the play
-    'card-1316': {
-      text: '{60%} Damage, and activate Fracture inflicted by this unit 2 times\nAdd 1 Hit for each type of harmful effect the target has (max 3 times)',
+    'unique3': {
+      
       notes: 'Set Hits to 1 + the harmful effect types (up to 4)',
     },
-    'card-1317': {
-      text: '[Unique]\n{100%} Damage\nAdd 1 Hit for each type of harmful effect the target has (max 3 times)\nFracture Amplification: Activate Fracture inflicted by allies',
+    'unique3-ep1': {
+      
       notes: 'Set Hits to 1 + the harmful effect types (up to 4)',
     },
-    'card-1318': { text: '{60%} Damage × 4, and activate Fracture inflicted by this unit 2 times\nFracture Amplification: Draw 1 card of this unit' },
-    'card-1319': { text: '{240%} Damage, and activate Fracture inflicted by this unit\nDefeat: Move this card to hand (2 times per turn)' },
-    // Prydwen: "If Cost of this card is decreased, add 1 Hit"; in game "Efficiency: Add 1 Hit"
-    'card-1320': {
-      text: '[Lead]\n{40%} Damage × 4 to random enemies\n2 Fracture on each Hit\nEfficiency: Add 1 Hit',
+    // In game "Efficiency: Add 1 Hit"
+    'unique3-ep4': {
+      
       notes: 'Set Hits to 5 when Efficiency adds one',
     },
-    'card-1321': {
-      text: '{60%} Damage, and activate Fracture inflicted by this unit 2 times\nAdd 1 Hit for each Fracture inflicted by this unit that was activated this turn (max 5 times)',
+    'unique3-ep5': {
+      
       notes: 'Set Hits to 1 + the Fractures activated this turn (up to 6)',
     },
 
     // The Art of Unmaking: "Increase Damage Amount by 15% for each type of harmful effect the target has (max 120%)" (multiplicative; E1: 20%,
     // max 180%) and "Fracture Amplification: 2x base Damage Amount" (the card's % doubled, owner 2026-11-09)
-    'card-1322': {
-      text: '[Unique]\n{200%} Damage to all enemies\nIncrease Damage Amount by {E1:20|15}% for each type of harmful effect the target has (max {E1:180|120}%)\nFracture Amplification: 2x base Damage Amount',
+    'unique4': {
+      
       effects: [
         cardBuff('per-harmful', 'Damage Amount for each type of harmful effect the target has', '15%', ART, { counter: HARMFUL, maxStacks: 8, onTarget: true, egoBelow: 1 }),
         cardBuff('per-harmful-e1', 'Damage Amount for each type of harmful effect the target has', '20%', ART, { counter: HARMFUL, maxStacks: 9, onTarget: true, egoLevel: 1 }),

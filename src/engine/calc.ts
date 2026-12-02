@@ -447,7 +447,7 @@ export function computeBuild(presets: Presets, charName: string, build: Build, s
       // A piece of equipment has no card to look up: its triggers repeat the played card (from = the piece)
       const tp = owner.ch?.cards?.find((x) => x.id === t.card)
       if (!tp && !(from && t.repeat)) continue
-      const tcard = t.repeat ? { ...card, id: `trigger:${card.id}` } : presetCard(tp!, owner.ch!.element, `trigger:${tp!.id}`, buildNodeOn(owner.dmg.build))
+      const tcard = t.repeat ? { ...card, id: `trigger:${card.id}` } : presetCard(tp!, owner.ch!.element, `trigger:${tp!.id}`, buildNodeOn(owner.dmg.build), owner.dmg.build.egoLevel ?? 0)
       if (t.perStack) tcard.hits *= capped(play, t.counter!, t.maxStacks)
       // Same target, same moment (Unconfirmed; in-game test ravaged-triggered-hits): Ravaged on the play is Ravaged on the hit it sets off,
       // and a play switched off is off for that hit too

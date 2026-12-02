@@ -1,10 +1,10 @@
 {
  "adelheid": {
+  "Doggie (Pack)|doggies": "Doggie (Pack): Doggie (Pack)",
   "Protect Us V|drawn": "Blessing: Doggie, Doggie (Morphed), Doggie (Pack), Fairy's Protection, Gather Around, Protect Us, Protect Us I, Protect Us II, Protect Us III, Protect Us IV, Teddy, Teddy (Morphed)",
   "Friends from Fairy Tales I|doggie": "Doggie: Doggie",
   "Truth Behind A Story III|doggie": "Doggie/Doggie (Pack)/Doggie (Morphed): Doggie, Doggie (Morphed), Doggie (Pack)",
-  "Truth Behind A Story IV|blessing": "Truth Behind A Story IV: Truth Behind A Story IV",
-  "Doggie (Pack)|doggies": "Doggie (Pack): Doggie (Pack)"
+  "Truth Behind A Story IV|blessing": "Truth Behind A Story IV: Truth Behind A Story IV"
  },
  "amir": {
   "Amir|p5-1-rapier": "Rapier: Rapier",
@@ -20,7 +20,6 @@
   "Anika|p5-1-blaster-swing": "Blaster Swing: Blaster Swing",
   "Anika|e2-stampede": "Attack: Blaster Swing, Ignition Slash, Ignition Slash I, Ignition Slash II, Ignition Slash III, Ignition Slash IV, Rampage Trigger, Shock Gun, Shock Gun I, Shock Gun II, Shock Gun III, Shock Gun V",
   "Anika|e2-stampede-anika": "Attack: Blaster Swing, Ignition Slash, Ignition Slash I, Ignition Slash II, Ignition Slash III, Ignition Slash IV, Rampage Trigger, Shock Gun, Shock Gun I, Shock Gun II, Shock Gun III, Shock Gun V",
-  "Anika|e4-ego-skill": "Buffalo Dive: Buffalo Dive",
   "Ignition Slash III|lead-cards": "Ignition Slash III: Ignition Slash III",
   "Warming Up II|next-attack": "Attack & 2+ cost: Ignition Slash, Ignition Slash I, Ignition Slash II, Ignition Slash III, Ignition Slash IV, Rampage Trigger, Shock Gun II",
   "Warming Up IV|attack-cards": "Attack: Blaster Swing, Ignition Slash, Ignition Slash I, Ignition Slash II, Ignition Slash III, Ignition Slash IV, Rampage Trigger, Shock Gun, Shock Gun I, Shock Gun II, Shock Gun III, Shock Gun V",
@@ -29,24 +28,20 @@
  "arabella": {
   "Arabella|amplification": "Fracture: Fracture",
   "Arabella|p5-1-slash": "Diagonal Slash: Diagonal Slash",
-  "Arabella|e1-art": "The Art of Unmaking: The Art of Unmaking",
-  "Arabella|e3-ego-skill": "Pathetic End: Pathetic End",
   "Arabella|e4-analysis": "Fracture: Fracture",
   "Arabella|e6-analysis": "Fracture: Fracture",
   "Arabella|e6-crit": "Fracture: Fracture",
   "Scream For Me II|attack-cards": "Attack: Diagonal Slash, Hollow Verdict, Hollow Verdict I, Hollow Verdict II, Hollow Verdict III, Hollow Verdict IV, Hollow Verdict V, Sadistic Restraint, Sadistic Restraint I, Sadistic Restraint II, Sadistic Restraint III, Sadistic Restraint IV, Sadistic Restraint V, Scream For Me, Scream For Me I, Scream For Me II, Scream For Me III, Scream For Me IV, Scream For Me V, The Art of Unmaking",
-  "Observer’s Pleasure III|attack-cards": "Attack: Diagonal Slash, Hollow Verdict, Hollow Verdict I, Hollow Verdict II, Hollow Verdict III, Hollow Verdict IV, Hollow Verdict V, Sadistic Restraint, Sadistic Restraint I, Sadistic Restraint II, Sadistic Restraint III, Sadistic Restraint IV, Sadistic Restraint V, Scream For Me, Scream For Me I, Scream For Me II, Scream For Me III, Scream For Me IV, Scream For Me V, The Art of Unmaking",
+  "Observer's Pleasure III|attack-cards": "Attack: Diagonal Slash, Hollow Verdict, Hollow Verdict I, Hollow Verdict II, Hollow Verdict III, Hollow Verdict IV, Hollow Verdict V, Sadistic Restraint, Sadistic Restraint I, Sadistic Restraint II, Sadistic Restraint III, Sadistic Restraint IV, Sadistic Restraint V, Scream For Me, Scream For Me I, Scream For Me II, Scream For Me III, Scream For Me IV, Scream For Me V, The Art of Unmaking",
   "The Art of Unmaking|per-harmful": "The Art of Unmaking: The Art of Unmaking",
   "The Art of Unmaking|per-harmful-e1": "The Art of Unmaking: The Art of Unmaking",
   "The Art of Unmaking|amplified": "The Art of Unmaking: The Art of Unmaking"
  },
  "beryl": {
-  "Beryl|p3-1-launchers": "Launcher/Charge Launcher: Charge Launcher, Launcher",
   "Beryl|p5-1-launchers": "Launcher/Charge Launcher: Charge Launcher, Launcher",
   "Beryl|p7-opening-found": "Opening Found/Opening Found I/Opening Found II/Opening Found III/Opening Found IV/Opening Found (created): Opening Found, Opening Found (created), Opening Found I, Opening Found II, Opening Found III, Opening Found IV",
   "Beryl|p7-charged-shot": "Charged Shot/Charged Shot I/Charged Shot II/Charged Shot III/Charged Shot IV/Charged Shot V/Charged Shot (created): Charged Shot, Charged Shot (created), Charged Shot I, Charged Shot II, Charged Shot III, Charged Shot IV, Charged Shot V",
   "Beryl|e2-retain": "Retain: Charged Shot, Charged Shot (created), Charged Shot I, Charged Shot II, Charged Shot III, Charged Shot IV, Charged Shot V, Opening Found, Opening Found (created), Opening Found I, Opening Found II, Opening Found III, Opening Found IV",
-  "Beryl|e4-ego-skill": "Max Output Charged Shot: Max Output Charged Shot",
   "Opening Found IV|retain": "Opening Found IV: Opening Found IV",
   "Charged Shot|retain": "Charged Shot: Charged Shot",
   "Charged Shot I|retain": "Charged Shot I: Charged Shot I",
@@ -63,15 +58,13 @@
  },
  "cassius": {
   "Cassius|p5-1-cards": "Cards/Wild Card: Cards, Wild Card",
-  "Dice Trick III|quests": "Dice Trick III: Dice Trick III",
   "Triple 0|attacks": "Triple 0: Triple 0",
-  "Empowered Triple 0|attacks": "Empowered Triple 0: Empowered Triple 0"
+  "Empowered Triple 0|attacks": "Empowered Triple 0: Empowered Triple 0",
+  "Dice Trick III|quests": "Dice Trick III: Dice Trick III"
  },
  "chizuru": {
   "Chizuru|p5-1-moonslash": "Moonslash: Moonslash",
   "Chizuru|p7-bind": "Bind: Shadow of the Moon, Shadow of the Moon+",
-  "Chizuru|e1-shadow": "Shadow of the Moon+: Shadow of the Moon+",
-  "Chizuru|e3-ego-skill": "Moonlight of High Tide: Moonlight of High Tide",
   "Chizuru|e4-lunarshard": "Attack: Karmic Flames, Karmic Flames I, Karmic Flames II, Karmic Flames III, Moonslash, Oni Hunt, Oni Hunt I, Oni Hunt II, Oni Hunt III, Shadow of the Moon, Shadow of the Moon+",
   "Moonlight of High Tide|per-shadow": "Moonlight of High Tide: Moonlight of High Tide",
   "Moonlight of High Tide|per-shadow-e3": "Moonlight of High Tide: Moonlight of High Tide",
@@ -85,7 +78,6 @@
  },
  "diana": {
   "Diana|p5-1-disruption": "Disruption Fire: Disruption Fire",
-  "Diana|e1-liberated": "Liberated Feelings: Liberated Feelings",
   "Diana|e4-extra-attacks": "Extra Attack: Blooming Love IV, Cupid Shot (Extra Attack), Flutters, Flutters at 30 (E6), Heart Breaker (Discarded), Resonance",
   "Diana|e4-flutters": "Extra Attack: Blooming Love IV, Cupid Shot (Extra Attack), Flutters, Flutters at 30 (E6), Heart Breaker (Discarded), Resonance",
   "Pistol of Purification IV|discarded": "Pistol of Purification IV: Pistol of Purification IV",
@@ -104,12 +96,10 @@
  },
  "haru": {
   "Haru|pulverize": "Pulverize: Anchor Shot, Anchor Shot I, Anchor Shot II, Anchor Shot III, Anchor Shot IV, Anchor Shot V",
-  "Haru|p3-1-anchors": "Anchor/Power Anchor: Anchor, Power Anchor",
   "Haru|p3-1-shot": "Anchor Shot/Anchor Shot I/Anchor Shot II/Anchor Shot III/Anchor Shot IV/Anchor Shot V: Anchor Shot, Anchor Shot I, Anchor Shot II, Anchor Shot III, Anchor Shot IV, Anchor Shot V",
   "Haru|p5-1-anchors": "Anchor/Power Anchor: Anchor, Power Anchor",
   "Haru|p7-shot": "Anchor Shot/Anchor Shot I/Anchor Shot II/Anchor Shot III/Anchor Shot IV/Anchor Shot V: Anchor Shot, Anchor Shot I, Anchor Shot II, Anchor Shot III, Anchor Shot IV, Anchor Shot V",
   "Haru|e2-short": "Anchor Shot/Anchor Shot I/Anchor Shot II/Anchor Shot III/Anchor Shot IV/Anchor Shot V: Anchor Shot, Anchor Shot I, Anchor Shot II, Anchor Shot III, Anchor Shot IV, Anchor Shot V",
-  "Haru|e3-strike": "Power Strike: Power Strike",
   "Haru|e4-power-supply": "Attack: Anchor, Anchor Shot, Anchor Shot I, Anchor Shot II, Anchor Shot III, Anchor Shot IV, Anchor Shot V, Power Anchor, Power Charge, Power Charge I, Power Charge II, Power Charge III, Power Charge IV, Power Charge V",
   "Haru|e6-short": "Anchor Shot/Anchor Shot I/Anchor Shot II/Anchor Shot III/Anchor Shot IV/Anchor Shot V: Anchor Shot, Anchor Shot I, Anchor Shot II, Anchor Shot III, Anchor Shot IV, Anchor Shot V",
   "Haru|e6-moved": "Anchor Shot/Anchor Shot I/Anchor Shot II/Anchor Shot III/Anchor Shot IV/Anchor Shot V: Anchor Shot, Anchor Shot I, Anchor Shot II, Anchor Shot III, Anchor Shot IV, Anchor Shot V",
@@ -137,8 +127,6 @@
  },
  "heidemarie": {
   "Heidemarie|p5-1-flash": "Sword Flash: Sword Flash",
-  "Heidemarie|e1-release": "Effulgent Release: Effulgent Release",
-  "Heidemarie|e3-elysium": "Elysium of Blades: Elysium of Blades",
   "Heidemarie|e6-crimson": "Crimson Blade: Crimson Blade",
   "Elysium of Blades|discarded": "Elysium of Blades: Elysium of Blades",
   "Elysium of Blades|discarded-e3": "Elysium of Blades: Elysium of Blades",
@@ -156,10 +144,8 @@
   "Effulgent Release|exhausted-e1": "Effulgent Release: Effulgent Release"
  },
  "hilde": {
-  "Hilde|p3-1-multishot": "Multishot: Multishot",
   "Hilde|p5-1-multishot": "Multishot: Multishot",
-  "Hilde|e1-vortex": "Vortex Arrow: Vortex Arrow",
-  "Hilde|e4-find-the-gap": "Extra Attack: Double Tap, Homing Arrow, Homing Arrow (Fracture), Homing Arrow (Grand), Zero In",
+  "Hilde|e4-find-the-gap": "Extra Attack: Big Game Ranger, Big Game Ranger I, Big Game Ranger II, Big Game Ranger III, Big Game Ranger IV, Big Game Ranger V, Double Tap, Homing Arrow, Homing Arrow (Fracture), Homing Arrow (Grand), Zero In",
   "Hilde|e6-crit": "Instinct: Big Game Ranger, Big Game Ranger I, Big Game Ranger II, Big Game Ranger III, Big Game Ranger IV, Big Game Ranger V, Bowguard, Double Tap, Draw & Release, Draw & Release I, Draw & Release II, Draw & Release III, Draw & Release IV, Draw & Release V, Homing Arrow, Homing Arrow (Fracture), Homing Arrow (Grand), Matrix Overlay, Multishot, Plasma Rain, Plasma Rain I, Plasma Rain II, Plasma Rain III, Plasma Rain IV, Plasma Rain V, Quiver Reload, Quiver Reload I, Quiver Reload II, Quiver Reload III, Quiver Reload IV, Quiver Reload V, Vortex Arrow, Zero In",
   "Hilde|e6-zero-in-crit": "Zero In: Zero In",
   "Matrix Overlay|weakness-attack": "Attack: Homing Arrow, Homing Arrow (Fracture), Homing Arrow (Grand), Multishot, Plasma Rain, Plasma Rain I, Plasma Rain III, Plasma Rain IV, Plasma Rain V, Vortex Arrow",
@@ -170,8 +156,8 @@
   "Vortex Arrow|drawn-e1": "Vortex Arrow: Vortex Arrow"
  },
  "hugo": {
-  "Hugo|cth-stacks": "Extra Attack: Awakening Memory (E2), Commence the Hunt",
-  "Hugo|cth-stacks-e3": "Extra Attack: Awakening Memory (E2), Commence the Hunt",
+  "Hugo|cth-stacks": "Extra Attack: Awakening Memory (E2), Commence the Hunt, Hunting Instincts III",
+  "Hugo|cth-stacks-e3": "Extra Attack: Awakening Memory (E2), Commence the Hunt, Hunting Instincts III",
   "Hugo|p5-1-knife": "Knife Toss: Knife Toss",
   "Last Resort|cth-30": "Commence the Hunt: Commence the Hunt",
   "Fan of Daggers IV|cth-state": "Fan of Daggers IV: Fan of Daggers IV",
@@ -179,9 +165,8 @@
   "Fixer's Approach|cth-50": "Commence the Hunt: Commence the Hunt"
  },
  "kayron": {
-  "Kayron|p3-1-basic": "Elimination/Sphere: Elimination, Sphere",
   "Kayron|p5-1-elimination": "Elimination: Elimination",
-  "Kayron|e4-paradox": "Attack: Black Hole, Black Hole I, Black Hole II, Black Hole III, Black Hole IV, Brand of Annihilation, Brand of Annihilation I, Brand of Annihilation II, Brand of Annihilation III, Brand of Annihilation IV, Brand of Annihilation V, Echo of Futility, Echo of Futility I, Echo of Futility II, Echo of Futility III, Echo of Futility IV, Echo of Futility V, Echoes of True Abyss, Elimination, Futility (Oath of Vanity I), Futility (Oath of Vanity III), Futility (Oath of Vanity)",
+  "Kayron|e4-paradox": "Attack: Black Hole, Black Hole I, Black Hole II, Black Hole III, Black Hole IV, Brand of Annihilation, Brand of Annihilation I, Brand of Annihilation II, Brand of Annihilation III, Brand of Annihilation IV, Brand of Annihilation V, Echo of Futility, Echo of Futility I, Echo of Futility II, Echo of Futility III, Echo of Futility IV, Echo of Futility V, Echoes of True Abyss, Elimination, Futility, Futility (Oath of Vanity I), Futility (Oath of Vanity III), Futility (Oath of Vanity)",
   "Rift of Nothingness|exhausted": "Rift of Nothingness: Rift of Nothingness",
   "Echo of Futility II|exhausted": "Echo of Futility II: Echo of Futility II",
   "Echo of Futility IV|x": "Echo of Futility IV: Echo of Futility IV",
@@ -195,7 +180,6 @@
  "khalipe": {
   "Khalipe|p5-1-basics": "Lashing/Upward Slash: Lashing, Upward Slash",
   "Khalipe|p7-vulture": "Vulture Ejection: Vulture Ejection, Vulture Ejection I, Vulture Ejection II, Vulture Ejection III, Vulture Ejection IV, Vulture Ejection V",
-  "Khalipe|e3-ego-skill": "Charisma of Resolve: Charisma of Resolve",
   "Khalipe|e6-silver-veil": "Silver Veil: Silver Veil",
   "Greatsword Aquila|vulture-in-hand": "Greatsword Aquila: Greatsword Aquila",
   "Greatsword Aquila I|vulture-in-hand": "Greatsword Aquila I: Greatsword Aquila I",
@@ -208,7 +192,7 @@
   "Lucas|p7-bullet": "Armor-Piercing Rounds/Explosive Shot/Dispersing Shot/Cold Shot/Flame Shot: Armor-Piercing Rounds, Cold Shot, Dispersing Shot, Explosive Shot, Flame Shot",
   "Lucas|e1-rpg": "R.P.G-7 Fixed Damage: R.P.G-7 Fixed Damage",
   "Lucas|e2-bullet": "Bullet: Armor-Piercing Rounds, Cold Shot, Dispersing Shot, Explosive Shot, Flame Shot, Machine Gun",
-  "Lucas|e4-burst": "Full Burst: Full Burst",
+  "Armor-Piercing Rounds|shield": "Armor-Piercing Rounds: Armor-Piercing Rounds",
   "S.S.S|bullet-dmg": "Bullet: Armor-Piercing Rounds, Cold Shot, Dispersing Shot, Explosive Shot, Flame Shot, Machine Gun",
   "S.S.S I|bullet-dmg": "Bullet: Armor-Piercing Rounds, Cold Shot, Dispersing Shot, Explosive Shot, Flame Shot, Machine Gun",
   "S.S.S II|bullet-dmg": "Bullet: Armor-Piercing Rounds, Cold Shot, Dispersing Shot, Explosive Shot, Flame Shot, Machine Gun",
@@ -218,17 +202,18 @@
   "Flashbang|shield": "Flashbang: Flashbang",
   "Flashbang I|shield": "Flashbang I: Flashbang I",
   "Flashbang III|passion-weakness": "Passion: Armor-Piercing Rounds, Cold Shot, Dispersing Shot, Explosive Shot, Extended Magazine, Extended Magazine I, Extended Magazine II, Extended Magazine III, Extended Magazine IV, Extended Magazine V, Flame Shot, Flame Thrower, Flame Thrower I, Flame Thrower II, Flame Thrower III, Flame Thrower III (On Critical Hit), Flame Thrower IV, Flame Thrower V, Flashbang, Flashbang I, Flashbang II, Flashbang III, Flashbang IV, Flashbang V, Full Burst, Machine Gun, Mark (Lucas), R.P.G-7, R.P.G-7 Fixed Damage, S.S.S, S.S.S I, S.S.S II, S.S.S III, S.S.S IV, S.S.S V, S.S.S V Fixed Damage, Shielding Incendiary Bomb",
-  "Flashbang IV|shield": "Flashbang IV: Flashbang IV",
-  "Armor-Piercing Rounds|shield": "Armor-Piercing Rounds: Armor-Piercing Rounds"
+  "Flashbang IV|shield": "Flashbang IV: Flashbang IV"
  },
  "luke": {
   "Luke|p5-1-shot": "Single Shot: Single Shot",
   "Luke|p7-handgun": "Magnum Shot/Silver Shot/Uranium Shot/Tracer Shot: Magnum Shot, Silver Shot, Tracer Shot, Uranium Shot",
   "Luke|e1-finisher": "Finisher Round: Finisher Round",
   "Luke|e2-created": "Magnum Shot/Silver Shot/Uranium Shot/Tracer Shot: Magnum Shot, Silver Shot, Tracer Shot, Uranium Shot",
-  "Luke|e3-lethal": "Lethal Design: Lethal Design",
   "Luke|e4-target-analysis": "Bullet: Chain Fire IV, Finisher Round, High-Velocity Armor Piercing (HVAP) Round, Magnum Shot, Silver Shot, Single Shot, Tracer Shot, Uranium Shot",
   "Luke|e6-target-analysis": "Bullet: Chain Fire IV, Finisher Round, High-Velocity Armor Piercing (HVAP) Round, Magnum Shot, Silver Shot, Single Shot, Tracer Shot, Uranium Shot",
+  "High-Velocity Armor Piercing (HVAP) Round|crit": "High-Velocity Armor Piercing (HVAP) Round: High-Velocity Armor Piercing (HVAP) Round",
+  "Silver Shot|weakness": "Silver Shot: Silver Shot",
+  "Uranium Shot|shield": "Uranium Shot: Uranium Shot",
   "Lethal Design|per-card": "Lethal Design: Lethal Design",
   "Lethal Design|per-card-e3": "Lethal Design: Lethal Design",
   "Chain Fire|crit": "Chain Fire: Chain Fire",
@@ -244,10 +229,7 @@
   "Seize the Opportunity III|next-bullet": "Bullet: Chain Fire IV, Finisher Round, High-Velocity Armor Piercing (HVAP) Round, Magnum Shot, Silver Shot, Single Shot, Tracer Shot, Uranium Shot",
   "Seize the Opportunity IV|next-bullet": "Attack: Chain Fire, Chain Fire I, Chain Fire II, Chain Fire III, Chain Fire IV, Chain Fire V, Dance of the Demon, Dance of the Demon I, Dance of the Demon II, Dance of the Demon III, Dance of the Demon IV, Dance of the Demon V, Finisher Round, High-Velocity Armor Piercing (HVAP) Round, Magnum Shot, Silver Shot, Single Shot, Tracer Shot, Uranium Shot",
   "Seize the Opportunity V|handgun": "Magnum Shot/Silver Shot/Uranium Shot/Tracer Shot: Magnum Shot, Silver Shot, Tracer Shot, Uranium Shot",
-  "Dance of the Demon III|weakness": "Dance of the Demon III: Dance of the Demon III",
-  "Silver Shot|weakness": "Silver Shot: Silver Shot",
-  "Uranium Shot|shield": "Uranium Shot: Uranium Shot",
-  "High-Velocity Armor Piercing (HVAP) Round|crit": "High-Velocity Armor Piercing (HVAP) Round: High-Velocity Armor Piercing (HVAP) Round"
+  "Dance of the Demon III|weakness": "Dance of the Demon III: Dance of the Demon III"
  },
  "magna": {
   "Magna|blocked": "Counterattack: Counterattack",
@@ -299,10 +281,8 @@
   "Decibel (Shuffle)|decibel": "Decibel (Shuffle): Decibel (Shuffle)"
  },
  "nine": {
-  "Nine|p3-1-slash": "Slash: Slash",
   "Nine|p3-1-exhaust": "Exhaust: Hew, Hew (Ambush), Hew (Ambush) Lv. 1, Hew (Ambush) Lv. 2, Hew (Ambush) Lv. 3, Hew (Extreme), Hew (Extreme) Lv. 1, Hew (Extreme) Lv. 2, Hew (Extreme) Lv. 3, Hew (Extreme) Lv. 4, Hew (Extreme) Lv. 5, Hew (Flash), Hew (Flash) Lv. 1, Hew (Flash) Lv. 2, Hew (Flash) Lv. 3, Hew (Ironclad), Hew (Ironclad) Lv. 1, Hew (Ironclad) Lv. 2, Hew (Ironclad) Lv. 3, Hew (Massacre), Hew (Massacre) Lv. 1, Hew (Massacre) Lv. 2, Hew (Massacre) Lv. 3, Hew Lv. 1, Hew Lv. 2, Hew Lv. 3",
   "Nine|p5-1-slash": "Slash: Slash",
-  "Nine|e3-ego": "Reflection: Zero: Reflection: Zero",
   "Nine|e3-cost": "Reflection: Zero: Reflection: Zero",
   "Nine|e4-improvisation": "Defense-Based & Attack: Experienced Strike, Experienced Strike I, Experienced Strike II, Experienced Strike III, Experienced Strike IV, Experienced Strike V, Fatal Strike, Fatal Strike I, Fatal Strike II, Fatal Strike V, Hew, Hew (Ambush), Hew (Ambush) Lv. 1, Hew (Ambush) Lv. 2, Hew (Ambush) Lv. 3, Hew (Extreme), Hew (Extreme) Lv. 1, Hew (Extreme) Lv. 2, Hew (Extreme) Lv. 3, Hew (Extreme) Lv. 4, Hew (Extreme) Lv. 5, Hew (Flash), Hew (Flash) Lv. 1, Hew (Flash) Lv. 2, Hew (Flash) Lv. 3, Hew (Ironclad), Hew (Ironclad) Lv. 1, Hew (Ironclad) Lv. 2, Hew (Ironclad) Lv. 3, Hew (Massacre), Hew (Massacre) Lv. 1, Hew (Massacre) Lv. 2, Hew (Massacre) Lv. 3, Hew Lv. 1, Hew Lv. 2, Hew Lv. 3, Slash",
   "Reflection: Zero|cost": "Reflection: Zero: Reflection: Zero",
@@ -324,8 +304,6 @@
  },
  "olga": {
   "Olga|p5-1-slash": "Reaping Slash: Reaping Slash",
-  "Olga|e1-reckoning": "Reckoning: Reckoning",
-  "Olga|e3-ego-skill": "Maelstrom of Oblivion: Maelstrom of Oblivion",
   "Olga|e4-shard": "DoT: Agony, End of the Line, Fracture, Reckoning",
   "Olga|e6-shard": "DoT: Agony, End of the Line, Fracture, Reckoning",
   "Maelstrom of Oblivion|per-fracture": "Maelstrom of Oblivion: Maelstrom of Oblivion",
@@ -338,21 +316,18 @@
   "Reckoning|per-rapacity-e1": "Reckoning: Reckoning"
  },
  "orlea": {
+  "Softie ★|retain": "Attack: Annoying, Annoying I, Annoying II, Annoying III, Annoying IV, Annoying V, Attack, My Minions, Swiftie ★, Swiftie ★★, Swiftie ★★★",
+  "Swiftie ★★★|retain": "Swiftie ★★★: Swiftie ★★★",
+  "Softie ★★|retain": "Attack: Annoying, Annoying I, Annoying II, Annoying III, Annoying IV, Annoying V, Attack, My Minions, Swiftie ★, Swiftie ★★, Swiftie ★★★",
+  "Softie ★★★|retain": "Attack: Annoying, Annoying I, Annoying II, Annoying III, Annoying IV, Annoying V, Attack, My Minions, Swiftie ★, Swiftie ★★, Swiftie ★★★",
+  "Swiftie ★|retain": "Swiftie ★: Swiftie ★",
+  "Swiftie ★★|retain": "Swiftie ★★: Swiftie ★★",
   "Sacred Censer IV|next-swiftie": "Swiftie ★/Swiftie ★★/Swiftie ★★★: Swiftie ★, Swiftie ★★, Swiftie ★★★",
   "Annoying II|creations": "Annoying II: Annoying II",
-  "Annoying V|created": "Annoying V: Annoying V",
-  "Softie ★|retain": "Attack: Annoying, Annoying I, Annoying II, Annoying III, Annoying IV, Annoying V, Attack，My Minions, Swiftie ★, Swiftie ★★, Swiftie ★★★",
-  "Swiftie ★|retain": "Swiftie ★: Swiftie ★",
-  "Softie ★★|retain": "Attack: Annoying, Annoying I, Annoying II, Annoying III, Annoying IV, Annoying V, Attack，My Minions, Swiftie ★, Swiftie ★★, Swiftie ★★★",
-  "Swiftie ★★|retain": "Swiftie ★★: Swiftie ★★",
-  "Softie ★★★|retain": "Attack: Annoying, Annoying I, Annoying II, Annoying III, Annoying IV, Annoying V, Attack，My Minions, Swiftie ★, Swiftie ★★, Swiftie ★★★",
-  "Swiftie ★★★|retain": "Swiftie ★★★: Swiftie ★★★"
+  "Annoying V|created": "Annoying V: Annoying V"
  },
  "owen": {
-  "Owen|p3-1-cut": "Downward Cut: Downward Cut",
   "Owen|p5-1-cut": "Downward Cut: Downward Cut",
-  "Owen|e1-gale": "Gale Strike: Gale Strike",
-  "Owen|e4-storm": "Raging Storm: Raging Storm",
   "Wind Charge II|decrease": "Attack: Break Armor, Break Armor I, Break Armor II, Break Armor III, Break Armor IV, Break Armor V, Downward Cut, Gale Strike, Wind Slash, Wind Slash I, Wind Slash II, Wind Slash III, Wind Slash V",
   "Wind Charge V|decrease": "Attack: Break Armor, Break Armor I, Break Armor II, Break Armor III, Break Armor IV, Break Armor V, Downward Cut, Gale Strike, Wind Slash, Wind Slash I, Wind Slash II, Wind Slash III, Wind Slash V",
   "Break Armor III|vulnerable": "Break Armor III: Break Armor III",
@@ -361,7 +336,6 @@
  "rei": {
   "Rei|p5-1-blade": "Dark Blade: Dark Blade",
   "Rei|p7-predator": "Predator's Blade: Predator's Blade",
-  "Rei|e4-final-shadow": "Final Shadow: Final Shadow",
   "Rei|e6-attack": "Attack: Dark Blade, Predator's Blade, Strike of Darkness, Strike of Darkness I, Strike of Darkness II, Strike of Darkness III",
   "Strike of Darkness|basic-attack": "Basic Attack: Dark Blade",
   "Strike of Darkness I|basic-attack": "Basic Attack: Dark Blade",
@@ -379,11 +353,9 @@
   "Dark Condensation V|selected": "Attack: Dark Blade, Predator's Blade, Strike of Darkness, Strike of Darkness I, Strike of Darkness II, Strike of Darkness III"
  },
  "renoa": {
-  "Renoa|p3-1-bullet": "Dirge Bullet: Dirge Bullet",
   "Renoa|p3-1-extra": "Dirge Bullet (Discard): Dirge Bullet (Discard)",
   "Renoa|p5-1-shot": "Annihilation Shot: Annihilation Shot",
   "Renoa|p7-bullet": "Dirge Bullet/Dirge Bullet: Finale/Dirge Bullet (Discard)/Dirge Bullet: Finale (Discard): Dirge Bullet, Dirge Bullet (Discard), Dirge Bullet: Finale, Dirge Bullet: Finale (Discard)",
-  "Renoa|e3-black-thorn": "Black Thorn: Black Thorn",
   "Instant Judgment|discard": "Instant Judgment: Instant Judgment",
   "Instant Judgment|finale": "Instant Judgment: Instant Judgment",
   "Instant Judgment I|discard": "Instant Judgment I: Instant Judgment I",
@@ -394,7 +366,7 @@
   "Ballad of Pitch Black I|in-hand": "Ballad of Pitch Black I: Ballad of Pitch Black I",
   "Ballad of Pitch Black IV|bullet-extra": "Dirge Bullet (Discard)/Dirge Bullet: Finale (Discard): Dirge Bullet (Discard), Dirge Bullet: Finale (Discard)",
   "Ballad of Pitch Black V|exhausted": "Ballad of Pitch Black V: Ballad of Pitch Black V",
-  "Flower of Devoured Fate III|next-card": "Attack/Skill/Upgrade: Annihilation Shot, Ballad of Pitch Black, Ballad of Pitch Black I, Ballad of Pitch Black II, Ballad of Pitch Black III, Ballad of Pitch Black IV, Ballad of Pitch Black V, Black Thorn, Black Veil, Dirge Bullet, Dirge Bullet: Finale, Echo of Sorrow, Echo of Sorrow I, Echo of Sorrow II, Echo of Sorrow III, Echo of Sorrow IV, Echo of Sorrow V, Flower of Devoured Fate, Flower of Devoured Fate I, Flower of Devoured Fate II, Flower of Devoured Fate III, Flower of Devoured Fate IV, Flower of Devoured Fate V, Instant Judgment, Instant Judgment I, Instant Judgment II, Instant Judgment III, Instant Judgment IV, Instant Judgment V, Last-Ditch Assault",
+  "Flower of Devoured Fate III|next-card": "Attack/Skill/Upgrade: Annihilation Shot, Ballad of Pitch Black, Ballad of Pitch Black I, Ballad of Pitch Black II, Ballad of Pitch Black III, Ballad of Pitch Black IV, Ballad of Pitch Black V, Black Thorn, Black Veil, Dirge Bullet, Dirge Bullet: Finale, Echo of Sorrow, Echo of Sorrow I, Echo of Sorrow II, Echo of Sorrow III, Echo of Sorrow IV, Echo of Sorrow V, Flower of Devoured Fate, Flower of Devoured Fate I, Flower of Devoured Fate II, Flower of Devoured Fate III, Flower of Devoured Fate IV, Flower of Devoured Fate V, Instant Judgment, Instant Judgment I, Instant Judgment II, Instant Judgment III, Instant Judgment IV, Instant Judgment V, Last-Ditch Assault, Renoa's Support",
   "Last-Ditch Assault|discard": "Last-Ditch Assault: Last-Ditch Assault",
   "Last-Ditch Assault|finale": "Last-Ditch Assault: Last-Ditch Assault",
   "Last-Ditch Assault|discard-e1": "Last-Ditch Assault: Last-Ditch Assault",
@@ -402,8 +374,6 @@
  },
  "rin": {
   "Rin|p5-1-forms": "Dark Mist Sword: First Form/Dark Mist Sword: Third Form: Dark Mist Sword: First Form, Dark Mist Sword: Third Form",
-  "Rin|e1-black-dance": "Dark Mist Secret Art: Black Dance: Dark Mist Secret Art: Black Dance",
-  "Rin|e3-slash": "Dark Mist Secret Art: Slash: Dark Mist Secret Art: Slash",
   "Drawing Slash|stance": "Drawing Slash: Drawing Slash",
   "Drawing Slash I|stance": "Drawing Slash I: Drawing Slash I",
   "Drawing Slash IV|per-card": "Drawing Slash IV: Drawing Slash IV",
@@ -417,21 +387,19 @@
   "Sheathe Sword|per-attack": "Sheathe Sword: Sheathe Sword"
  },
  "rita": {
-  "Rita|p3-1-time-acceleration": "Time Acceleration: Time Acceleration",
   "Rita|p5-1-time-acceleration": "Time Acceleration: Time Acceleration",
+  "Fate Distortion|next-attack": "Attack: Fate Imprint, Time Acceleration, Time Axis Collapse, Time Axis Collapse I, Time Axis Collapse II, Time Axis Collapse IV, Time Axis Collapse V",
+  "Fate Distortion|next-attack-cost": "Attack: Fate Imprint, Time Acceleration, Time Axis Collapse, Time Axis Collapse I, Time Axis Collapse II, Time Axis Collapse IV, Time Axis Collapse V",
   "Hour of Glory|next-attack": "Attack: Fate Imprint, Time Acceleration, Time Axis Collapse, Time Axis Collapse I, Time Axis Collapse II, Time Axis Collapse IV, Time Axis Collapse V",
   "Hour of Glory|next-attack-e3": "Attack: Fate Imprint, Time Acceleration, Time Axis Collapse, Time Axis Collapse I, Time Axis Collapse II, Time Axis Collapse IV, Time Axis Collapse V",
   "Time Axis Collapse|cost-in-hand": "Time Axis Collapse: Time Axis Collapse",
   "Time Axis Collapse I|cost-in-hand": "Time Axis Collapse I: Time Axis Collapse I",
   "Time Axis Collapse II|low-cost-in-hand": "Time Axis Collapse II: Time Axis Collapse II",
-  "Time Axis Collapse III|next-3-attacks": "Attack: Fate Imprint, Time Acceleration, Time Axis Collapse, Time Axis Collapse I, Time Axis Collapse II, Time Axis Collapse IV, Time Axis Collapse V",
-  "Fate Distortion|next-attack": "Attack: Fate Imprint, Time Acceleration, Time Axis Collapse, Time Axis Collapse I, Time Axis Collapse II, Time Axis Collapse IV, Time Axis Collapse V",
-  "Fate Distortion|next-attack-cost": "Attack: Fate Imprint, Time Acceleration, Time Axis Collapse, Time Axis Collapse I, Time Axis Collapse II, Time Axis Collapse IV, Time Axis Collapse V"
+  "Time Axis Collapse III|next-3-attacks": "Attack: Fate Imprint, Time Acceleration, Time Axis Collapse, Time Axis Collapse I, Time Axis Collapse II, Time Axis Collapse IV, Time Axis Collapse V"
  },
  "rossweisse": {
   "Rossweisse|tassel": "Equilux: Flicker Blade, Flicker Blade (Aegis), Flicker Blade (Amped), Flicker Blade (Blink), Flicker Blade (Cycle), Flicker Blade (Unbound)",
   "Rossweisse|p5-1-slash": "Sword Slash: Sword Slash",
-  "Rossweisse|e3-ego": "Flickering White Night: Flickering White Night",
   "Rossweisse|e6-poised": "Attack: Blade of the Cycle, Blade of the Cycle I, Blade of the Cycle II, Blade of the Cycle III, Blade of the Cycle IV, Blade of the Cycle V, Flicker Blade, Flicker Blade (Aegis), Flicker Blade (Amped), Flicker Blade (Blink), Flicker Blade (Cycle), Flicker Blade (Unbound), Radiant Sword Flow, Radiant Sword Flow I, Radiant Sword Flow II, Radiant Sword Flow III, Radiant Sword Flow IV, Shard:Dark, Shard:Dark (Aegis), Shard:Dark (Amped), Shard:Dark (Blink), Shard:Dark (Cycle), Shard:Dark (Unbound), Shard:Light, Shard:Light (Aegis), Shard:Light (Amped), Shard:Light (Blink), Shard:Light (Cycle), Shard:Light (Unbound), Sword Slash",
   "Rossweisse|e6-poised-flicker": "Equilux: Flicker Blade, Flicker Blade (Aegis), Flicker Blade (Amped), Flicker Blade (Blink), Flicker Blade (Cycle), Flicker Blade (Unbound)",
   "Flicker Blade (Unbound)|x": "Flicker Blade (Unbound): Flicker Blade (Unbound)",
@@ -444,7 +412,6 @@
  "selena": {
   "Selena|p5-1-fire": "Engagement Fire: Engagement Fire",
   "Selena|e2-mark": "Mark: Mark",
-  "Selena|e4-final-shot": "Final Shot: Final Shot",
   "High-Power Scope III|mark-dmg": "Mark: Mark",
   "Drone Bombing|passion-weakness": "Passion: Coordinated Attack, Coordinated Attack (Drone Bombing V), Coordinated Attack (On Ravage), Drone Bombing, Drone Bombing I, Drone Bombing II, Drone Bombing III, Drone Bombing IV, Drone Bombing V, Emergency Shielding, Engagement Fire, Final Shot, High-Power Scope, High-Power Scope I, High-Power Scope II, High-Power Scope III, High-Power Scope IV, High-Power Scope V, Mark, Mark (E6 Extra Attack), Sniper's Domain, Tactical Maneuver, Tactical Maneuver I, Tactical Maneuver II, Tactical Maneuver III, Tactical Maneuver IV, Tactical Maneuver V, Target Spotted, Target Spotted I, Target Spotted I (Attunement), Target Spotted II, Target Spotted III, Target Spotted IV, Target Spotted V",
   "Drone Bombing I|passion-weakness": "Passion: Coordinated Attack, Coordinated Attack (Drone Bombing V), Coordinated Attack (On Ravage), Drone Bombing, Drone Bombing I, Drone Bombing II, Drone Bombing III, Drone Bombing IV, Drone Bombing V, Emergency Shielding, Engagement Fire, Final Shot, High-Power Scope, High-Power Scope I, High-Power Scope II, High-Power Scope III, High-Power Scope IV, High-Power Scope V, Mark, Mark (E6 Extra Attack), Sniper's Domain, Tactical Maneuver, Tactical Maneuver I, Tactical Maneuver II, Tactical Maneuver III, Tactical Maneuver IV, Tactical Maneuver V, Target Spotted, Target Spotted I, Target Spotted I (Attunement), Target Spotted II, Target Spotted III, Target Spotted IV, Target Spotted V",
@@ -455,7 +422,6 @@
   "Sereniel|afterglow": "Attack: Cobalt Light, Cobalt Light I, Cobalt Light II, Cobalt Light III, Cobalt Light IV, Cobalt Light V, Homing Laser, Homing Laser I, Homing Laser II, Homing Laser III, Homing Laser IV, Homing Laser L, Homing Laser V, Pale Shooting Star, Plasma Missile, Plasma Missile I, Plasma Missile II, Plasma Missile III, Plasma Missile IV, Pulse Fire",
   "Sereniel|p5-1-pulse": "Pulse Fire: Pulse Fire",
   "Sereniel|e1-star": "Pale Shooting Star: Pale Shooting Star",
-  "Sereniel|e3-death-halo": "Death Halo: Death Halo",
   "Sereniel|e4-firepower-amp": "Attack: Cobalt Light, Cobalt Light I, Cobalt Light II, Cobalt Light III, Cobalt Light IV, Cobalt Light V, Homing Laser, Homing Laser I, Homing Laser II, Homing Laser III, Homing Laser IV, Homing Laser L, Homing Laser V, Pale Shooting Star, Plasma Missile, Plasma Missile I, Plasma Missile II, Plasma Missile III, Plasma Missile IV, Pulse Fire",
   "Sereniel|e6-instinct-weakness": "Instinct: Cobalt Light, Cobalt Light I, Cobalt Light II, Cobalt Light III, Cobalt Light IV, Cobalt Light V, Death Halo, Homing Laser, Homing Laser I, Homing Laser II, Homing Laser III, Homing Laser IV, Homing Laser L, Homing Laser V, Liberated Memory (On Ravage), Magnetic Field, Pale Shooting Star, Plasma Missile, Plasma Missile I, Plasma Missile II, Plasma Missile III, Plasma Missile IV, Plasma Missile V, Pulse Fire, Shining Core, Shining Core I, Shining Core II, Shining Core III, Shining Core IV, Shining Core V",
   "Plasma Missile II|tenacity": "Plasma Missile II: Plasma Missile II",
@@ -468,52 +434,51 @@
   "Tenebria|e1-buzz": "Photo Time: Photo Time",
   "Tenebria|e4-cheer-max": "Rhythm Card: Call & Response, Call & Response I, Call & Response V, Rhythm, Rhythm: Arpeggio(0), Rhythm: Arpeggio(1), Rhythm: Arpeggio(2), Rhythm: Arpeggio(3), Rhythm: Arpeggio(4), Rhythm: Arpeggio(5), Rhythm: Crescendo, Rhythm: Fermata, Rhythm: Fortissimo, Rhythm: Staccato",
   "Tenebria|e6-eyes": "Rhythm Card: Call & Response, Call & Response I, Call & Response V, Rhythm, Rhythm: Arpeggio(0), Rhythm: Arpeggio(1), Rhythm: Arpeggio(2), Rhythm: Arpeggio(3), Rhythm: Arpeggio(4), Rhythm: Arpeggio(5), Rhythm: Crescendo, Rhythm: Fermata, Rhythm: Fortissimo, Rhythm: Staccato",
-  "Everyone's Idol|idol": "Rhythm Card: Call & Response, Call & Response I, Call & Response V, Rhythm, Rhythm: Arpeggio(0), Rhythm: Arpeggio(1), Rhythm: Arpeggio(2), Rhythm: Arpeggio(3), Rhythm: Arpeggio(4), Rhythm: Arpeggio(5), Rhythm: Crescendo, Rhythm: Fermata, Rhythm: Fortissimo, Rhythm: Staccato",
-  "Everyone's Idol|idol-e3": "Rhythm Card: Call & Response, Call & Response I, Call & Response V, Rhythm, Rhythm: Arpeggio(0), Rhythm: Arpeggio(1), Rhythm: Arpeggio(2), Rhythm: Arpeggio(3), Rhythm: Arpeggio(4), Rhythm: Arpeggio(5), Rhythm: Crescendo, Rhythm: Fermata, Rhythm: Fortissimo, Rhythm: Staccato",
-  "Encore V|drawn": "Rhythm Card: Call & Response, Call & Response I, Call & Response V, Rhythm, Rhythm: Arpeggio(0), Rhythm: Arpeggio(1), Rhythm: Arpeggio(2), Rhythm: Arpeggio(3), Rhythm: Arpeggio(4), Rhythm: Arpeggio(5), Rhythm: Crescendo, Rhythm: Fermata, Rhythm: Fortissimo, Rhythm: Staccato",
   "Rhythm|per-rhythm": "Rhythm: Rhythm",
   "Rhythm: Crescendo|per-rhythm": "Rhythm: Crescendo: Rhythm: Crescendo",
   "Rhythm: Staccato|per-rhythm": "Rhythm: Staccato: Rhythm: Staccato",
-  "Rhythm: Fortissimo|per-rhythm": "Rhythm: Fortissimo: Rhythm: Fortissimo"
+  "Rhythm: Fortissimo|per-rhythm": "Rhythm: Fortissimo: Rhythm: Fortissimo",
+  "Everyone's Idol|idol": "Rhythm Card: Call & Response, Call & Response I, Call & Response V, Rhythm, Rhythm: Arpeggio(0), Rhythm: Arpeggio(1), Rhythm: Arpeggio(2), Rhythm: Arpeggio(3), Rhythm: Arpeggio(4), Rhythm: Arpeggio(5), Rhythm: Crescendo, Rhythm: Fermata, Rhythm: Fortissimo, Rhythm: Staccato",
+  "Everyone's Idol|idol-e3": "Rhythm Card: Call & Response, Call & Response I, Call & Response V, Rhythm, Rhythm: Arpeggio(0), Rhythm: Arpeggio(1), Rhythm: Arpeggio(2), Rhythm: Arpeggio(3), Rhythm: Arpeggio(4), Rhythm: Arpeggio(5), Rhythm: Crescendo, Rhythm: Fermata, Rhythm: Fortissimo, Rhythm: Staccato",
+  "Encore V|drawn": "Rhythm Card: Call & Response, Call & Response I, Call & Response V, Rhythm, Rhythm: Arpeggio(0), Rhythm: Arpeggio(1), Rhythm: Arpeggio(2), Rhythm: Arpeggio(3), Rhythm: Arpeggio(4), Rhythm: Arpeggio(5), Rhythm: Crescendo, Rhythm: Fermata, Rhythm: Fortissimo, Rhythm: Staccato"
  },
  "tiphera": {
   "Tiphera|e4-attack": "Attack: Creation and Destruction, Creation and Destruction I, Creation and Destruction II, Creation and Destruction III, Creation and Destruction V, Matter Disintegration",
-  "Tiphera|e4-order": "Order: Archetype Resonance, Archetype: □, Archetype: △, Archetype: ○, Barrier Deployment, Creation and Destruction, Creation and Destruction I, Creation and Destruction II, Creation and Destruction III, Creation and Destruction IV, Creation and Destruction V, Dual Creation, Dual Creation I, Dual Creation II, Dual Creation III, Dual Creation IV, Dual Creation V, Event Horizon, Form Convergence, Form Convergence I, Form Convergence II, Form Convergence III, Form Convergence IV, Form Convergence V, Matter Disintegration, Quantum Seed, Quantum Seed I, Quantum Seed II, Quantum Seed III, Quantum Seed IV, Quantum Seed V",
+  "Tiphera|e4-order": "Order: Archetype Resonance, Archetype: □, Archetype: △, Archetype: ○, Barrier Deployment, Creation and Destruction, Creation and Destruction I, Creation and Destruction II, Creation and Destruction III, Creation and Destruction IV, Creation and Destruction V, Dual Creation, Dual Creation I, Dual Creation II, Dual Creation III, Dual Creation IV, Dual Creation V, Event Horizon, Form Convergence, Form Convergence I, Form Convergence II, Form Convergence III, Form Convergence IV, Form Convergence V, Matter Disintegration, Quantum Seed, Quantum Seed I, Quantum Seed II, Quantum Seed III, Quantum Seed IV, Quantum Seed V, ○ △ □",
   "Tiphera|e4-def": "Defense-Based: Creation and Destruction, Creation and Destruction I, Creation and Destruction II, Creation and Destruction III, Creation and Destruction V, Matter Disintegration",
+  "Archetype: △|triangle": "Attack: Creation and Destruction, Creation and Destruction I, Creation and Destruction II, Creation and Destruction III, Creation and Destruction V, Matter Disintegration",
+  "Archetype: △|triangle-e6": "Attack: Creation and Destruction, Creation and Destruction I, Creation and Destruction II, Creation and Destruction III, Creation and Destruction V, Matter Disintegration",
   "Creation and Destruction|harmonization": "Creation and Destruction: Creation and Destruction",
   "Creation and Destruction I|harmonization": "Creation and Destruction I: Creation and Destruction I",
   "Creation and Destruction III|retain": "Creation and Destruction III: Creation and Destruction III",
-  "Event Horizon|first-hit": "Attack: Creation and Destruction, Creation and Destruction I, Creation and Destruction II, Creation and Destruction III, Creation and Destruction V, Matter Disintegration",
-  "Archetype: △|triangle": "Attack: Creation and Destruction, Creation and Destruction I, Creation and Destruction II, Creation and Destruction III, Creation and Destruction V, Matter Disintegration",
-  "Archetype: △|triangle-e6": "Attack: Creation and Destruction, Creation and Destruction I, Creation and Destruction II, Creation and Destruction III, Creation and Destruction V, Matter Disintegration"
+  "Event Horizon|first-hit": "Attack: Creation and Destruction, Creation and Destruction I, Creation and Destruction II, Creation and Destruction III, Creation and Destruction V, Matter Disintegration"
  },
  "tressa": {
   "Tressa|p5-1-throw": "Dagger Throw: Dagger Throw",
   "Tressa|e2-dagger": "Shadow Dagger: Shadow Dagger",
+  "Advanced Shadow Dagger|per-agony": "Advanced Shadow Dagger: Advanced Shadow Dagger",
   "Vital Attack|agony": "Vital Attack: Vital Attack",
   "Vital Attack II|agony": "Vital Attack II: Vital Attack II",
-  "Vital Attack V|per-agony": "Vital Attack V: Vital Attack V",
-  "Advanced Shadow Dagger|per-agony": "Advanced Shadow Dagger: Advanced Shadow Dagger"
+  "Vital Attack V|per-agony": "Vital Attack V: Vital Attack V"
  },
  "veronica": {
   "Veronica|reload": "Ballista/Piercing Ballista/Enhanced Ballista/Giant Ballista/Shelling Ballista/Micro Ballista: Ballista, Enhanced Ballista, Giant Ballista, Micro Ballista, Piercing Ballista, Shelling Ballista",
   "Veronica|p5-1-rapid": "Rapid Fire: Rapid Fire",
   "Veronica|p7-ballista": "Ballista/Piercing Ballista/Enhanced Ballista/Giant Ballista/Shelling Ballista/Micro Ballista: Ballista, Enhanced Ballista, Giant Ballista, Micro Ballista, Piercing Ballista, Shelling Ballista",
   "Veronica|e2-floral": "Ballista/Piercing Ballista/Enhanced Ballista/Giant Ballista/Shelling Ballista/Micro Ballista: Ballista, Enhanced Ballista, Giant Ballista, Micro Ballista, Piercing Ballista, Shelling Ballista",
+  "Piercing Ballista|shield": "Piercing Ballista: Piercing Ballista",
+  "Enhanced Ballista|crit": "Enhanced Ballista: Enhanced Ballista",
   "Sir Kowalski|chosen": "Ballista/Piercing Ballista/Enhanced Ballista/Giant Ballista/Shelling Ballista/Micro Ballista: Ballista, Enhanced Ballista, Giant Ballista, Micro Ballista, Piercing Ballista, Shelling Ballista",
   "Sir Kowalski I|chosen": "Ballista/Piercing Ballista/Enhanced Ballista/Giant Ballista/Shelling Ballista/Micro Ballista: Ballista, Enhanced Ballista, Giant Ballista, Micro Ballista, Piercing Ballista, Shelling Ballista",
   "Sir Kowalski II|ballistas": "Ballista/Piercing Ballista/Enhanced Ballista/Giant Ballista/Shelling Ballista/Micro Ballista: Ballista, Enhanced Ballista, Giant Ballista, Micro Ballista, Piercing Ballista, Shelling Ballista",
   "Sir Kowalski IV|random": "Ballista/Piercing Ballista/Enhanced Ballista/Giant Ballista/Shelling Ballista/Micro Ballista: Ballista, Enhanced Ballista, Giant Ballista, Micro Ballista, Piercing Ballista, Shelling Ballista",
-  "Sir Kowalski V|created": "Ballista: Ballista",
-  "Piercing Ballista|shield": "Piercing Ballista: Piercing Ballista",
-  "Enhanced Ballista|crit": "Enhanced Ballista: Enhanced Ballista"
+  "Sir Kowalski V|created": "Ballista: Ballista"
  },
  "yuki": {
   "Yuki|p3-1-rapid": "Rapid Slash: Rapid Slash",
   "Yuki|p5-1-basic": "Longsword Slash/Rapid Slash: Longsword Slash, Rapid Slash",
   "Yuki|p7-flash-iceberg": "Flash Slash/Flash Slash I/Flash Slash II/Flash Slash III/Flash Slash IV/Flash Slash V/Iceberg Cleave: Flash Slash, Flash Slash I, Flash Slash II, Flash Slash III, Flash Slash IV, Flash Slash V, Iceberg Cleave",
   "Yuki|e1-iceberg": "Iceberg Cleave: Iceberg Cleave",
-  "Yuki|e3-cleave": "Skyscraper Cleave: Skyscraper Cleave",
   "Yuki|e4-sword-dance": "Attack: Flash Slash, Flash Slash I, Flash Slash II, Flash Slash III, Flash Slash IV, Flash Slash V, Iceberg Cleave, Longsword Slash, Rapid Slash, Trickery Strike, Trickery Strike I, Trickery Strike II, Trickery Strike IV, Trickery Strike V",
   "Yuki|e6-sword-dance": "Attack: Flash Slash, Flash Slash I, Flash Slash II, Flash Slash III, Flash Slash IV, Flash Slash V, Iceberg Cleave, Longsword Slash, Rapid Slash, Trickery Strike, Trickery Strike I, Trickery Strike II, Trickery Strike IV, Trickery Strike V",
   "Yuki|e6-swiftblade": "Flash Slash/Flash Slash I/Flash Slash II/Flash Slash III/Flash Slash IV/Flash Slash V/Iceberg Cleave: Flash Slash, Flash Slash I, Flash Slash II, Flash Slash III, Flash Slash IV, Flash Slash V, Iceberg Cleave",

@@ -11,11 +11,14 @@ import { defaultFight, defaultSave, newBoost, newBuff, newBuild, newFight, newSt
 type LegacyCharacter = CharacterSave & { rotation?: unknown[]; cards?: Card[]; boosts?: unknown; buffs?: unknown }
 type LegacyBuild = Build & { vulnerable?: number; weaknessDebuff?: number; enemyDefMult?: number; enemyDr?: number }
 
-/** Mei Lin's card preset ids before v6 -> Prydwen card ids. */
+/** Mei Lin's card preset ids before v6 -> the imported card ids. */
 const MEI_LIN_V5_IDS: Record<string, string> = {
-  strike: 'card-338', guardian: 'card-339', ego: 'card-337', sovereignty: 'card-364',
-  ...Object.fromEntries((['jewel', 'spire', 'unity', 'aromata'] as const).flatMap((base, i) =>
-    [0, 1, 2, 3, 4, 5].map((n) => [n ? `${base}-${n}` : base, `card-${340 + i * 6 + n}`]))),
+  strike: 'start1', guardian: 'start3', ego: 'ego-skill', sovereignty: 'unique4',
+  ...Object.fromEntries((['start4', 'unique1', 'unique2', 'unique3'] as const).flatMap((card, i) =>
+    [0, 1, 2, 3, 4, 5].map((n) => {
+      const base = ['jewel', 'spire', 'unity', 'aromata'][i]
+      return [n ? `${base}-${n}` : base, n ? `${card}-ep${n}` : card]
+    }))),
 }
 
 const NOT_A_SAVE = "This file isn't a calculator save."
@@ -141,7 +144,7 @@ export function migrate(raw: unknown): SaveData {
     data.version = 5
   }
   if (data.version === 5) {
-    // v6: card presets are imported from Prydwen, so Mei Lin's hand-entered preset ids became Prydwen card ids
+    // v6: card presets became imported, so Mei Lin's hand-entered preset ids became the imported card ids
     for (const c of (data.characters?.['Mei Lin'] as LegacyCharacter | undefined)?.cards ?? []) {
       if (c.preset && c.preset in MEI_LIN_V5_IDS) c.preset = MEI_LIN_V5_IDS[c.preset]
     }

@@ -1,4 +1,4 @@
-// Tiphera: our additions to the Prydwen import (src/data/prydwen/tiphera.json). Card keys are the import's ids.
+// Tiphera: our additions to the card import (src/data/kits/tiphera.json). Card keys are the import's ids.
 // Damage % follows the "+" rule: 'by 20%' (no "+") = multiplicative, '+20%' = additive (owner, 2026-10-25).
 // Archetype: △ and Event Horizon raise the first hit of the next Attack card of any ally (owner, 2026-10-28).
 // Harmonization "Double all effects" doubles the card % (134% -> 268%), like Creation and Destruction III's Retain +100% (owner, 2026-10-28).
@@ -6,7 +6,7 @@ import type { CharacterAdditions } from '../../engine/types'
 import { cardBuff, EGO_POTENTIALS_PLUS_3 } from '../helpers'
 
 // The cards that create Archetype cards bring all three into the deck
-const archetypes = ['card-985', 'card-986', 'card-987']
+const archetypes = ['created1', 'created2', 'created3']
 
 /** Card % raised per play: Harmonization (on/off), Retain stacks. */
 const cardPct = (id: string, name: string, card: string, counter: string, maxStacks: number) =>
@@ -52,78 +52,56 @@ export default {
   ],
   // Card text: the in-game wording (owner's screenshots, 2026-10-28), with tokens for the build's numbers (engine/cardText.ts)
   cards: {
-    // Ego skill: Prydwen has the E3 numbers (3 times); in-game base is 2
-    'card-957': {
-      creates: archetypes,
-      text: 'Select and create 1 Archetype card\nThe next {E3:3|2} times an Ego Skill is used, create an additional card\n'
-        + 'Decrease Cost of the next Ego Skill used by {E3:3|2}',
+    // Ego skill: in-game base is 2 times
+    'ego-skill': {
+      creates: archetypes, 
     },
-    'card-958': { text: '{100%} Defense-Based Damage' },
-    'card-959': { text: 'Heal {P3-1:{70%}|{100%}}\n{P3-1:{70%} Shield}', notes: 'Heal and Shield only, no damage' },
+    'start2': { notes: 'Heal and Shield only, no damage' },
 
     // Quantum Seed, I–V
-    'card-960': { creates: archetypes, text: 'Heal {100%}\nCreate 2 Archetype card(s) in Draw Pile\nDraw 1 of them' },
-    'card-961': { creates: archetypes, text: 'Heal {150%}\nCreate 3 Archetype card(s) in Draw Pile\nDraw 1 of them' },
-    'card-962': { creates: archetypes, text: 'Heal {100%}\nSelect 1 Archetype card\nCreate 1 in hand and Draw Pile each' },
-    'card-963': {
-      creates: archetypes,
-      text: 'Draw 1\nPredict which Archetype card will be created\nCreate 1 Archetype card\nIf predicted correctly, create the rest in Draw Pile',
+    'start4': { creates: archetypes },
+    'start4-ep1': { creates: archetypes },
+    'start4-ep2': { creates: archetypes },
+    'start4-ep3': {
+      creates: archetypes, 
     },
-    'card-964': {
-      creates: archetypes,
-      text: 'Create 3 Archetype card(s) in Draw Pile\nDraw 1 of them\nActivate the Retain effect 2 times on 1 random card(s) of this unit',
+    'start4-ep4': {
+      creates: archetypes, 
     },
-    'card-965': {
-      creates: archetypes,
-      text: '[Unique]\nCreate 1 Archetype card(s)\nWhen AP is 0, create 1 Archetype card(s) in hand and Draw Pile each (1 time per turn)',
+    'start4-ep5': {
+      creates: archetypes, 
     },
 
     // Form Convergence, I–V
-    'card-966': { text: '[Retain]\nDraw 2 Archetype card(s)\nDouble a random effect of those cards for 1 turn' },
-    'card-967': { text: '[Retain]\nDraw 3 Archetype card(s)\nDouble a random effect of those cards for 1 turn' },
-    'card-968': { text: '[Retain]\nDraw 4 Archetype card(s)\nSelect and Exhaust 1 Exhaust card in hand' },
-    'card-969': { text: '[Retain]\nChange all Archetype cards in hand into a different Archetype card\nRetain: Draw 1 Archetype card(s)' },
-    'card-970': { text: '[Retain]\nSelect and Exhaust up to 3 Exhaust cards from All Piles\nDraw an Exhaust card for each Exhausted' },
-    'card-971': { text: '[Retain]\nDraw 1 Archetype card\nRepeat until the same card is Drawn consecutively (max 6 time(s))' },
 
     // Creation and Destruction, I–V
-    'card-972': {
-      text: '{120%} Defense-Based Damage\n{80%} Shield\nHeal {80%}\nHarmonization: Double all effects',
+    'unique2': {
+      
       notes: 'Harmonization (Cost = AP): switch it on per play', effects: [harmonization('Creation and Destruction')],
     },
-    'card-973': {
-      text: '{180%} Defense-Based Damage\n{100%} Shield\nHeal {100%}\nHarmonization: Double all effects',
+    'unique2-ep1': {
+      
       notes: 'Harmonization (Cost = AP): switch it on per play', effects: [harmonization('Creation and Destruction I')],
     },
-    'card-974': { text: '{550%} Defense-Based Damage\nWhen a card is Exhausted, decrease Cost of this card by 1 for 1 turn until activated' },
-    'card-975': {
-      text: '[Retain]\n{160%} Defense-Based Damage\n{40%} Shield\nHeal {40%}\nRetain: Increase all effects by 100% until activated (max 4 times)',
+    'unique2-ep3': {
+      
       notes: 'Set the turns Retained on each play',
       effects: [cardPct('retain', 'Retain: Increase all effects', 'Creation and Destruction III', 'Retained (C&D III)', 4)],
     },
-    'card-976': {
-      creates: ['card-972'],
-      text: '[Unique]\nWhen AP is 0, create 1 Creation and Destruction\nDecrease Cost of those cards by 1 and apply Exhaust (1 time per turn)',
+    'unique2-ep4': {
+      creates: ['unique2'], 
     },
     // "for each Cost": 150% (168% in-game) x the play's Cost (owner, 2026-10-28)
-    'card-977': {
-      perCost: true,
-      text: '{150%} Defense-Based Damage for each Cost of this card\nWhen a card is Exhausted, randomly change Cost of this card from 1 - 9',
+    'unique2-ep5': {
+      perCost: true, 
       notes: 'Set the Cost (1-9) on each play',
     },
 
     // Dual Creation, I–V
-    'card-978': { text: '[Unique]\nWhen 2 Archetype cards are created, create 1 identical card in Discard Pile' },
-    'card-979': { text: '[Unique / Initiation]\nWhen 2 Archetype cards are created, create 1 identical card in Discard Pile' },
-    'card-980': { text: '[Unique / Initiation]\nWhen 3 Archetype cards are created, create 1 identical card in hand\nApply Retain to that card' },
-    'card-981': { text: '[Unique / Initiation]\nWhen Archetype: □ is activated, create 1 different Archetype card in Discard Pile' },
-    'card-982': { creates: archetypes, text: '[Unique]\nCreate 1 of each Archetype card\nCreate 1 of the next Archetype card Exhausted' },
-    'card-983': {
-      text: '[Unique / Initiation]\nWhen an Archetype card is moved to hand, duplicate that card and remove a random effect (5 time(s) per turn)',
-    },
+    'unique3-ep4': { creates: archetypes },
 
     // Event Horizon: Form Upgrade max 3 stacks, 4 from E1
-    'card-984': {
+    'unique4': {
       text: '[Unique / Form Upgrade (0/{E1:4|3})]\n1 AP\nDraw 1\nIncrease Damage Amount of the first Hit of next Attack Card by 40%',
       notes: 'Form Upgrade (a random effect +100% per Archetype card activated while in hand) is not counted',
       effects: [cardBuff('first-hit', 'Damage Amount of the first Hit of next Attack Card', '40%', 'Attack',
@@ -132,8 +110,8 @@ export default {
 
     // Archetype cards. △: 30% per card on the next Attack card's first hit, max 300% (E6: 35%, max 350%; E2's △ shape card
     // adds one more). Counted per play as stacks.
-    'card-985': { text: archetypeText(`Heal ${archetypePct}\n1 AP`) },
-    'card-986': {
+    'created1': { text: archetypeText(`Heal ${archetypePct}\n1 AP`) },
+    'created2': {
       text: archetypeText(`${archetypePct} Shield\nIncrease Damage Amount of the first Hit of next Attack Card by {E6:35|30}%\n(max {E6:350|300}%)`),
       effects: [
         cardBuff('triangle', 'Damage Amount of the first Hit of next Attack Card', '30%', 'Attack',
@@ -142,6 +120,6 @@ export default {
           { target: 'allies', hitScope: 'First hit only', maxStacks: 10, counter: 'Archetype △', egoLevel: 6 }),
       ],
     },
-    'card-987': { text: archetypeText(`Heal ${archetypePct}\nDraw 1 Archetype card(s)`) },
+    'created3': { text: archetypeText(`Heal ${archetypePct}\nDraw 1 Archetype card(s)`) },
   },
 } satisfies CharacterAdditions

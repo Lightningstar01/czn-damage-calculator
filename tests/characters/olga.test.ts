@@ -37,23 +37,23 @@ describe('Olga', () => {
       const buffs = activeBuffs(PRESETS, 'Olga', a, settings)
       return renderCardText(p.text, { egoLevel: a.egoLevel, nodeOn: () => false, pct: (base, fixed) => shownPct(base, c, a, olga, buffs, settings, fixed) })
     }
-    expect(text('card-1323')).toBe('400% Damage to all enemies\nFor each Fracture, Agony, and Scorched activated this turn, +50%, +20%, and +30% base Damage Amount, respectively (max 300%)')
-    expect(text('card-1324')).toBe('100% Damage')
-    expect(text('card-1325')).toBe('Heal 100%')
-    expect(text('card-1326')).toBe('80% Damage and 2 Fracture, then activate Fracture inflicted by this unit')
-    expect(text('card-1327')).toBe('140% Damage and 3 Fracture, then activate Fracture inflicted by this unit')
-    expect(text('card-1332')).toBe('80% Damage and 4 Agony, then activate Agony inflicted by this unit')
-    expect(text('card-1337')).toBe('100% Damage and 4 Agony, then activate Agony inflicted by this unit\nAt the end of the turn, 1 additional Agony (max 4)')
-    expect(text('card-1338')).toBe('1 Brand of Agony\n4 Agony to the enemy with the highest HP')
-    expect(text('card-1344')).toBe('[Unique]\nWhen Fracture or Agony is activated through a Targeting Card, 2 Fracture and 3 Agony to the target (3 time(s) per turn)')
-    expect(text('card-1350')).toBe('[Unique / Rapacity]\n2 Shattering, 200% Damage, 2 Fracture, and 4 Agony\nWhen this card is activated, change into Reckoning')
-    expect(text('card-1351')).toBe('[Unique / Rapacity]\n400% Damage\n+20% base Damage Amount for each Rapacity\nActivate Agony and Fracture inflicted by this unit\nWhen this card is activated, change into End of the Line')
+    expect(text('ego-skill')).toBe('400% Damage to all enemies\nFor each Fracture, Agony, and Scorched activated this turn, +50%, +20%, and +30% base Damage Amount, respectively (max 300%)')
+    expect(text('start1')).toBe('100% Damage')
+    expect(text('start3')).toBe('Heal 100%')
+    expect(text('start4')).toBe('80% Damage and 2 Fracture, then activate Fracture inflicted by this unit')
+    expect(text('start4-ep1')).toBe('140% Damage and 3 Fracture, then activate Fracture inflicted by this unit')
+    expect(text('unique1')).toBe('80% Damage and 4 Agony, then activate Agony inflicted by this unit')
+    expect(text('unique1-ep5')).toBe('100% Damage and 4 Agony, then activate Agony inflicted by this unit\nAt the end of the turn, 1 additional Agony (max 4)')
+    expect(text('unique2')).toBe('1 Brand of Agony\n4 Agony to the enemy with the highest HP')
+    expect(text('unique3')).toBe('[Unique]\nWhen Fracture or Agony is activated through a Targeting Card, 2 Fracture and 3 Agony to the target (3 time(s) per turn)')
+    expect(text('unique4')).toBe('[Unique / Rapacity]\n2 Shattering, 200% Damage, 2 Fracture, and 4 Agony\nWhen this card is activated, change into Reckoning')
+    expect(text('unique4-plus1')).toBe('[Unique / Rapacity]\n400% Damage\n+20% base Damage Amount for each Rapacity\nActivate Agony and Fracture inflicted by this unit\nWhen this card is activated, change into End of the Line')
     expect(text('fracture')).toBe('At the end of the turn, 40% DoT for each Fracture\nOn effect activation, decrease Fracture stacks by half (max 30 stacks)')
     expect(text('agony')).toBe('At the end of the turn, 50% Fixed DoT × Agony count\nOn effect activation, decrease Agony stacks by half (max 20 stacks)')
   })
 
   describe('Maelstrom of Oblivion', () => {
-    const EGO = `${AUTO}card-1323`
+    const EGO = `${AUTO}ego-skill`
     const counts = (f: number, a: number, s: number) => ({ 'Fracture activated this turn': f, 'Agony activated this turn': a, 'Scorched activated this turn': s })
 
     it('adds +50% / +20% / +30% base Damage Amount per activation', () => {
@@ -71,13 +71,13 @@ describe('Olga', () => {
 
   describe('Reckoning', () => {
     it('+20% base Damage Amount per Rapacity, raised by the DoT stat (Rapacity: Attack and DoT)', () => {
-      const hit = play('card-1351', { Rapacity: 10 }).plays[0].hits[0]
+      const hit = play('unique4-plus1', { Rapacity: 10 }).plays[0].hits[0]
       expect(hit.cardMult).toBeCloseTo(6)
       expect(hit.mechDmg?.value).toBeCloseTo(1.1)
       expect(hit.nonCrit).toBeCloseTo(6 * ATK * 1.1)
     })
     it('E1: +200% Damage Amount and +30% per Rapacity', () => {
-      expect(play('card-1351', { Rapacity: 10 }, 1).plays[0].hits[0].cardMult).toBeCloseTo(6 + 3)
+      expect(play('unique4-plus1', { Rapacity: 10 }, 1).plays[0].hits[0].cardMult).toBeCloseTo(6 + 3)
     })
   })
 
@@ -101,7 +101,7 @@ describe('Olga', () => {
       expect(play(AGONY, { 'Agony on target': 6, 'Shard Erosion': 5 }, 6).nonCrit).toBeCloseTo(6 * 0.5 * ATK * 1.1 * 1.5)
     })
     it("Insatiable Cravings V raises Fracture but not Agony", () => {
-      const cravings = ['card-1349']
+      const cravings = ['unique3-ep5']
       expect(play(FRACTURE, { 'Fracture on target': 10, 'Harmful effects applied this turn': 10 }, 0, cravings).nonCrit).toBeCloseTo(4 * ATK * 1.1 * 1.1)
       expect(play(AGONY, { 'Agony on target': 6, 'Harmful effects applied this turn': 10 }, 0, cravings).nonCrit).toBeCloseTo(6 * 0.5 * ATK * 1.1)
     })
