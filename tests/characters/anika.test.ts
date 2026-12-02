@@ -94,13 +94,13 @@ describe('Anika', () => {
     expect(damage('unique1', { Shockwave: 3 }, () => {}, true)).toBeCloseTo((1.71 + 0.5) * UNIT)
   })
 
-  it('Stampede: +10% per stack on her own Attack Cards, max 5, from E2; not on her Ego skill', () => {
+  it('Stampede: +10% per stack on her own Attack Cards, max 5, from E2; her Ego skill is one', () => {
     expect(damage('start1', { Stampede: 1 })).toBeCloseTo((1.02 + 0.1) * UNIT)
     expect(damage('start1', { Stampede: 9 })).toBeCloseTo((1.02 + 0.5) * UNIT)
     expect(damage('start1', { Stampede: 5 }, (a) => { a.egoLevel = 1 })).toBeCloseTo(1.02 * UNIT)
     const { a } = ownerBuild()
     a.rotation = [{ cardId: 'auto:ego-skill', stacks: { Stampede: 5 } }]
-    expect(computeBuild(PRESETS, 'Anika', a, settings).plays[0].nonCrit).toBeCloseTo(2.5 * UNIT)
+    expect(computeBuild(PRESETS, 'Anika', a, settings).plays[0].nonCrit).toBeCloseTo((2.5 + 0.5) * UNIT)
   })
 
   it('E4 adds 50% to the Ego skill', () => {

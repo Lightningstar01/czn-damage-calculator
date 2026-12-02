@@ -301,7 +301,7 @@ Reading of the cards (corrections go in the additions file):
   Mark by 1". It's a trigger on every Attack Card play (anyone's) while the play's Mark counter is above 0: the inflicter's own 100% Extra Attack,
   computed with their build, not raised by card upgrades. Each inflicter has their own counter (Mark (Luke), Mark (Renoa)...), as each one's Mark
   is their own. `markKeyword()` in src/data/helpers.ts builds it, so a new character with Mark needs no question.
-- Ego skills are type Skill with tag "Ego Skill" and no AP cost, so damaging ones aren't Attack cards (User). X-cost and unplayable cards have no cost and a tag. Status cards are type Skill with tag "Status".
+- Ego skills have the tag "Ego Skill" and no AP cost. Their type is the card's own (owner, 2026-12-01, changing the earlier rule that all were Skill): every one that deals damage is an Attack card, so Attack Card buffs and triggers ("When an Attack Card is activated": Mark) reach it, except Kayron's Rift of Nothingness (a Skill); the others are Skill. Cost buffs ("1 or less") don't reach them. **Unconfirmed** in game: in-game test `ego-skill-attack`. X-cost and unplayable cards have no cost and a tag. Status cards are type Skill with tag "Status".
 
 A card's buffs count while it's in the deck, on by default, with a switch per build. Extra hits are set per play; the hit count also drives `N+ hits`.
 

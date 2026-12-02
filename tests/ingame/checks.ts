@@ -626,6 +626,14 @@ export const CHECKS: InGameCheck[] = [
     record: ['The picture', 'Both numbers', 'Attack and Defense in battle', 'The combined Cost'],
   },
   {
+    id: 'ego-skill-attack',
+    question: "Are damaging Ego skills Attack Cards, as the calculator now has them (owner, 2026-12-01)? Then Attack Card buffs raise them and they set off \"When an Attack Card is activated\" effects. Kayron's Rift of Nothingness is a Skill.",
+    closes: 'docs/FORMULA.md',
+    setup: "A team with Rei at E6 (\"+20% Damage Amount to allies' Attack Cards\"), or any buff on Attack Cards only, and an ally whose Ego skill deals damage.",
+    steps: ["Read the ally's Ego skill % in hand with the buff on and off.", 'Optionally, with Selena\'s Mark on an enemy, use an Ego skill and see whether Mark goes off.'],
+    record: ['Both numbers', 'Whether Mark went off'],
+  },
+  {
     id: 'owen-readings',
     question: "Owen: do two Wind Charge II / V before the same Attack Card stack their decrease? Is Break Armor I's Fortitude +80% added like \"+\" buffs, and does its own hit get it? Do Attack Card buffs reach his E2 hit, Wind Slash IV's end of turn hit and Wind Riding II's hit, and do card upgrades raise E2's 80%? Do 3-1 and 5-1 raise Downward Cut before the upgrade? Does E6's +20% stack per Wind Charge?",
     closes: 'docs/characters/owen.md',

@@ -50,8 +50,8 @@ describe('Rossweisse', () => {
     const ego = { id: 'auto:ego-skill' }
     a.rotation = [{ cardId: ego.id }, { cardId: blade.id, stacks: { 'Sword Tassel': 2 } }, { cardId: blade.id }]
     let r = computeBuild(PRESETS, 'Rossweisse', a, settings)
-    // Ego skill: 1200%, a Skill, so not Kyrken's Aegis (Attack cards); ATK 500 x 0.35 = 175 per 100%
-    expect(r.plays[0].nonCrit).toBeCloseTo(12 * 175)
+    // Ego skill: 1200%, an Attack Card, so Kyrken's Aegis (E1 x1.3) reaches it; ATK 500 x 0.35 = 175 per 100%
+    expect(r.plays[0].nonCrit).toBeCloseTo(12 * 1.3 * 175)
     // Flicker Blade: (400% x 1.2 + 2 x 80%) x 1.3 (Aegis E1) x 1.2 (final), then + 30% Fixed from the Ego skill
     const hit = 6.4 * 1.3 * 175 * 1.2
     expect(r.plays[1].hits[0].nonCrit).toBeCloseTo(hit)
@@ -67,7 +67,7 @@ describe('Rossweisse', () => {
     // E3: Fixed 60%, Ego skill +400% (part of its card %)
     a.egoLevel = 3
     r = computeBuild(PRESETS, 'Rossweisse', a, settings)
-    expect(r.plays[0].nonCrit).toBeCloseTo(16 * 175 * 1.2)
+    expect(r.plays[0].nonCrit).toBeCloseTo(16 * 175 * 1.2 * 1.3)
     expect(r.plays[1].followUp?.share).toBe(0.6)
     expect(r.warnings).toEqual([])
     // With no Equilux play after it, its share is lost: Results says so

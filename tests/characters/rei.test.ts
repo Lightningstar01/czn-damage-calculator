@@ -63,10 +63,11 @@ describe('Rei', () => {
     a.rotation = [{ cardId: blade.id }, { cardId: 'auto:ego-skill' }]
     const r = computeBuild(PRESETS, 'Rei', a, settings)
     expect(r.plays[0].nonCrit).toBeCloseTo((1.14 + 0.4 + 0.2) * 100 * 0.35)
-    expect(r.plays[1].nonCrit).toBeCloseTo(4 * 100 * 0.35)
+    // An Attack Card, so E6's +20% to allies' Attack Cards reaches it; Resonating Darkness IV doesn't (no Cost)
+    expect(r.plays[1].nonCrit).toBeCloseTo((4 + 0.2) * 100 * 0.35)
     // The E4 part is in the card's own % (docs/FORMULA.md, Ego skill bonuses), so a "by X%" buff raises all 400%
     a.buffs.push({ ...newBuff(), value: '30%', appliesTo: 'Final Shadow' })
-    expect(computeBuild(PRESETS, 'Rei', a, settings).plays[1].nonCrit).toBeCloseTo(4 * 1.3 * 100 * 0.35)
+    expect(computeBuild(PRESETS, 'Rei', a, settings).plays[1].nonCrit).toBeCloseTo((4 * 1.3 + 0.2) * 100 * 0.35)
   })
 
   it("Potential 7 raises Predator's Blade's card % from 550 Attack", () => {

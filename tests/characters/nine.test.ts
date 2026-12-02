@@ -101,9 +101,9 @@ describe('Nine', () => {
     const ego = (level: number) => (a: Build) => { a.egoLevel = level }
     expect(damage('ego-skill', cost, () => {}, 50, 'start1')).toBeCloseTo((2.5 + 3) * unit(50))
     expect(damage('ego-skill', cost, ego(3), 50, 'start1')).toBeCloseTo((2.5 + 1.5 + 6) * unit(50))
-    // Honed Edge reaches Attack Cards, and the Ego skill isn't one
+    // Honed Edge reaches Attack Cards, the Ego skill among them: x1.6 on its own 400%
     expect(damage('ego-skill', { ...cost, stacks: { ...cost.stacks, 'Honed Edge': 3 } }, (a) => { ego(3)(a); a.deck.push({ id: 'cb', preset: 'unique3' }) }, 50, 'start1'))
-      .toBeCloseTo((2.5 + 1.5 + 6) * unit(50))
+      .toBeCloseTo(((2.5 + 1.5) * 1.6 + 6) * unit(50))
   })
 
   it('Honed Edge, Honed Edge+ and E4 Improvisation reach Defense-Based Attack Cards, per stack', () => {

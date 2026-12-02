@@ -53,10 +53,10 @@ describe('Selena', () => {
     expect(r.plays[1].triggered).toEqual([])
     // High-Power Scope III: +50% Mark Damage on that turn's plays
     expect(r.plays[2].triggered[0].nonCrit).toBeCloseTo(2.5 * 35)
-    // A Skill card doesn't activate Mark; the Ego skill (a Skill) neither
+    // A Skill card doesn't activate Mark; the Ego skill, an Attack Card, does
     expect(r.plays[3].triggered).toEqual([])
-    expect(r.plays[4].triggered).toEqual([])
-    expect(r.plays[4].nonCrit).toBeCloseTo((3 + 0.5) * 35)
+    expect(r.plays[4].triggered.map((t) => t.card.name)).toEqual(['Mark', 'Mark (E6 Extra Attack)'])
+    expect(r.plays[4].nonCrit).toBeCloseTo((3 + 0.5) * 35 + 2 * 35 + 0.3 * 35)
   })
 
   it('Coordinated Attacks: Drone Bombing V on Passion Attack Cards, IV on Weakness Attacks; Target Spotted I Attunement play', () => {

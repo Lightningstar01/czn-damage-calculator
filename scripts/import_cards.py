@@ -198,8 +198,8 @@ def card_entry(c, ch, by_id):
     if cat == "Unique Card" and c["rarity"] == "Purple" and f"{eid}/ep1" not in by_id:
         notes.append("Mythic card: no epiphanies")
     if cat == "Ego Skill":
+        # The card's own type (owner, 2026-12-01): a damaging Ego skill is an Attack card, so Attack Card buffs reach it
         tags.append("Ego Skill")
-        card_type = "Skill"
         cost = None
     elif cost == -1:
         tags.append("X-cost")

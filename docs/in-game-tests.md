@@ -2,7 +2,7 @@
 
 Made from `tests/ingame/checks.ts`; change it there, not here, then run `npx vitest run -u tests/ingame`.
 
-75 to run, 6 measured. Send the numbers under **Send** with the game version; they then become tests here and close the question.
+76 to run, 6 measured. Send the numbers under **Send** with the game version; they then become tests here and close the question.
 Use non-crit hits unless the test is about crits, and note anything else that was on.
 
 ## To run
@@ -691,6 +691,20 @@ Closes: docs/characters/nine.md
 **Send:** The picture; Both numbers; Attack and Defense in battle; The combined Cost.
 
 Closes: docs/characters/nine.md
+
+### ego-skill-attack
+
+**Question:** Are damaging Ego skills Attack Cards, as the calculator now has them (owner, 2026-12-01)? Then Attack Card buffs raise them and they set off "When an Attack Card is activated" effects. Kayron's Rift of Nothingness is a Skill.
+
+**Setup:** A team with Rei at E6 ("+20% Damage Amount to allies' Attack Cards"), or any buff on Attack Cards only, and an ally whose Ego skill deals damage.
+
+**Steps:**
+1. Read the ally's Ego skill % in hand with the buff on and off.
+2. Optionally, with Selena's Mark on an enemy, use an Ego skill and see whether Mark goes off.
+
+**Send:** Both numbers; Whether Mark went off.
+
+Closes: docs/FORMULA.md
 
 ### owen-readings
 
