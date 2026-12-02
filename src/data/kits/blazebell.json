@@ -21,6 +21,7 @@
    "weaknessApplies": false,
    "text": "{E3:{1000%}|{600%}} Defense-Based Damage and 1 Melting to all enemies\nDiscard all cards in hand except for Unique and Bind cards\nCreate 4 Blue Flame\n{E3:Select and Draw 1}",
    "targets": "All",
+   "image": "cards/blazebell/collapse_30136_01.webp",
    "egoCard": {
     "3": {
      "pct": 10.0
@@ -42,7 +43,8 @@
    "hits": 1,
    "weaknessApplies": false,
    "text": "{100%} Defense-Based Damage",
-   "targets": "Single"
+   "targets": "Single",
+   "image": "cards/blazebell/start_30136_01.webp"
   },
   {
    "id": "start2",
@@ -59,6 +61,7 @@
    "hits": 0,
    "weaknessApplies": false,
    "text": "[Bind 1{P3-1: / Retain}]\nHeal {60%}\nWhen the Bind effect of this card is stacked, Heal {60%}",
+   "image": "cards/blazebell/start_30136_02.webp",
    "nodeTags": {
     "3-1": "Retain"
    }
@@ -77,7 +80,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "Gain 1 AP\nPurity: Draw 1"
+   "text": "Gain 1 AP\nPurity: Draw 1",
+   "image": "cards/blazebell/unique_30136_01.webp"
   },
   {
    "id": "start4-plus",
@@ -93,7 +97,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Exhaust]\nGain 1 AP\nPurity: Draw 1"
+   "text": "[Exhaust]\nGain 1 AP\nPurity: Draw 1",
+   "image": "cards/blazebell/unique_30136_01.webp"
   },
   {
    "id": "start4-ep1",
@@ -109,7 +114,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Unique / Retain]\nGain 1 AP\nDraw 1"
+   "text": "[Unique / Retain]\nGain 1 AP\nDraw 1",
+   "image": "cards/blazebell/unique_30136_01.webp"
   },
   {
    "id": "start4-ep2",
@@ -125,7 +131,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "Gain 1 AP\nIncrease Damage Amount of ally Justice Cards by 40% for 1 turn"
+   "text": "Gain 1 AP\nIncrease Damage Amount of ally Justice Cards by 40% for 1 turn",
+   "image": "cards/blazebell/unique_30136_01.webp"
   },
   {
    "id": "start4-ep3",
@@ -141,7 +148,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Unique]\nGain 1 AP\nHeal {150%}\nPurity: Draw 1"
+   "text": "[Unique]\nGain 1 AP\nHeal {150%}\nPurity: Draw 1",
+   "image": "cards/blazebell/unique_30136_01.webp"
   },
   {
    "id": "start4-ep4",
@@ -157,7 +165,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "Gain 1 AP\nDecrease Cost of the next card activated by 1 for 1 turn(s)"
+   "text": "Gain 1 AP\nDecrease Cost of the next card activated by 1 for 1 turn(s)",
+   "image": "cards/blazebell/unique_30136_01.webp"
   },
   {
    "id": "start4-ep5",
@@ -173,7 +182,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "Gain 1 AP\nCreate 2 Blue Flame"
+   "text": "Gain 1 AP\nCreate 2 Blue Flame",
+   "image": "cards/blazebell/unique_30136_01.webp"
   },
   {
    "id": "unique1",
@@ -190,7 +200,8 @@
    "hits": 1,
    "weaknessApplies": false,
    "text": "1 Melting\n{150%} Defense-Based Damage",
-   "targets": "Single"
+   "targets": "Single",
+   "image": "cards/blazebell/unique_30136_02.webp"
   },
   {
    "id": "unique1-ep1",
@@ -207,7 +218,8 @@
    "hits": 1,
    "weaknessApplies": false,
    "text": "1 Melting\n{250%} Defense-Based Damage",
-   "targets": "Single"
+   "targets": "Single",
+   "image": "cards/blazebell/unique_30136_02.webp"
   },
   {
    "id": "unique1-ep2",
@@ -224,7 +236,8 @@
    "hits": 1,
    "weaknessApplies": false,
    "text": "1 Melting to all enemies\n{200%} Defense-Based Damage",
-   "targets": "Single"
+   "targets": "Single",
+   "image": "cards/blazebell/unique_30136_02.webp"
   },
   {
    "id": "unique1-ep3",
@@ -241,7 +254,8 @@
    "hits": 1,
    "weaknessApplies": false,
    "text": "1 Melting\n{150%} Defense-Based Damage\nCreate 1 Blue Flame",
-   "targets": "Single"
+   "targets": "Single",
+   "image": "cards/blazebell/unique_30136_02.webp"
   },
   {
    "id": "unique1-ep4",
@@ -258,7 +272,8 @@
    "hits": 1,
    "weaknessApplies": false,
    "text": "1 Melting\n{100%} Defense-Based Damage",
-   "targets": "Single"
+   "targets": "Single",
+   "image": "cards/blazebell/unique_30136_02.webp"
   },
   {
    "id": "unique1-ep5",
@@ -274,7 +289,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Unique / Initiation]\nAt the start of the turn, 1 Melting to the enemy with the highest HP, then create 1 Blue Flame"
+   "text": "[Unique / Initiation]\nAt the start of the turn, 1 Melting to the enemy with the highest HP, then create 1 Blue Flame",
+   "image": "cards/blazebell/unique_30136_02.webp"
   },
   {
    "id": "unique2",
@@ -290,7 +306,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "Heal {150%}\nStreak: Create 2 Blue Flame"
+   "text": "Heal {150%}\nStreak: Create 2 Blue Flame",
+   "image": "cards/blazebell/unique_30136_03.webp"
   },
   {
    "id": "unique2-ep1",
@@ -306,7 +323,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "Heal {200%}\nCreate 2 Blue Flame"
+   "text": "Heal {200%}\nCreate 2 Blue Flame",
+   "image": "cards/blazebell/unique_30136_03.webp"
   },
   {
    "id": "unique2-ep2",
@@ -322,7 +340,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "Heal {150%}\nIncrease Damage and Heal Amounts of ally Bind cards by 30% for 1 turn(s)"
+   "text": "Heal {150%}\nIncrease Damage and Heal Amounts of ally Bind cards by 30% for 1 turn(s)",
+   "image": "cards/blazebell/unique_30136_03.webp"
   },
   {
    "id": "unique2-ep3",
@@ -338,7 +357,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "Heal {200%}\n1 Melting to all enemies"
+   "text": "Heal {200%}\n1 Melting to all enemies",
+   "image": "cards/blazebell/unique_30136_03.webp"
   },
   {
    "id": "unique2-ep4",
@@ -354,7 +374,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Exhaust]\nHeal {200%}\nDiscard any number of cards in hand\nDraw 1 Attack Card(s)\n+100% Damage Amount to those cards for 1 turn(s) or until activated"
+   "text": "[Exhaust]\nHeal {200%}\nDiscard any number of cards in hand\nDraw 1 Attack Card(s)\n+100% Damage Amount to those cards for 1 turn(s) or until activated",
+   "image": "cards/blazebell/unique_30136_03.webp"
   },
   {
    "id": "unique2-ep5",
@@ -370,7 +391,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Unique]\nHeal {100%}\nCreate 3 Blue Flame\nDecrease Stress of allies by 5"
+   "text": "[Unique]\nHeal {100%}\nCreate 3 Blue Flame\nDecrease Stress of allies by 5",
+   "image": "cards/blazebell/unique_30136_03.webp"
   },
   {
    "id": "unique3",
@@ -386,7 +408,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Unique / Initiation]\nCreate 3 Blue Flame\nAt the start of the turn, create 1 Blue Flame"
+   "text": "[Unique / Initiation]\nCreate 3 Blue Flame\nAt the start of the turn, create 1 Blue Flame",
+   "image": "cards/blazebell/unique_30136_04.webp"
   },
   {
    "id": "unique3-ep1",
@@ -402,7 +425,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Unique / Initiation]\nCreate 3 Blue Flame\nWhen Bind of a different Combatant is stacked, create 1 Blue Flame (4 times per turn)"
+   "text": "[Unique / Initiation]\nCreate 3 Blue Flame\nWhen Bind of a different Combatant is stacked, create 1 Blue Flame (4 times per turn)",
+   "image": "cards/blazebell/unique_30136_04.webp"
   },
   {
    "id": "unique3-ep2",
@@ -418,7 +442,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Unique / Exhaust]\nCreate 3 Blue Flame\nSelect and Draw 2"
+   "text": "[Unique / Exhaust]\nCreate 3 Blue Flame\nSelect and Draw 2",
+   "image": "cards/blazebell/unique_30136_04.webp"
   },
   {
    "id": "unique3-ep3",
@@ -434,7 +459,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Unique / Initiation]\nCreate 3 Blue Flame\nAt the start of the turn, create 1 Blue Flame"
+   "text": "[Unique / Initiation]\nCreate 3 Blue Flame\nAt the start of the turn, create 1 Blue Flame",
+   "image": "cards/blazebell/unique_30136_04.webp"
   },
   {
    "id": "unique3-ep4",
@@ -450,7 +476,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Unique / Initiation]\nCreate 3 Blue Flame\nAt the start of the turn, decrease Cost of 1 random card(s) by 1 for 1 turn or until activated"
+   "text": "[Unique / Initiation]\nCreate 3 Blue Flame\nAt the start of the turn, decrease Cost of 1 random card(s) by 1 for 1 turn or until activated",
+   "image": "cards/blazebell/unique_30136_04.webp"
   },
   {
    "id": "unique3-ep5",
@@ -466,7 +493,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Unique / Initiation]\nCreate 2 Blue Flame\nAt the start of the turn, create 2 Blue Flame, then for 1 turn(s), decrease Cost of the next Bind card activated by 1"
+   "text": "[Unique / Initiation]\nCreate 2 Blue Flame\nAt the start of the turn, create 2 Blue Flame, then for 1 turn(s), decrease Cost of the next Bind card activated by 1",
+   "image": "cards/blazebell/unique_30136_04.webp"
   },
   {
    "id": "unique4",
@@ -483,6 +511,7 @@
    "hits": 0,
    "weaknessApplies": false,
    "text": "[Unique / Retain]\n{E1:Create 2 Blue Flame}\nFor 1 turn(s), increase Damage Amount of allies by {E1:30%|20%} and increase Damage Amount of ally Justice Cards by {E1:30%|20%}",
+   "image": "cards/blazebell/unique_30136_05.webp",
    "notes": "Mythic card: no epiphanies"
   }
  ],

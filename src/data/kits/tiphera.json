@@ -54,7 +54,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Exhaust]\n{50%} Shield\nIncrease Damage Amount of the first Hit of next Attack Card by 30%\n(max 300%)"
+   "text": "[Exhaust]\n{50%} Shield\nIncrease Damage Amount of the first Hit of next Attack Card by 30%\n(max 300%)",
+   "image": "cards/tiphera/unique_30084_07.webp"
   },
   {
    "id": "created3",
@@ -70,7 +71,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Exhaust]\nHeal {50%}\nDraw 1 Archetype card(s)"
+   "text": "[Exhaust]\nHeal {50%}\nDraw 1 Archetype card(s)",
+   "image": "cards/tiphera/unique_30084_08.webp"
   },
   {
    "id": "ego-skill",
@@ -120,7 +122,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "{50%} Shield\nIncrease Damage Amount of the first Hit of next Attack Card by 30%\n(max 300%)"
+   "text": "{50%} Shield\nIncrease Damage Amount of the first Hit of next Attack Card by 30%\n(max 300%)",
+   "image": "cards/tiphera/unique_30084_07.webp"
   },
   {
    "id": "ego-skill-plus3",
@@ -136,7 +139,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "Heal {50%}\nDraw 1 Archetype card"
+   "text": "Heal {50%}\nDraw 1 Archetype card",
+   "image": "cards/tiphera/unique_30084_08.webp"
   },
   {
    "id": "start1",
@@ -238,7 +242,8 @@
    "pct": 0,
    "hits": 0,
    "weaknessApplies": false,
-   "text": "[Exhaust]\nHeal {50%}\nDraw 1 Archetype card"
+   "text": "[Exhaust]\nHeal {50%}\nDraw 1 Archetype card",
+   "image": "cards/tiphera/unique_30084_08.webp"
   },
   {
    "id": "start4-ep3",

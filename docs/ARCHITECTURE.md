@@ -54,8 +54,10 @@ Run them after a game update and review the git diff. Commands are in CLAUDE.md.
     nobody adds them by hand. A deck card's preset effects count while it's in the deck. Teammates' decks
     (`Teammate.cards`) add their buffs; their plays on the attack list (`by`) add damage. Changing a card's epiphany moves its plays and its created
     cards' plays to the new version (`changeEpiphany`, `changeTeammateEpiphany` for a teammate's). Cards are picked on the Cards tab as pictures (`src/ui/CardFace.tsx`).
-  - Card art (owner, 2026-10-27: copy it, best quality): 420x632 pictures (via cznmetadecks.com) in `public/cards/<slug>/`, named by
-    the card's art; the import sets a card's `image` when its picture is there (a new character's art is copied by hand). `extraCards`
+  - Card art (owner, 2026-10-27: copy it, best quality): 420x632 WebP pictures in `public/cards/<slug>/`, named by
+    the card's art; the import sets a card's `image` when its picture is there. Most came via cznmetadecks.com; since 2026-12-01 (owner) a new
+    picture comes with the card data file (its `art/<slug>/` folder, same size and quality), and the import copies the missing ones. Pictures
+    already on the site are never replaced (some animated cards' pictures differ from the card data file's still). `extraCards`
     can set `image` to any of them (Rossweisse's base shards).
 - `src/data/presets.ts` loads the above, plus partners (`src/data/partners/<slug>.ts`) and memory fragment sets
   (`src/data/fragmentSets.ts`) with their effects (entered by hand, not imported). The owner and Claude edit these files; there is no

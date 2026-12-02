@@ -16,7 +16,6 @@ Open mechanics questions for the owner to test in-game are in [in-game-tests.md]
   - Switching tabs keeps the scroll position, so a tab can open halfway down: open each tab at the top, or where it was left?
   - Removing a play, stat boost or buff is one tap with no way back: an Undo bar for a few seconds, or a confirm?
   - Tap targets (steppers, drag handles, "?") are 18-34px; Android suggests 48px: make them 44px on touch screens (rows get a little taller)?
-  - Card art: the import uses the pictures already in public/cards/ and no longer copies new ones. Blazebell (29 cards) and 5 of Tiphera's cards have none yet: where should a new character's art come from?
   - docs/FORMULA.md's log cites an in-game "1121" for Final ATK: did the owner measure it? If not, cite the 2026-10-25 measurement instead.
   - Should the Chained setting go, now that Summed is measured?
   - May a backup of the owner's go in the public repo as an old-save test fixture? It holds their builds, numbers and any names they typed.

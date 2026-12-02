@@ -17,6 +17,8 @@ change, and the text shows both with tokens ({P3-1:new|old}, {E3:new|old}; src/e
 Heal %s are tokens ({70%}, {F40%} for Fixed) so the site shows them raised by the build's potentials.
 A card with no hit of its own whose damage comes from a status only it applies (Ice Fragment IV) takes that status's hit,
 with no card upgrade on it (upgrade: null) and the trigger in plain words in its notes.
+Card art: a card whose picture isn't in public/cards/<slug>/ yet takes it from the `art/<slug>/` folder next to the card data
+file (owner, 2026-12-01); pictures already on the site are never replaced.
 
 Everything is read and checked before anything is written: a character whose cards, Potentials or Ego levels come back empty
 or under half of before stops the import with nothing written. Files are written whole (a temporary file, then renamed).
@@ -32,6 +34,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "data" / "kits"
 ART = ROOT / "public" / "cards"
+# Set by build(): the card data file's art folder, and the pictures to copy from it (site path -> source)
+ART_FROM = None
+NEW_ART = {}
 TARGETS = {"Single-target": "Single", "AoE": "All", "Random-target": "Random"}
 # The tag line at the top of the in-game text leaves these out
 HIDDEN_TAGS = {"Basic", "Rhythm Card"}
@@ -246,8 +251,12 @@ def card_entry(c, ch, by_id):
     if status:
         entry["upgrade"] = None  # a status's hit is not raised by the Basic / Signature Card Upgrade (owner's tests)
         notes.append(status_note(status))
-    if (ART / ch["slug"] / f"{c['art']}.webp").exists():
-        entry["image"] = f"cards/{ch['slug']}/{c['art']}.webp"
+    if c["art"]:
+        name = Path(ch["slug"]) / f"{c['art']}.webp"
+        if not (ART / name).exists() and ART_FROM and (ART_FROM / name).exists():
+            NEW_ART[ART / name] = ART_FROM / name
+        if (ART / name).exists() or (ART / name) in NEW_ART:
+            entry["image"] = f"cards/{ch['slug']}/{c['art']}.webp"
     if notes:
         entry["notes"] = ". ".join(notes)
     return entry
@@ -382,6 +391,8 @@ def problems(old, doc):
 
 
 def build(source, only=None):
+    global ART_FROM
+    ART_FROM = Path(source).resolve().parent / "art"
     # Straight apostrophes, as typed in the character files' names and texts ("Kyrken's Aegis")
     data = json.loads(Path(source).read_text(encoding="utf-8").replace("’", "'").replace("‘", "'"))
     characters = sorted(data["characters"], key=lambda c: c["slug"])
@@ -401,6 +412,11 @@ def build(source, only=None):
     if refused:
         raise SystemExit("Nothing written: these came back incomplete (check the card data file):\n  " + "\n  ".join(refused))
     OUT.mkdir(parents=True, exist_ok=True)
+    for dest, src in sorted(NEW_ART.items()):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        write_atomic(dest, src.read_bytes())
+    if NEW_ART:
+        print(f"{len(NEW_ART)} new card pictures added to public/cards")
     written = set()
     for ch, path, old, doc in read:
         if old:
